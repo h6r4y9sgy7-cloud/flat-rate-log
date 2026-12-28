@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Flat rate log</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#b8142a"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Flat rate log">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161414);--ink:light-dark(#1b1716,#f5efed);--soft:light-dark(#625a57,#b8adaa);--line:light-dark(#dcd5d2,#3d3634);--panel:light-dark(#f4f0ee,#231f1e);--red:light-dark(#b8142a,#8f1022);--act:light-dark(#b8142a,#ff8d97);--warn:light-dark(#ffe08a,#5b4500)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #3b8bff;outline-offset:2px}
+input:not([type=checkbox]){width:100%;min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 11px;font-size:16px}
+.go{background:var(--red);border-color:var(--red);color:#fff}
+.link{border:0;background:none;color:var(--act);padding-inline:4px}
+header{background:var(--red);color:#fff;padding-block:calc(18px + env(safe-area-inset-top,0px)) 20px}
+header h1{font-size:20px;font-weight:600}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.nav b{text-align:center;font-weight:600}
+.nav button{background:none;border-color:#ffffff80;color:#fff;font-size:20px;width:46px;padding:0}
+.top{align-items:start!important;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:end;margin-top:12px}
+.n{font-size:clamp(64px,19vw,104px);font-weight:700;font-variant-numeric:tabular-nums}
+.top small{display:block;font-size:15px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;height:140px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;line-height:1.3}
+.bars i{display:block;background:#fff;border-radius:3px 3px 0 0;min-height:2px}
+.bars .t{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+main h2{font-size:24px;margin:26px 0 8px;display:flex;justify-content:space-between;gap:10px}
+.ro{display:block;width:100%;text-align:left;background:var(--panel);border:0;padding:12px 14px;margin-bottom:8px;font-weight:400}
+.ro strong{display:flex;justify-content:space-between;gap:12px;font-size:18px}
+.ro span{display:flex;justify-content:space-between;gap:12px;margin-top:3px;overflow-wrap:anywhere}
+.ro em{font-style:normal;white-space:nowrap}
+.tag{font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.need{background:var(--warn);border-radius:4px;padding:0 5px}
+#fbox{margin-top:16px;scroll-margin-top:12px}#fbox div{display:flex;gap:8px;margin-top:4px}#fbox input{flex:1;margin:0}
+#own p{color:var(--soft);font-size:15px;margin:0 0 10px}#own .box{color:var(--ink)}
+.msg{color:var(--soft);margin:22px 0}
+.wk{display:grid;grid-template-columns:auto minmax(30px,1fr) auto;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;font-weight:500}
+.wk i{height:14px;background:var(--act);border-radius:2px;display:block}
+.dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px calc(14px + env(safe-area-inset-bottom,0px))}
+.dock .w{display:flex;gap:8px}.dock button{flex:1 1 auto;min-height:52px;font-size:16px;padding-inline:8px}
+dialog{border:0;padding:0;width:100%;max-width:760px;height:100%;max-height:100%;margin:0 auto;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0009}
+.dh{background:var(--red);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px}
+.dh h2{font-size:24px}.dh button{background:none;color:#fff;border-color:#ffffff80}
+.db{flex:1;overflow-y:auto;padding:16px}
+.df{border-top:1px solid var(--line);padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:space-between}
+.df b{font:700 26px "Barlow Condensed",sans-serif}
+.df .go{min-height:52px;flex:0 1 200px;font-size:17px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;margin-top:4px}
+.box{background:var(--panel);border-radius:8px;padding:10px 12px;margin:12px 0}
+.warn{background:var(--warn)}
+.db h3{font-size:22px;margin:22px 0 4px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.db p{margin:0 0 8px;color:var(--soft);font-size:15px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;border-top:1px solid var(--line);padding:12px 0}
+.ln.off input:not([type=checkbox]){opacity:.55}
+.ln .chk{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.chk input{width:24px;height:24px;margin:0;accent-color:var(--red)}
+.ln .ft{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.ft label{display:flex;align-items:center;gap:8px;white-space:nowrap}.ft input{margin:0}
+.rm{color:var(--act);border-color:currentColor}
+#pics img{max-width:100%;border-radius:6px;display:block;margin-top:8px}
+.seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg button{border-radius:0;font-weight:500;padding-inline:4px;border-left-width:0}.seg button:first-child{border-radius:8px 0 0 8px;border-left-width:1px}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+#ask{flex:1;overflow-y:auto;padding:22px 16px;display:flex;flex-direction:column;gap:14px}#ask p{margin:0;color:var(--soft)}#ask h3{font-size:30px;overflow-wrap:anywhere}#ask label,#askq{font-size:17px;font-weight:600}#askh{min-height:60px;font-size:26px}#ask .seg button,#ask .go{min-height:56px;font-size:17px}
+.add{width:100%;border-style:dashed}
+#toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:520px;margin:auto;background:#1b1716;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
+#toast button{background:none;border:0;color:#ffb3ba}
+</style></head><body>
+<header><div class="w">
+<h1>Flat rate log</h1>
+<div class="nav"><button id="prev" aria-label="Previous pay week">‹</button><b id="range"></b><button id="next" aria-label="Next pay week">›</button></div>
+<div class="top"><div><div class="n" id="tot">0.0</div><small id="sub">hours</small></div><div class="bars" id="bars"></div></div>
+</div></header>
+<main class="w">
+<div id="fbox"><label for="find">Find an old RO</label><div><input id="find" type="search" placeholder="RO # or job, any pay week" autocomplete="off" autocorrect="off" enterkeyhint="search"><button id="clear" hidden>Clear</button></div></div>
+<div id="list"><p class="msg">Loading your log…</p></div>
+<button id="copy" hidden>Copy this week for the spreadsheet</button>
+<div id="weeks"></div>
+<section id="own"><h2>Your data</h2>
+<div class="box" id="inst" hidden><b>Put this on your Home Screen first.</b> In Safari, tap Share, then Add to Home Screen, and log your jobs from that icon. Jobs saved here in the browser don't carry over by themselves.</div>
+<p>Your jobs are saved only on this phone. Nobody else can see them, and nothing is sent anywhere. If you lose the phone, delete the app or clear its data, they are gone, so save a backup every pay week.</p>
+<p id="bk"></p><div class="two"><button id="out">Save a backup</button><button id="in">Restore a backup</button></div></section>
+<input type="file" id="bfile" accept=".json,application/json" hidden aria-label="Backup file">
+</main>
+<div class="dock"><div class="w"><button class="go" id="scan">Scan ticket</button><button id="hand">Add by hand</button><button id="look">Find RO</button></div></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden aria-label="Ticket photo">
+
+<dialog id="ed" aria-labelledby="edt">
+<div class="dh"><h2 id="edt">New RO</h2><button id="cancel">Close</button></div>
+<div class="db">
+<div class="two"><label>RO #<input id="ro" autocomplete="off" inputmode="text"></label><label>Date done<input id="date" type="date"></label></div>
+<div class="box warn" id="dup" hidden><span id="dupt"></span> <button id="merge">Add these lines to it</button></div>
+<div class="box" id="read" role="status" hidden><span id="readt"></span> <button id="stop">Stop</button></div>
+<button class="add" id="more" style="margin-top:12px">Scan a ticket photo</button>
+<details id="pics" class="box" hidden><summary>Check against the photo</summary><div></div></details>
+<h3>Ticket lines <button class="link" id="all" hidden>All mine</button></h3>
+<p id="tip" hidden>Tick the lines you worked. Unticked lines won't be saved. If the customer declined a job, tap Delete line. When you tap Save, you'll be asked the pay for any line that's missing it.</p>
+<div id="L0"></div><button class="add" id="add0">Add a line</button>
+<h3>Upsells and extra work</h3>
+<p>Anything you sold or added that isn't on the ticket.</p>
+<div id="L1"></div><button class="add" id="add1">Add an upsell</button>
+<p style="margin-top:28px"><button class="link" id="del" hidden>Delete this RO</button></p>
+</div>
+<div id="ask" hidden><p id="askn"></p><h3 id="askj"></h3>
+<label>How many hours does it pay?<input id="askh" inputmode="decimal" autocomplete="off" placeholder="0.0"></label>
+<b id="askq">Who pays?</b><div class="seg" role="group" aria-labelledby="askq"><button data-p="c">Customer pay</button><button data-p="w">Warranty</button><button data-p="i">Internal</button></div>
+<button class="go" id="asknext">Next</button><button id="askskip">I don't know yet</button><button class="link" id="askback">Back to the ticket</button></div>
+<div class="df"><b id="sum">0.0 hrs</b><button class="go" id="save">Save</button></div>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+<script src="store.js"></script><script src="parse.js"></script><script src="reader.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const D=s=>new Date(s+'T12:00:00Z'),plus=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const wk=s=>plus(s,-((D(s).getUTCDay()+3)%7)); // pay week starts Thursday
+const fmt=(s,o)=>D(s).toLocaleDateString('en-US',{timeZone:'UTC',...o}),md=s=>fmt(s,{month:'short',day:'numeric'});
+const num=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return Number.isFinite(n)&&n>=0?Math.round(n*100)/100:null};
+const H=n=>{n=Math.round(n*100)/100;return Number.isInteger(n*10)||Math.abs(n*10-Math.round(n*10))<1e-9?n.toFixed(1):n.toFixed(2)};
+const PAY={c:'Customer pay',w:'Warranty',i:'Internal'},pay=v=>PAY[v]?v:null;
+const KEY='flat-rate-draft';
+let db=null,docs=[],state='load',week=wk(today()),follow=true,dr=null,ctl=null,toastT,canScan=true;
+
+const flat=()=>docs.flatMap(r=>(r.lines||[]).map(l=>({r,d:l.d||'',h:num(l.h),up:!!l.up,p:pay(l.p),date:l.date||r.date})));
+const total=a=>a.reduce((t,l)=>t+(l.h||0),0);
+
+function toast(t,b,f){clearTimeout(toastT);const e=$('toast');e.children[0].textContent=t;e.children[1].textContent=b||'';e.children[1].hidden=!b;e.children[1].onclick=()=>{e.hidden=true;f()};($('ed').open?$('ed'):document.body).append(e);e.hidden=false;toastT=setTimeout(()=>e.hidden=true,b?8000:4500)}
+
+function cards(ls){
+  const g=new Map();for(const l of ls){if(!g.has(l.r.id))g.set(l.r.id,[]);g.get(l.r.id).push(l)}
+  return [...g].map(([id,a])=>`<button class="ro" data-id="${esc(id)}"><strong><span style="margin:0">${a[0].r.ro?'RO '+esc(a[0].r.ro):'No RO #'}</span><em>${H(total(a))}</em></strong>${a.map(l=>`<span><span style="display:inline;margin:0">${esc(l.d||'No description')}${l.up?'<b class="tag">Upsell</b>':''} ${l.p?`<b class="tag">${PAY[l.p]}</b>`:'<b class="need">Set pay type</b>'}</span><em>${l.h==null?'<b class="need">Add hours</b>':H(l.h)}</em></span>`).join('')}</button>`).join('')}
+const days=(ls,yr)=>[...new Set(ls.map(l=>l.date))].sort().reverse().map(d=>{const a=ls.filter(l=>l.date===d);return `<h2><span>${fmt(d,{weekday:'long',month:'short',day:'numeric',...(yr&&{year:'numeric'})})}</span><span>${H(total(a))}</span></h2>${cards(a)}`}).join('');
+
+function draw(){
+  if(follow)week=wk(today());
+  const all=flat(),end=plus(week,6),ls=all.filter(l=>l.date>=week&&l.date<=end),cur=week===wk(today());
+  $('range').textContent=md(week)+' – '+md(end)+(cur?' (this week)':', '+end.slice(0,4));
+  $('next').disabled=cur;$('tot').textContent=H(total(ls));
+  const up=total(ls.filter(l=>l.up));const pt=k=>total(ls.filter(l=>l.p===k)),un=pt(null),inn=pt('i');
+  $('sub').innerHTML=['hours',`${H(pt('c'))} customer pay`,`${H(pt('w'))} warranty`,inn&&`${H(inn)} internal`,un&&`${H(un)} pay type not set`,up&&`${H(up)} from upsells`].filter(Boolean).join('<br>');
+  const by=[...Array(7)].map((_,i)=>{const d=plus(week,i);return{d,h:total(ls.filter(l=>l.date===d))}}),mx=Math.max(8,...by.map(b=>b.h));
+  $('bars').innerHTML=by.map(b=>`<div>${b.h?H(b.h):''}<i style="height:${b.h/mx*96}px"></i><span class="${b.d===today()?'t':''}">${fmt(b.d,{weekday:'short'})}</span></div>`).join('');
+  const q=$('find').value.trim().toLowerCase();$('copy').hidden=!ls.length||!!q;$('clear').hidden=!q;
+  if(state!=='ok'){$('list').innerHTML=`<p class="msg">${state==='load'?'Loading your log…':state==='slow'?"Can't reach your log yet. Check your signal; it will keep trying.":'This browser is blocking saved data, so jobs can\'t be kept. Turn off Private Browsing and open the app again.'}</p>`;$('weeks').innerHTML='';return}
+  if(q){
+    const key=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,''),k=key(q.replace(/^r\.?o\.?(?=[\s#:\d])[\s#:]*/,'')),ex=k?docs.filter(x=>key(x.ro)===k):[];
+    const hit=l=>k&&key(l.r.ro).includes(k)||l.d.toLowerCase().includes(q),f=all.filter(l=>ex.length?ex.some(x=>x.id===l.r.id):hit(l));
+    const n=new Set(f.map(l=>l.r.id)).size,cut=[...new Set(f.map(l=>l.date))].sort().reverse()[99];
+    $('list').innerHTML=n?`<p class="msg">${n} RO${n>1?'s':''} found, ${H(total(f))} hours. Tap one to open it.</p>`+days(cut?f.filter(l=>l.date>=cut):f,true):`<p class="msg">Nothing in your log matches “${esc($('find').value.trim())}”.</p>`;
+    $('weeks').innerHTML='';return}
+  $('list').innerHTML=ls.length?days(ls):`<p class="msg">${cur?'No jobs yet this pay week. Scan a ticket or add one by hand.':'No jobs logged in this pay week.'}</p>`;
+  const t={};for(const l of all)t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);
+  const ws=Object.keys(t).sort().reverse().slice(0,26),m=Math.max(1,...ws.map(w=>t[w]));
+  $('weeks').innerHTML=ws.length>1?'<h2>Pay weeks</h2>'+ws.map(w=>`<button class="wk" data-w="${w}"><span>${md(w)} – ${md(plus(w,6))}</span><i style="width:${t[w]/m*100}%"></i><span>${H(t[w])}</span></button>`).join(''):'';
+}
+
+// editor
+const line=(up,o)=>({k:Math.random().toString(36).slice(2),d:'',h:'',up,p:up?'c':null,date:null,on:null,...o});
+const keep=()=>{try{dr?localStorage.setItem(KEY,JSON.stringify(dr)):localStorage.removeItem(KEY)}catch{}};
+const mine=()=>dr.lines.filter(l=>l.on!==false&&(l.d.trim()||num(l.h)!=null));
+function sums(){$('sum').textContent=H(mine().reduce((t,l)=>t+(num(l.h)||0),0))+' hrs';
+  const x=!dr.id&&dr.ro.trim()&&docs.find(r=>String(r.ro).trim().toLowerCase()===dr.ro.trim().toLowerCase());
+  $('dup').hidden=!x;if(x){$('dupt').textContent=`RO ${x.ro} is already logged on ${md(x.date)}.`;$('merge').onclick=()=>{
+    dr.lines=[...x.lines.map(l=>line(!!l.up,{d:l.d,h:l.h??'',p:pay(l.p),date:l.date||null})),...dr.lines.filter(l=>l.on!==null||l.d||l.h!=='').map(l=>({...l,date:l.date||(dr.date!==x.date?dr.date:null)}))];
+    dr.id=x.id;dr.at=x.at;dr.date=x.date;form()}}
+  keep()}
+function lines(){
+  for(const u of[0,1])$('L'+u).innerHTML=dr.lines.filter(l=>+l.up===u).map(l=>`<div class="ln ${l.on===false?'off':''}" data-k="${l.k}">
+${l.on!==null?`<label class="chk"><input type="checkbox" id="c${l.k}" data-f="on" ${l.on?'checked':''}>I worked this line</label>`:''}
+<label>Job<input id="d${l.k}" data-f="d" value="${esc(l.d)}" autocomplete="off" placeholder="${u?'Cabin air filter':'Front brake pads'}"></label><label>Hours<input id="h${l.k}" data-f="h" value="${esc(l.h)}" inputmode="decimal" autocomplete="off" placeholder="0.0"></label>
+<div class="seg" role="group" aria-label="Who pays">${Object.keys(PAY).map(k=>`<button data-p="${k}" aria-pressed="${l.p===k}">${PAY[k]}</button>`).join('')}</div>
+<div class="ft">${l.date?`<label>Done <input type="date" id="t${l.k}" data-f="date" value="${esc(l.date)}"></label>`:'<button class="link" data-a="day">Different day</button>'}<button class="rm" data-a="rm">Delete line</button></div></div>`).join('');
+  const s=dr.lines.some(l=>l.on!==null);$('all').hidden=$('tip').hidden=!s;sums()}
+function form(){$('edt').textContent=dr.id?'Edit RO':'New RO';$('ro').value=dr.ro;$('date').value=dr.date;$('del').hidden=!dr.id;$('more').hidden=!canScan;lines()}
+function pics(){const p=$('pics');p.hidden=true;p.open=false;p.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));p.children[1].replaceChildren()}
+function open(x){dr=x;askOff();pics();$('read').hidden=true;form();if(!$('ed').open)$('ed').showModal();document.querySelector('.db').scrollTop=0}
+const fresh=()=>({id:null,ro:'',date:today(),lines:[]});
+const edit=r=>open({id:r.id,at:r.at,ro:String(r.ro??''),date:r.date,lines:(r.lines||[]).map(l=>line(!!l.up,{d:l.d||'',h:l.h??'',p:pay(l.p),date:l.date||null}))});
+function shut(){ctl?.abort();ctl=null;dr=null;keep();$('ed').close();if(!$('toast').hidden)document.body.append($('toast'))}
+function discard(){const o=dr,dirty=o&&mine().length&&!o.id;shut();if(dirty)toast('Not saved.','Bring it back',()=>open(o))}
+
+async function shrink(f){try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,2400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise((y,n)=>c.toBlob(x=>x?y(x):n(),'image/jpeg',.92))}catch{return f}}
+async function scan(files){
+  files=[...files];if(!files.length)return;
+  if(!dr)open(fresh());
+  const me=dr,c=ctl=new AbortController(),say=(t,s)=>{$('read').hidden=false;$('readt').textContent=t;$('stop').hidden=!s};
+  say('Reading the ticket on your phone. The first time takes longer while the reader downloads.',true);$('more').disabled=true;
+  try{
+    const mx=4,im=await Promise.all(files.slice(0,mx).map(shrink));
+    if(dr!==me||c.signal.aborted)return;
+    for(const b of im){const i=new Image;i.alt='Ticket photo';i.src=URL.createObjectURL(b);$('pics').children[1].append(i)}$('pics').hidden=false;
+    const r={ro:'',lines:[]};for(const b of im){const x=await readTicket(b,{signal:c.signal});r.ro=r.ro||x.ro;r.lines.push(...x.lines)}
+    if(dr!==me||c.signal.aborted)return;
+    if(!dr.ro.trim()&&r?.ro)dr.ro=String(r.ro).slice(0,40);
+    const MPI=/^(complimentary |perform )*(video )?(multi[\s-]?point|mpi)( video)?( inspect\w*)?( video)?\.?$/i;
+    const has=new Set(dr.lines.map(l=>l.d.trim().toLowerCase()));
+    const got=(Array.isArray(r?.lines)?r.lines:[]).filter(l=>l?.desc&&!MPI.test(String(l.desc).trim())&&!has.has(String(l.desc).trim().toLowerCase())).slice(0,60).map(l=>line(false,{d:String(l.desc).slice(0,120),h:num(l.hours)??'',p:{warranty:'w',customer:'c',internal:'i'}[l.pay]||null,on:false,date:dr.id&&dr.date!==today()?today():null}));
+    dr.lines=[...dr.lines.filter(l=>l.up||l.d||l.h!==''),...got];form();
+    say(got.length?`Found ${got.length} line${got.length>1?'s':''}. Check the RO # and every line against your ticket, since the reader can miss one. Then tick the ones you worked.${files.length>mx?` Only the first ${mx} photos were read.`:''}`:'No new job lines found. Try a closer, flatter photo, or type them in below.',false);
+  }catch(e){if(dr===me&&e?.code!=='cancelled')say(navigator.onLine===false?'The first scan needs a signal to download the ticket reader. Type the lines in for now.':"Couldn't read that photo. Try again, or type the lines in.",false)}
+  finally{$('more').disabled=false;if(ctl===c)ctl=null}
+}
+let q=[],qi=0;
+const askOff=()=>{q=[];$('ask').hidden=true;document.querySelector('.db').hidden=document.querySelector('.df').hidden=false};
+const seg=p=>$('ask').querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+function ask(){const l=q[qi];if(!l){askOff();lines();return write()}
+  document.querySelector('.db').hidden=document.querySelector('.df').hidden=true;$('ask').hidden=false;$('ask').scrollTop=0;
+  $('askn').textContent=`${dr.ro.trim()?'RO '+dr.ro.trim()+', job':'Job'} ${qi+1} of ${q.length} that needs pay`;$('askj').textContent=l.d.trim()||'No description';
+  $('askh').value=l.h;seg(l.p);$('asknext').textContent=qi===q.length-1?'Save':'Next';$('askh').focus({preventScroll:true})}
+$('askh').oninput=e=>{q[qi].h=e.target.value;keep()};
+$('ask').querySelector('.seg').onclick=e=>{const p=e.target.dataset.p;if(p){q[qi].p=p;seg(p);keep()}};
+$('asknext').onclick=()=>{const l=q[qi];if(!l)return;if(num(l.h)==null){$('askh').focus();return toast('Enter the hours it pays, like 1.5.')}if(!l.p)return toast('Pick customer pay, warranty or internal.');qi++;ask()};
+$('askskip').onclick=()=>{const l=q[qi];if(!l)return;if(num(l.h)==null)l.h='';qi++;ask()};
+$('askback').onclick=()=>{askOff();lines()};
+async function save(){
+  const ls=mine();if(!ls.length&&dr.id&&!dr.lines.some(l=>l.on===false))return toast('No lines left on this RO.','Delete RO',del);
+  if(!ls.length)return toast(dr.lines.some(l=>l.on===false)?'Tick the lines you worked first.':'Add at least one job line first.');
+  const bad=ls.find(l=>String(l.h).trim()&&num(l.h)==null);if(bad){$('h'+bad.k).focus();return toast('Hours should be a number, like 1.5.')}
+  q=ls.filter(l=>num(l.h)==null||!l.p);qi=0;if(q.length)return ask();
+  return write()}
+async function write(){
+  const ls=mine();
+  if(!db||state==='gone')return toast("Can't save right now. Your entry is kept here.");
+  const b=$('save');b.disabled=true;b.textContent='Saving…';const me=dr;
+  try{
+    const ref=me.id?db.doc('ros/'+me.id):db.collection('ros').doc(),date=me.date||today();
+    await ref.set({ro:me.ro.trim(),date,at:me.at||Date.now(),lines:ls.map(l=>({d:l.d.trim(),h:num(l.h),up:l.up,p:l.p,date:l.date&&l.date!==date?l.date:null}))});
+    if(dr===me){const w=wk(date);shut();week=w;follow=w===wk(today());$('find').value='';draw();toast('Saved.');navigator.storage?.persist?.().catch(()=>{})}
+  }catch(e){toast(e?.code==='quota_exceeded'?'This phone is out of space for the app. Save a backup, then delete some old ROs.':"Didn't save. Tap Save again.")}
+  finally{b.disabled=false;b.textContent='Save'}
+}
+async function del(){const r=docs.find(x=>x.id===dr.id);if(!r)return shut();const{id,...body}=r;
+  try{await db.doc('ros/'+id).delete();shut();toast('RO deleted.','Undo',()=>db.doc('ros/'+id).set(JSON.parse(JSON.stringify(body))).catch(()=>toast("Couldn't bring it back.")))}catch{toast("Didn't delete. Try again.")}}
+
+$('prev').onclick=()=>{week=plus(week,-7);follow=false;draw()};
+$('next').onclick=()=>{week=plus(week,7);follow=week===wk(today());draw()};
+$('find').oninput=draw;$('find').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('clear').onclick=()=>{$('find').value='';draw();$('find').focus()};
+$('look').onclick=()=>{$('find').focus({preventScroll:true});$('find').select();$('fbox').scrollIntoView()};
+$('list').onclick=e=>{const b=e.target.closest('.ro'),r=b&&docs.find(x=>x.id===b.dataset.id);if(r)edit(r)};
+$('weeks').onclick=e=>{const b=e.target.closest('.wk');if(b){week=b.dataset.w;follow=week===wk(today());draw();scrollTo(0,0)}};
+$('copy').onclick=async()=>{const clean=s=>String(s??'').replace(/[\t\r\n]+/g,' ').replace(/^([=+\-@])/,"'$1");
+  const t=flat().filter(l=>l.date>=week&&l.date<=plus(week,6)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).map(l=>[l.date,clean(l.r.ro),clean(l.d+(l.up?' (upsell)':'')),l.h??'',PAY[l.p]||''].join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(t);toast('Copied. Paste into the Date column of Job log.')}catch{toast("Copying isn't allowed here.")}};
+$('scan').onclick=$('more').onclick=()=>{if(!canScan)return toast('Photo reading is still loading or not available here.');$('file').value='';$('file').click()};
+$('file').onchange=e=>scan(e.target.files);
+$('hand').onclick=()=>{const f=fresh();f.lines.push(line(false));open(f)};
+$('cancel').onclick=discard;$('ed').addEventListener('cancel',e=>{e.preventDefault();discard()});
+$('stop').onclick=()=>{ctl?.abort();$('read').hidden=true};
+$('save').onclick=save;$('del').onclick=del;
+$('all').onclick=()=>{dr.lines.forEach(l=>{if(l.on===false)l.on=true});lines()};
+for(const u of[0,1]){$('add'+u).onclick=()=>{const l=line(!!u,{date:dr.id&&dr.date!==today()?today():null});dr.lines.push(l);lines();$('d'+l.k).focus()};
+  const el=$('L'+u),of=e=>dr.lines.find(l=>l.k===e.target.closest('.ln')?.dataset.k);
+  el.oninput=e=>{const l=of(e),f=e.target.dataset.f;if(!f||!l)return;if(f==='on'){l.on=e.target.checked;e.target.closest('.ln').classList.toggle('off',!l.on)}else l[f]=e.target.value;sums()};
+  el.onclick=e=>{const a=e.target.dataset.a,q=e.target.dataset.p,l=(a||q)&&of(e);if(!l)return;if(q){l.p=l.p===q?null:q;e.target.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===l.p));return sums()}if(a==='rm'){const me=dr,i=dr.lines.indexOf(l);dr.lines=dr.lines.filter(x=>x!==l);toast(`Deleted ${l.d.trim()||'line'}.${me.id?' Tap Save to keep the change.':''}`,'Undo',()=>{if(dr===me){dr.lines.splice(i,0,l);lines()}})}else l.date=dr.date||today();lines()}}
+$('ro').oninput=e=>{dr.ro=e.target.value;sums()};$('date').onchange=e=>{dr.date=e.target.value||today();e.target.value=dr.date;sums()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+
+const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('inst').hidden=!!app;
+const bkNote=()=>{const t=+store.get('last-backup');$('bk').textContent=t?'Last backup: '+new Date(t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.':'You haven\'t saved a backup yet.'};bkNote();
+$('out').onclick=async()=>{if(!docs.length)return toast('Nothing to back up yet.');
+  const f=new File([JSON.stringify({app:'flat-rate-log',v:1,ros:docs})],`flat-rate-backup-${today()}.json`,{type:'application/json'});
+  try{if(/iP(hone|ad|od)|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+    store.set('last-backup',Date.now());bkNote();toast('Backup made. Keep it somewhere safe, like Files or your email.')}catch(e){if(e?.name!=='AbortError')toast("Couldn't make the backup. Try again.")}};
+$('in').onclick=()=>{$('bfile').value='';$('bfile').click()};
+$('bfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='flat-rate-log'||!Array.isArray(j.ros))throw 0;
+  const day=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(D(v))?v:null,have=new Set(docs.map(d=>d.id));let n=0,k=0;
+  for(const x of j.ros){const id=String(x?.id??''),date=day(x?.date);if(!/^[\w-]{1,40}$/.test(id)||!date||!Array.isArray(x.lines))continue;if(have.has(id)){k++;continue}
+    await db.doc('ros/'+id).set({ro:String(x.ro??'').slice(0,40),date,at:Number(x.at)||0,lines:x.lines.slice(0,200).map(l=>({d:String(l?.d??'').slice(0,200),h:num(l?.h),up:!!l?.up,p:pay(l?.p),date:day(l?.date)}))});n++}
+  toast(`Restored ${n} RO${n===1?'':'s'}.${k?` ${k} already here were left alone.`:''}`)}catch{toast("That file isn't a Flat rate log backup, or it couldn't be saved.")}};
+draw();
+const boot=d=>{let x=d?.dr;if(!x)try{x=JSON.parse(localStorage.getItem(KEY))}catch{}if(x?.lines&&!dr)open(x)};
+boot();
+(async()=>{
+  const t=setTimeout(()=>{if(state==='load'){state='slow';draw()}},10000);
+  db=openStore();
+  if(!db){clearTimeout(t);state='gone';return draw()}
+  db.collection('ros').onSnapshot(s=>{if(s.empty&&s.metadata.fromCache)return;clearTimeout(t);docs=s.docs.map(x=>({id:x.id,...x.data()})).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.date)).sort((a,b)=>(b.at||0)-(a.at||0));state='ok';draw();if(dr)sums()},()=>{clearTimeout(t);state='gone';draw()});
+})();
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>

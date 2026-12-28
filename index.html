@@ -99,7 +99,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <p id="bk"></p><div class="two"><button id="out">Save a backup</button><button id="in">Restore a backup</button></div></section>
 <input type="file" id="bfile" accept=".json,application/json" hidden aria-label="Backup file">
 </main>
-<div class="dock"><div class="w"><button class="go" id="scan">Scan ticket</button><button id="hand">Add by hand</button><button id="look">Find RO</button></div></div>
+<div class="dock"><div class="w"><button class="go" id="scan">Scan</button><button id="hand">Add by hand</button><button id="look">Find RO</button></div></div>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden aria-label="Ticket photo">
 
 <dialog id="ed" aria-labelledby="edt">
@@ -108,7 +108,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <div class="two"><label>RO #<input id="ro" autocomplete="off" inputmode="text"></label><label>Date done<input id="date" type="date"></label></div>
 <div class="box warn" id="dup" hidden><span id="dupt"></span> <button id="merge">Add these lines to it</button></div>
 <div class="box" id="read" role="status" hidden><span id="readt"></span> <button id="stop">Stop</button></div>
-<button class="add" id="more" style="margin-top:12px">Scan a ticket photo</button>
+<button class="add" id="more" style="margin-top:12px">Scan the RO or Reynolds screen</button>
 <details id="pics" class="box" hidden><summary>Check against the photo</summary><div></div></details>
 <h3>Ticket lines <button class="link" id="all" hidden>All mine</button></h3>
 <p id="tip" hidden>Tick the lines you worked. Unticked lines won't be saved. If the customer declined a job, tap Delete line. When you tap Save, you'll be asked the pay for any line that's missing it.</p>
@@ -166,20 +166,21 @@ function draw(){
     const n=new Set(f.map(l=>l.r.id)).size,cut=[...new Set(f.map(l=>l.date))].sort().reverse()[99];
     $('list').innerHTML=n?`<p class="msg">${n} RO${n>1?'s':''} found, ${H(total(f))} hours. Tap one to open it.</p>`+days(cut?f.filter(l=>l.date>=cut):f,true):`<p class="msg">Nothing in your log matches “${esc($('find').value.trim())}”.</p>`;
     $('weeks').innerHTML='';return}
-  $('list').innerHTML=ls.length?days(ls):`<p class="msg">${cur?'No jobs yet this pay week. Scan a ticket or add one by hand.':'No jobs logged in this pay week.'}</p>`;
+  $('list').innerHTML=ls.length?days(ls):`<p class="msg">${cur?'No jobs yet this pay week. Scan a paper RO or a Reynolds screen, or add one by hand.':'No jobs logged in this pay week.'}</p>`;
   const t={};for(const l of all)t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);
   const ws=Object.keys(t).sort().reverse().slice(0,26),m=Math.max(1,...ws.map(w=>t[w]));
   $('weeks').innerHTML=ws.length>1?'<h2>Pay weeks</h2>'+ws.map(w=>`<button class="wk" data-w="${w}"><span>${md(w)} – ${md(plus(w,6))}</span><i style="width:${t[w]/m*100}%"></i><span>${H(t[w])}</span></button>`).join(''):'';
 }
 
 // editor
-const line=(up,o)=>({k:Math.random().toString(36).slice(2),d:'',h:'',up,p:up?'c':null,date:null,on:null,...o});
+const line=(up,o)=>({k:Math.random().toString(36).slice(2),d:'',h:'',up,op:'',p:up?'c':null,date:null,on:null,...o});
 const keep=()=>{try{dr?localStorage.setItem(KEY,JSON.stringify(dr)):localStorage.removeItem(KEY)}catch{}};
 const mine=()=>dr.lines.filter(l=>l.on!==false&&(l.d.trim()||num(l.h)!=null));
 function sums(){$('sum').textContent=H(mine().reduce((t,l)=>t+(num(l.h)||0),0))+' hrs';
   const x=!dr.id&&dr.ro.trim()&&docs.find(r=>String(r.ro).trim().toLowerCase()===dr.ro.trim().toLowerCase());
   $('dup').hidden=!x;if(x){$('dupt').textContent=`RO ${x.ro} is already logged on ${md(x.date)}.`;$('merge').onclick=()=>{
-    dr.lines=[...x.lines.map(l=>line(!!l.up,{d:l.d,h:l.h??'',p:pay(l.p),date:l.date||null})),...dr.lines.filter(l=>l.on!==null||l.d||l.h!=='').map(l=>({...l,date:l.date||(dr.date!==x.date?dr.date:null)}))];
+    const old=x.lines.map(l=>line(!!l.up,{d:l.d,h:l.h??'',p:pay(l.p),op:l.op||'',date:l.date||null})),b=blend(old,dr.lines.filter(l=>l.on!==null||l.d||l.h!==''));
+    dr.lines=[...old,...b.rest.map(l=>({...l,date:l.date||(dr.date!==x.date?dr.date:null)}))];toast([b.fill?`Filled in pay on ${b.fill} line${b.fill>1?'s':''}.`:'',...b.diff,'Tap Save to keep it.'].filter(Boolean).join(' '));
     dr.id=x.id;dr.at=x.at;dr.date=x.date;form()}}
   keep()}
 function lines(){
@@ -193,28 +194,41 @@ function form(){$('edt').textContent=dr.id?'Edit RO':'New RO';$('ro').value=dr.r
 function pics(){const p=$('pics');p.hidden=true;p.open=false;p.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));p.children[1].replaceChildren()}
 function open(x){dr=x;askOff();pics();$('read').hidden=true;form();if(!$('ed').open)$('ed').showModal();document.querySelector('.db').scrollTop=0}
 const fresh=()=>({id:null,ro:'',date:today(),lines:[]});
-const edit=r=>open({id:r.id,at:r.at,ro:String(r.ro??''),date:r.date,lines:(r.lines||[]).map(l=>line(!!l.up,{d:l.d||'',h:l.h??'',p:pay(l.p),date:l.date||null}))});
+const edit=r=>open({id:r.id,at:r.at,ro:String(r.ro??''),date:r.date,lines:(r.lines||[]).map(l=>line(!!l.up,{d:l.d||'',h:l.h??'',p:pay(l.p),op:l.op||'',date:l.date||null}))});
 function shut(){ctl?.abort();ctl=null;dr=null;keep();$('ed').close();if(!$('toast').hidden)document.body.append($('toast'))}
 function discard(){const o=dr,dirty=o&&mine().length&&!o.id;shut();if(dirty)toast('Not saved.','Bring it back',()=>open(o))}
 
+const opk=o=>String(o||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/[S]/g,'5').replace(/Z/g,'2').replace(/[OQ]/g,'0').replace(/I/g,'1').replace(/B/g,'8');
+const same=(a,b)=>{const x=a.d.toLowerCase().replace(/[^a-z]/g,''),y=b.d.toLowerCase().replace(/[^a-z]/g,'');return x===y||Math.min(x.length,y.length)>=6&&x.slice(0,8)===y.slice(0,8)||Math.min(x.length,y.length)>=6&&(x.endsWith(y)||y.endsWith(x))};
+function blend(list,got){
+  const used=new Set(),rest=[],diff=[];let fill=0;
+  const tests=[(a,b)=>a.op&&opk(a.op)===opk(b.op)&&same(a,b),same,(a,b)=>a.op&&opk(a.op).length>4&&opk(a.op)===opk(b.op)],hit=new Map();
+  for(const t of tests)for(const g of got)if(!hit.has(g)){const m=list.find(l=>!used.has(l)&&t(l,g));if(m){used.add(m);hit.set(g,m)}}
+  for(const g of got){const m=hit.get(g);if(!m){rest.push(g);continue}
+    const a=num(m.h),b=num(g.h);let f=false;if(a==null&&b!=null){m.h=g.h;f=true}else if(b!=null&&a!==b)diff.push(`${m.d||g.d}: you have ${H(a)}, the photo shows ${H(b)}.`);
+    if(!m.p&&g.p){m.p=g.p;f=true}if(!m.op&&g.op)m.op=g.op;if(f)fill++}
+  return{rest,fill,diff}}
 async function shrink(f){try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,2400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise((y,n)=>c.toBlob(x=>x?y(x):n(),'image/jpeg',.92))}catch{return f}}
 async function scan(files){
   files=[...files];if(!files.length)return;
   if(!dr)open(fresh());
   const me=dr,c=ctl=new AbortController(),say=(t,s)=>{$('read').hidden=false;$('readt').textContent=t;$('stop').hidden=!s};
-  say('Reading the ticket on your phone. The first time takes longer while the reader downloads.',true);$('more').disabled=true;
+  say('Reading the photo on your phone. This can take a minute, and longer the first time.',true);$('more').disabled=true;
   try{
     const mx=4,im=await Promise.all(files.slice(0,mx).map(shrink));
     if(dr!==me||c.signal.aborted)return;
     for(const b of im){const i=new Image;i.alt='Ticket photo';i.src=URL.createObjectURL(b);$('pics').children[1].append(i)}$('pics').hidden=false;
-    const r={ro:'',lines:[]};for(const b of im){const x=await readTicket(b,{signal:c.signal});r.ro=r.ro||x.ro;r.lines.push(...x.lines)}
+    const r={ro:'',lines:[],more:false};let odd='';for(const b of im){const x=await readTicket(b,{signal:c.signal});if(r.ro&&x.ro&&x.ro!==r.ro){odd=x.ro;continue}r.ro=r.ro||x.ro;r.more=r.more||!!x.more;
+      const as=l=>({d:l.desc,h:l.hours??'',p:l.pay,op:l.op||'',l}),have=r.lines.map(as),b2=blend(have,x.lines.map(as));r.lines=[...have,...b2.rest].map(q=>({desc:q.d,hours:num(q.h),pay:q.p,op:q.op}))}
     if(dr!==me||c.signal.aborted)return;
+        const MPI=/^(complimentary |perform )*(video )?(multi[\s-]?point|mpi)( video)?( inspect\w*)?( video)?\.?$/i;
+    const cand=(Array.isArray(r?.lines)?r.lines:[]).filter(l=>l?.desc&&!MPI.test(String(l.desc).trim())&&!/MPI$/i.test(l.op||'')).slice(0,60).map(l=>line(false,{d:String(l.desc).slice(0,120),op:String(l.op||'').slice(0,24),h:num(l.hours)||'',p:{warranty:'w',customer:'c',internal:'i'}[l.pay]||null,on:false,date:dr.id&&dr.date!==today()?today():null}));
+    const clash=dr.ro.trim()&&r?.ro&&String(r.ro).trim()!==dr.ro.trim()&&dr.lines.some(l=>l.d||l.h!=='');
+    if(clash)return say(`That photo is RO ${r.ro}, but this is RO ${dr.ro}. Nothing was added. Save this one, then scan the other.`,false);
     if(!dr.ro.trim()&&r?.ro)dr.ro=String(r.ro).slice(0,40);
-    const MPI=/^(complimentary |perform )*(video )?(multi[\s-]?point|mpi)( video)?( inspect\w*)?( video)?\.?$/i;
-    const has=new Set(dr.lines.map(l=>l.d.trim().toLowerCase()));
-    const got=(Array.isArray(r?.lines)?r.lines:[]).filter(l=>l?.desc&&!MPI.test(String(l.desc).trim())&&!has.has(String(l.desc).trim().toLowerCase())).slice(0,60).map(l=>line(false,{d:String(l.desc).slice(0,120),h:num(l.hours)??'',p:{warranty:'w',customer:'c',internal:'i'}[l.pay]||null,on:false,date:dr.id&&dr.date!==today()?today():null}));
+    const {rest:got,fill,diff}=blend(dr.lines,cand);
     dr.lines=[...dr.lines.filter(l=>l.up||l.d||l.h!==''),...got];form();
-    say(got.length?`Found ${got.length} line${got.length>1?'s':''}. Check the RO # and every line against your ticket, since the reader can miss one. Then tick the ones you worked.${files.length>mx?` Only the first ${mx} photos were read.`:''}`:'No new job lines found. Try a closer, flatter photo, or type them in below.',false);
+    say([fill?`Filled in pay on ${fill} line${fill>1?'s':''}.`:'',got.length?`Found ${got.length} line${got.length>1?'s':''}. Check the RO #, hours and every line, since the reader can miss things. Then tick the ones you worked.`:fill||diff.length?'':cand.length?'Those lines are already here, with nothing new to add.':'No new job lines found. Try a closer, straighter photo, or type them in below.',...diff.map(d=>d+' Yours was kept.'),odd?`One photo was a different RO (${odd}) and was skipped.`:'',r?.more?'Other ROs on the screen were skipped. Scan those one at a time.':'',files.length>mx?`Only the first ${mx} photos were read.`:''].filter(Boolean).join(' '),false);
   }catch(e){if(dr===me&&e?.code!=='cancelled')say(navigator.onLine===false?'The first scan needs a signal to download the ticket reader. Type the lines in for now.':"Couldn't read that photo. Try again, or type the lines in.",false)}
   finally{$('more').disabled=false;if(ctl===c)ctl=null}
 }
@@ -242,7 +256,7 @@ async function write(){
   const b=$('save');b.disabled=true;b.textContent='Saving…';const me=dr;
   try{
     const ref=me.id?db.doc('ros/'+me.id):db.collection('ros').doc(),date=me.date||today();
-    await ref.set({ro:me.ro.trim(),date,at:me.at||Date.now(),lines:ls.map(l=>({d:l.d.trim(),h:num(l.h),up:l.up,p:l.p,date:l.date&&l.date!==date?l.date:null}))});
+    await ref.set({ro:me.ro.trim(),date,at:me.at||Date.now(),lines:ls.map(l=>({d:l.d.trim(),h:num(l.h),up:l.up,p:l.p,op:String(l.op||'').slice(0,24),date:l.date&&l.date!==date?l.date:null}))});
     if(dr===me){const w=wk(date);shut();week=w;follow=w===wk(today());$('find').value='';draw();toast('Saved.');navigator.storage?.persist?.().catch(()=>{})}
   }catch(e){toast(e?.code==='quota_exceeded'?'This phone is out of space for the app. Save a backup, then delete some old ROs.':"Didn't save. Tap Save again.")}
   finally{b.disabled=false;b.textContent='Save'}
@@ -284,7 +298,7 @@ $('in').onclick=()=>{$('bfile').value='';$('bfile').click()};
 $('bfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='flat-rate-log'||!Array.isArray(j.ros))throw 0;
   const day=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(D(v))?v:null,have=new Set(docs.map(d=>d.id));let n=0,k=0;
   for(const x of j.ros){const id=String(x?.id??''),date=day(x?.date);if(!/^[\w-]{1,40}$/.test(id)||!date||!Array.isArray(x.lines))continue;if(have.has(id)){k++;continue}
-    await db.doc('ros/'+id).set({ro:String(x.ro??'').slice(0,40),date,at:Number(x.at)||0,lines:x.lines.slice(0,200).map(l=>({d:String(l?.d??'').slice(0,200),h:num(l?.h),up:!!l?.up,p:pay(l?.p),date:day(l?.date)}))});n++}
+    await db.doc('ros/'+id).set({ro:String(x.ro??'').slice(0,40),date,at:Number(x.at)||0,lines:x.lines.slice(0,200).map(l=>({d:String(l?.d??'').slice(0,200),h:num(l?.h),up:!!l?.up,p:pay(l?.p),op:String(l?.op??'').slice(0,24),date:day(l?.date)}))});n++}
   toast(`Restored ${n} RO${n===1?'':'s'}.${k?` ${k} already here were left alone.`:''}`)}catch{toast("That file isn't a Flat rate log backup, or it couldn't be saved.")}};
 draw();
 const boot=d=>{let x=d?.dr;if(!x)try{x=JSON.parse(localStorage.getItem(KEY))}catch{}if(x?.lines&&!dr)open(x)};

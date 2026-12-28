@@ -10,9 +10,9 @@ const RIGHT=/^(MILEAGE|QUALITY|INSP|RENTAL|DAYS|FLEET|AMOUNT|VENDOR|APPROVAL|CON
 function area(ws){
   const h=pad(ws),tops=ws.filter(w=>TOP.test(w.n)).map(w=>w.y),top=tops.length?Math.max(...tops):-1e9;
   // a garbled code still sits after a pay letter, or before a wide gap and a title
-  const shape=w=>{if(isOp(w.t)&&w.c>=20)return true;if(w.n.length<5||!/\d/.test(w.n)||!/[A-Z]/.test(w.n)||/^\d+$/.test(w.n))return false;
+  const shape=w=>{if(isOp(w.t)&&w.c>=20)return true;if(w.n.length<5||!/\d/.test(w.n))return false;const digits=/^\d+$/.test(w.n);
     const row=ws.filter(q=>q!==w&&Math.abs(q.y-w.y)<h*.7),nx=row.filter(q=>q.x0>w.x1).sort((p,q)=>p.x0-q.x0)[0],gap=nx&&/[A-Z]{3}/.test(nx.n)&&nx.x0-w.x1>h*1.8;
-    return gap&&(/^[A-Z0-9]?\d/.test(w.n)||row.some(q=>MARK.test(q.t.replace(/[^A-Za-z]/g,''))&&q.x1<=w.x0+3&&w.x0-q.x1<h*4))};
+    return gap&&(!digits&&/[A-Z]/.test(w.n)&&/^[A-Z0-9]?\d/.test(w.n)||w.c>=20&&row.some(q=>MARK.test(q.t.replace(/[^A-Za-z]/g,''))&&q.x1<=w.x0+3&&w.x0-q.x1<h*4))};
   const ops=ws.filter(w=>shape(w)&&w.n.length<17&&w.y>top+h*.7).sort((a,b)=>a.y-b.y);
   if(!ops.length)return null;
   const xs=ops.map(o=>o.x0).sort((a,b)=>a-b),mx=xs[xs.length>>1],col=ops.filter(o=>Math.abs(o.x0-mx)<h*8);
@@ -53,7 +53,33 @@ parse.zone=raw=>{const ws=prep(raw),a=area(ws);
     return{h,x0:lo,x1:rs.length?Math.min(...rs)-h*.2:lo+(hi-lo)*.68,y0:top+h,y1:Math.max(...ws.map(w=>w.y))}}
   const y=a.col.map(o=>o.y),x1=a.right<1e9?a.right:a.mx+a.h*52;return{h:a.h,x0:a.mx-a.h*6,x1,y0:Math.max(a.top+a.h,Math.min(...y)-a.h*9),y1:Math.max(...y)+a.h*12}};
 // both readings, matched by height on the page; the surer one wins
-parse.merge=(a,b)=>{const out=b.lines.map(l=>({...l})),h=a.h;for(const l of a.lines){const m=out.find(o=>Math.abs(o.y-l.y)<h);if(!m)out.push(l);else{if(l.q>m.q+3)m.desc=l.desc;m.pay=m.pay&&l.pay&&m.pay!==l.pay?null:m.pay||l.pay}}
+parse.merge=(a,b)=>{const out=b.lines.map(l=>({...l})),h=a.h;for(const l of a.lines){const m=out.find(o=>Math.abs(o.y-l.y)<h);if(!m)out.push(l);else{const p=l.desc.toLowerCase(),q=m.desc.toLowerCase();if(p!==q&&(p.includes(q)&&l.q>45||!q.includes(p)&&l.q>m.q+3))m.desc=l.desc;m.pay=m.pay&&l.pay&&m.pay!==l.pay?null:m.pay||l.pay}}
   return{ro:a.ro,lines:out.sort((p,q)=>p.y-q.y),h}};
+// ---- Reynolds screen: the Jobs table, read by its column headings ----
+const HEAD={DESCRIPTION:3,CWI:3,FLAT:3,HOURS:2,PARTIAL:2,ACTUAL:1,EST:1,TECH:1,STATUS:1,FINISHED:0,REMA:1,OPER:1,JOB:1,NAME:1,TIME:1,START:1};
+// finds the heading row: {k,m} is the line y=kx+m through it, plus where each heading sits
+parse.head=raw=>{const ws=prep(raw),hs=ws.filter(w=>HEAD[w.n]&&w.c>=35),d=hs.filter(w=>w.n==='DESCRIPTION'),f=hs.filter(w=>w.n==='FLAT');let best=null;
+  for(const a of [...d,...hs.filter(w=>/^(STATUS|OPER|CWI)$/.test(w.n))])for(const b of [...f,...hs.filter(w=>/^(PARTIAL|HOURS|CWI|ACTUAL)$/.test(w.n))]){if(b.x0-a.x1<60)continue;const k=(b.y-a.y)/(b.x0-a.x0);if(Math.abs(k)>.2)continue;const h=a.y1-a.y0,on=hs.filter(w=>Math.abs(w.y-(a.y+k*(w.x0-a.x0)))<h*.8),sc=on.reduce((t,w)=>t+HEAD[w.n],0);if(!best||sc>best.sc)best={sc,on}}
+  if(!best||best.sc<10||!best.on.some(w=>w.n==='FLAT'||w.n==='CWI'))return null;
+  const on=best.on,n=on.length,mx=on.reduce((t,w)=>t+w.x0,0)/n,my=on.reduce((t,w)=>t+w.y,0)/n,k=on.reduce((t,w)=>t+(w.x0-mx)*(w.y-my),0)/on.reduce((t,w)=>t+(w.x0-mx)**2,0),m=my-k*mx,h=pad(on),row=ws.filter(w=>Math.abs(w.y-(k*w.x0+m))<h*.9).sort((a,b)=>a.x0-b.x0);
+  const get=re=>row.find(w=>re.test(w.n)),flat=get(/^FLAT/),hrs=flat&&row.find(w=>/^HOURS?$/.test(w.n)&&w.x0>flat.x0&&w.x0-flat.x1<h*2),desc=get(/^DESCRIP/),est=get(/^EST$/),cwi=get(/^C(W|VV|V|M)[IL1T]?$/)||(est&&{x0:est.x0-h*3.4,x1:est.x0-h*.7}),next=desc&&row.find(w=>w.x0>desc.x1+h*.5);
+  return{k,m,h,row,flat:flat&&{x0:flat.x0-h*.3,x1:(hrs?hrs.x1:flat.x1+(flat.x1-flat.x0)*1.9)+h*.5},desc:desc&&{x0:desc.x0-h*.6,x1:Math.max(next?next.x0:0,desc.x1+h*3)},cwi:cwi&&{x0:cwi.x0-h*.35,x1:cwi.x1+h*.2}}};
+const WORDS='DRIVEABILITY INSPECTION MAINTENANCE REPLACEMENT TRANSMISSION ALIGNMENT DIAGNOSIS DIAGNOSTIC SERVICE SUSPENSION ELECTRICAL CONDITIONING STEERING BATTERY'.split(' ');
+const far=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+const finish=t=>{const a=t.split(' '),l=a[a.length-1].toUpperCase(),f=l.length>4&&(WORDS.find(w=>w!==l&&w.startsWith(l))||l.length>7&&WORDS.find(w=>[0,1,2].some(n=>far(l,w.slice(0,l.length+n))<=2)));if(f)a[a.length-1]=f;return a.join(' ')};
+const sent=t=>t.toLowerCase().replace(/^./,c=>c.toUpperCase());
+const dec=w=>{const m=w.t.replace(/[^0-9.,]/g,'').replace(',','.');return/^\d{1,2}\.\d{1,2}$/.test(m)?+m:null};
+parse.screen=(raw,H)=>{const h=H.h,ws=prep(raw).map(w=>({...w,v:w.y-(H.k*(w.x0+w.x1)/2+H.m)})),mid=w=>(w.x0+w.x1)/2,dx=H.desc?H.desc.x0:0,rows=[];
+  const total=Math.min(...ws.filter(w=>/^(TOTAL|COMPLAINT)$/.test(w.n)&&w.v>h*1.5&&mid(w)<dx+h*8).map(w=>w.v),1e9);
+  // a row starts with an operation code, or an RO number and job number, left of the description
+  for(const w of ws.filter(w=>w.v>h&&w.v<total-h*.5&&w.x1<dx+h&&w.x1>dx-h*14&&(/^\d{2}[A-Z0-9]{3,}$/.test(w.n)&&/[A-Z]/.test(w.n)||/^\d{6}$/.test(w.n))).sort((a,b)=>a.v-b.v)){const l=rows[rows.length-1];if(l&&w.v-l.v<h*.8){l.n++;continue}rows.push({v:w.v,n:1})}
+  const ros=new Map(),vote=(k,c)=>ros.set(k,(ros.get(k)||0)+c),out=[];
+  for(const w of ws){const m=w.t.replace(/[^0-9]/g,'');if(/^[^A-Za-z0-9]{0,2}\d{6}[^A-Za-z0-9]{0,2}$/.test(w.t.trim()))vote(m,w.c)}
+  for(const R of rows){const cell=ws.filter(w=>Math.abs(w.v-R.v)<h*.75).sort((a,b)=>a.x0-b.x0),op=cell.find(w=>w.x1<dx+h&&w.x1>dx-h*8&&/^\d{2}/.test(w.n)&&/[A-Z]/.test(w.n)),rn=cell.find(w=>/^\d{6}$/.test(w.n)&&w.x1<dx);
+    const d=H.desc?cell.filter(w=>w.x0>=H.desc.x0&&w.x0>(op?op.x1-2:0)&&mid(w)<H.desc.x1&&w.c>=40&&/[A-Z]{2}/.test(w.n)).map(w=>W(w.t)).join(' '):'';if(!d&&!op)continue;
+    const f=H.flat&&cell.filter(w=>mid(w)>H.flat.x0&&mid(w)<H.flat.x1&&w.c>=40).map(dec).find(x=>x!=null),p=H.cwi&&cell.find(w=>mid(w)>H.cwi.x0&&mid(w)<H.cwi.x1&&/^[CWI]$/.test(w.n)&&w.c>=60);
+    out.push({v:R.v,op:op?op.n:'',row:rn?rn.n:'',desc:sent(finish(d||'Job '+op.t)).slice(0,60),hours:f??null,pay:p?{C:'customer',W:'warranty',I:'internal'}[p.n]:null})}
+  let note='';const c=ws.find(w=>w.n==='COMPLAINT');if(c&&out.length===1)note=ws.filter(w=>Math.abs(w.v-c.v)<h*1.1&&w.x0>c.x1&&w.c>=70).sort((a,b)=>a.x0-b.x0).map(w=>W(w.t)).join(' ').replace(/^(C\/S|CS|CUSTOMER STATES?)\s+/i,'').toLowerCase();
+  return{ros,lines:out,note,h}};
 g.parseTicket=parse;if(typeof module!=='undefined')module.exports=parse;
 })(typeof self!=='undefined'?self:globalThis);

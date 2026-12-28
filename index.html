@@ -78,6 +78,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 .seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg button{border-radius:0;font-weight:500;padding-inline:4px;border-left-width:0}.seg button:first-child{border-radius:8px 0 0 8px;border-left-width:1px}.seg button:last-child{border-radius:0 8px 8px 0}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+#miss{flex:1;overflow-y:auto;padding:22px 16px;display:flex;flex-direction:column;gap:14px}#miss h3{font-size:30px}#miss ul{margin:0;padding-left:20px;font-size:17px;overflow-wrap:anywhere}#miss p{margin:0;font-size:17px;font-weight:600}#miss button{min-height:56px;font-size:17px;flex:none}
 #ask{flex:1;overflow-y:auto;padding:22px 16px;display:flex;flex-direction:column;gap:14px}#ask p{margin:0;color:var(--soft)}#ask h3{font-size:30px;overflow-wrap:anywhere}#ask label,#askq{font-size:17px;font-weight:600}#askh{min-height:60px;font-size:26px}#ask .seg button,#ask .go{min-height:56px;font-size:17px}
 .add{width:100%;border-style:dashed}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:520px;margin:auto;background:#1b1716;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
@@ -123,6 +124,8 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <label>How many hours does it pay?<input id="askh" inputmode="decimal" autocomplete="off" placeholder="0.0"></label>
 <b id="askq">Who pays?</b><div class="seg" role="group" aria-labelledby="askq"><button data-p="c">Customer pay</button><button data-p="w">Warranty</button><button data-p="i">Internal</button></div>
 <button class="go" id="asknext">Next</button><button id="askskip">I don't know yet</button><button class="link" id="askback">Back to the ticket</button></div>
+<div id="miss" hidden><h3 id="misst"></h3><ul id="missl"></ul><p id="missq"></p>
+<button class="go" id="missy">Yes, save too</button><button id="missn">No, leave off</button><button class="link" id="missb">Back to the ticket</button></div>
 <div class="df"><b id="sum">0.0 hrs</b><button class="go" id="save">Save</button></div>
 </dialog>
 <div id="toast" role="status" hidden><span></span><button></button></div>
@@ -234,7 +237,7 @@ async function scan(files){
   finally{$('more').disabled=false;if(ctl===c)ctl=null}
 }
 let q=[],qi=0;
-const askOff=()=>{q=[];$('ask').hidden=true;document.querySelector('.db').hidden=document.querySelector('.df').hidden=false};
+const askOff=()=>{q=[];$('ask').hidden=$('miss').hidden=true;document.querySelector('.db').hidden=document.querySelector('.df').hidden=false};
 const seg=p=>$('ask').querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
 function ask(){const l=q[qi];if(!l){askOff();lines();return write()}
   document.querySelector('.db').hidden=document.querySelector('.df').hidden=true;$('ask').hidden=false;$('ask').scrollTop=0;
@@ -245,9 +248,14 @@ $('ask').querySelector('.seg').onclick=e=>{const p=e.target.dataset.p;if(p){q[qi
 $('asknext').onclick=()=>{const l=q[qi];if(!l)return;if(num(l.h)==null){$('askh').focus();return toast('Enter the hours it pays, like 1.5.')}if(!l.p)return toast('Pick customer pay, warranty or internal.');qi++;ask()};
 $('askskip').onclick=()=>{const l=q[qi];if(!l)return;if(num(l.h)==null)l.h='';qi++;ask()};
 $('askback').onclick=()=>{askOff();lines()};
-async function save(){
+const left=()=>dr.lines.filter(l=>l.on===false&&(l.d.trim()||num(l.h)!=null));
+$('missb').onclick=()=>{askOff();lines()};
+$('missy').onclick=()=>{left().forEach(l=>l.on=true);askOff();lines();save(true)};
+$('missn').onclick=()=>{askOff();save(true)};
+async function save(sure){
   const ls=mine();if(!ls.length&&dr.id&&!dr.lines.some(l=>l.on===false))return toast('No lines left on this RO.','Delete RO',del);
   if(!ls.length)return toast(dr.lines.some(l=>l.on===false)?'Tick the lines you worked first.':'Add at least one job line first.');
+  const un=left();if(un.length&&sure!==true){$('misst').textContent=un.length>1?`${un.length} lines aren't ticked`:"1 line isn't ticked";$('missl').innerHTML=un.map(l=>`<li>${esc(l.d.trim()||'No description')}${num(l.h)!=null?` (${H(num(l.h))} hrs)`:''}</li>`).join('');$('missq').textContent=un.length>1?'Did you work on these?':'Did you work on it?';$('miss').hidden=false;document.querySelector('.db').hidden=document.querySelector('.df').hidden=true;$('toast').hidden=true;$('missy').focus();return}
   const bad=ls.find(l=>String(l.h).trim()&&num(l.h)==null);if(bad){$('h'+bad.k).focus();return toast('Hours should be a number, like 1.5.')}
   q=ls.filter(l=>num(l.h)==null||!l.p);qi=0;if(q.length)return ask();
   return write()}
@@ -287,8 +295,9 @@ $('save').onclick=save;$('del').onclick=del;
 $('all').onclick=()=>{dr.lines.forEach(l=>{if(l.on===false)l.on=true});lines()};
 for(const u of[0,1]){$('add'+u).onclick=()=>{const l=line(!!u,{date:dr.id&&dr.date!==today()?today():null});dr.lines.push(l);lines();$('d'+l.k).focus()};
   const el=$('L'+u),of=e=>dr.lines.find(l=>l.k===e.target.closest('.ln')?.dataset.k);
-  el.oninput=e=>{const l=of(e),f=e.target.dataset.f;if(!f||!l)return;if(f==='on'){l.on=e.target.checked;e.target.closest('.ln').classList.toggle('off',!l.on)}else l[f]=e.target.value;sums()};
-  el.onclick=e=>{const a=e.target.dataset.a,q=e.target.dataset.p,l=(a||q)&&of(e);if(!l)return;if(q){l.p=l.p===q?null:q;e.target.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===l.p));return sums()}if(a==='rm'){const me=dr,i=dr.lines.indexOf(l);dr.lines=dr.lines.filter(x=>x!==l);toast(`Deleted ${l.d.trim()||'line'}.${me.id?' Tap Save to keep the change.':''}`,'Undo',()=>{if(dr===me){dr.lines.splice(i,0,l);lines()}})}else l.date=dr.date||today();lines()}}
+  el.oninput=e=>{const l=of(e),f=e.target.dataset.f;if(!f||!l)return;if(f==='on'){l.on=e.target.checked;e.target.closest('.ln').classList.toggle('off',!l.on)}else{l[f]=e.target.value;tick(l,e)}sums()};
+  el.onclick=e=>{const a=e.target.dataset.a,q=e.target.dataset.p,l=(a||q)&&of(e);if(!l)return;if(q){l.p=l.p===q?null:q;tick(l,e);e.target.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===l.p));return sums()}if(a==='rm'){const me=dr,i=dr.lines.indexOf(l);dr.lines=dr.lines.filter(x=>x!==l);toast(`Deleted ${l.d.trim()||'line'}.${me.id?' Tap Save to keep the change.':''}`,'Undo',()=>{if(dr===me){dr.lines.splice(i,0,l);lines()}})}else l.date=dr.date||today();lines()}}
+const tick=(l,e)=>{if(l.on!==false)return;l.on=true;const n=e.target.closest('.ln');n.classList.remove('off');n.querySelector('[data-f=on]').checked=true};
 $('ro').oninput=e=>{dr.ro=e.target.value;sums()};$('date').onchange=e=>{dr.date=e.target.value||today();e.target.value=dr.date;sums()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 

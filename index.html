@@ -92,6 +92,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <div id="fbox"><label for="find">Find an old RO</label><div><input id="find" type="search" placeholder="RO # or job, any pay week" autocomplete="off" autocorrect="off" enterkeyhint="search"><button id="clear" hidden>Clear</button></div></div>
 <div id="list"><p class="msg">Loading your log…</p></div>
 <button id="copy" hidden>Copy this week for the spreadsheet</button>
+<button id="copyx" hidden style="margin-top:8px">Copy RO, type, line, job, time</button>
 <div id="weeks"></div>
 <section id="own"><h2>Your data</h2>
 <div class="box" id="inst" hidden><b>Put this on your Home Screen first.</b> In Safari, tap Share, then Add to Home Screen, and log your jobs from that icon. Jobs saved here in the browser don't carry over by themselves.</div>
@@ -158,7 +159,7 @@ function draw(){
   $('sub').innerHTML=['hours',`${H(pt('c'))} customer pay`,`${H(pt('w'))} warranty`,inn&&`${H(inn)} internal`,un&&`${H(un)} pay type not set`,up&&`${H(up)} from upsells`].filter(Boolean).join('<br>');
   const by=[...Array(7)].map((_,i)=>{const d=plus(week,i);return{d,h:total(ls.filter(l=>l.date===d))}}),mx=Math.max(8,...by.map(b=>b.h));
   $('bars').innerHTML=by.map(b=>`<div>${b.h?H(b.h):''}<i style="height:${b.h/mx*96}px"></i><span class="${b.d===today()?'t':''}">${fmt(b.d,{weekday:'short'})}</span></div>`).join('');
-  const q=$('find').value.trim().toLowerCase();$('copy').hidden=!ls.length||!!q;$('clear').hidden=!q;
+  const q=$('find').value.trim().toLowerCase();$('copy').hidden=$('copyx').hidden=!ls.length||!!q;$('clear').hidden=!q;
   if(state!=='ok'){$('list').innerHTML=`<p class="msg">${state==='load'?'Loading your log…':state==='slow'?"Can't reach your log yet. Check your signal; it will keep trying.":'This browser is blocking saved data, so jobs can\'t be kept. Turn off Private Browsing and open the app again.'}</p>`;$('weeks').innerHTML='';return}
   if(q){
     const key=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,''),k=key(q.replace(/^r\.?o\.?(?=[\s#:\d])[\s#:]*/,'')),ex=k?docs.filter(x=>key(x.ro)===k):[];
@@ -271,8 +272,11 @@ $('clear').onclick=()=>{$('find').value='';draw();$('find').focus()};
 $('look').onclick=()=>{$('find').focus({preventScroll:true});$('find').select();$('fbox').scrollIntoView()};
 $('list').onclick=e=>{const b=e.target.closest('.ro'),r=b&&docs.find(x=>x.id===b.dataset.id);if(r)edit(r)};
 $('weeks').onclick=e=>{const b=e.target.closest('.wk');if(b){week=b.dataset.w;follow=week===wk(today());draw();scrollTo(0,0)}};
-$('copy').onclick=async()=>{const clean=s=>String(s??'').replace(/[\t\r\n]+/g,' ').replace(/^([=+\-@])/,"'$1");
-  const t=flat().filter(l=>l.date>=week&&l.date<=plus(week,6)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).map(l=>[l.date,clean(l.r.ro),clean(l.d+(l.up?' (upsell)':'')),l.h??'',PAY[l.p]||''].join('\t')).join('\n');
+const clean=s=>String(s??'').replace(/[\t\r\n]+/g,' ').replace(/^([=+\-@])/,"'$1"),weekRows=()=>flat().filter(l=>l.date>=week&&l.date<=plus(week,6)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.r.at||0)-(b.r.at||0));
+// five columns in a row: RO number (first line of each RO only), type, line (blank), job, time
+$('copyx').onclick=async()=>{let last=null;const t=weekRows().map(l=>{const n=l.r.id!==last;last=l.r.id;return[n?clean(l.r.ro)||'No RO #':'',l.p?l.p.toUpperCase():'','',clean(l.d),l.h??''].join('\t')}).join('\n');
+  try{await navigator.clipboard.writeText(t);toast('Copied. Paste into the first empty RO Number cell.')}catch{toast("Copying isn't allowed here.")}};
+$('copy').onclick=async()=>{  const t=flat().filter(l=>l.date>=week&&l.date<=plus(week,6)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).map(l=>[l.date,clean(l.r.ro),clean(l.d+(l.up?' (upsell)':'')),l.h??'',PAY[l.p]||''].join('\t')).join('\n');
   try{await navigator.clipboard.writeText(t);toast('Copied. Paste into the Date column of Job log.')}catch{toast("Copying isn't allowed here.")}};
 $('scan').onclick=$('more').onclick=()=>{if(!canScan)return toast('Photo reading is still loading or not available here.');$('file').value='';$('file').click()};
 $('file').onchange=e=>scan(e.target.files);

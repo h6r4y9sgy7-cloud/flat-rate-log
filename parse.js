@@ -56,19 +56,32 @@ parse.zone=raw=>{const ws=prep(raw),a=area(ws);
 parse.merge=(a,b)=>{const out=b.lines.map(l=>({...l})),h=a.h;for(const l of a.lines){const m=out.find(o=>Math.abs(o.y-l.y)<h);if(!m)out.push(l);else{const p=l.desc.toLowerCase(),q=m.desc.toLowerCase();if(p!==q&&(p.includes(q)&&l.q>45||!q.includes(p)&&l.q>m.q+3))m.desc=l.desc;m.pay=m.pay&&l.pay&&m.pay!==l.pay?null:m.pay||l.pay}}
   return{ro:a.ro,lines:out.sort((p,q)=>p.y-q.y),h}};
 // ---- Reynolds screen: the Jobs table, read by its column headings ----
-const HEAD={DESCRIPTION:3,CWI:3,FLAT:3,HOURS:2,PARTIAL:2,ACTUAL:1,EST:1,TECH:1,STATUS:1,FINISHED:0,REMA:1,OPER:1,JOB:1,NAME:1,TIME:1,START:1};
+const HEAD={DESCRIPTION:3,CWI:3,FLAT:3,HOURS:2,PARTIAL:2,ACTUAL:1,EST:1,TECH:1,STATUS:1,FINISHED:0,REMA:1,REMAI:1,OPER:1,OPERATION:1,INSTRU:1,RO:1,JOB:1,NAME:1,TIME:1,START:1};
 // finds the heading row: {k,m} is the line y=kx+m through it, plus where each heading sits
-parse.head=raw=>{const ws=prep(raw),hs=ws.filter(w=>HEAD[w.n]&&w.c>=35),d=hs.filter(w=>w.n==='DESCRIPTION'),f=hs.filter(w=>w.n==='FLAT');let best=null;
-  for(const a of [...d,...hs.filter(w=>/^(STATUS|OPER|CWI)$/.test(w.n))])for(const b of [...f,...hs.filter(w=>/^(PARTIAL|HOURS|CWI|ACTUAL)$/.test(w.n))]){if(b.x0-a.x1<60)continue;const k=(b.y-a.y)/(b.x0-a.x0);if(Math.abs(k)>.2)continue;const h=a.y1-a.y0,on=hs.filter(w=>Math.abs(w.y-(a.y+k*(w.x0-a.x0)))<h*.8),sc=on.reduce((t,w)=>t+HEAD[w.n],0);if(!best||sc>best.sc)best={sc,on}}
-  if(!best||best.sc<10||!best.on.some(w=>w.n==='FLAT'||w.n==='CWI'))return null;
+parse.head=raw=>{const ws=prep(raw).map(w=>/^(FIAT|FAT|FLT|FLAI|FL4T)$/.test(w.n)?{...w,n:'FLAT'}:w),hs=ws.filter(w=>HEAD[w.n]&&w.c>=35),d=hs.filter(w=>w.n==='DESCRIPTION'),f=hs.filter(w=>w.n==='FLAT');let best=null;
+  for(const a of [...d,...hs.filter(w=>/^(STATUS|OPER|OPERATION|FLAT|CWI)$/.test(w.n))])for(const b of [...f,...hs.filter(w=>/^(PARTIAL|HOURS|CWI|ACTUAL)$/.test(w.n))]){if(b.x0-a.x1<60)continue;const k=(b.y-a.y)/(b.x0-a.x0);if(Math.abs(k)>.2)continue;const h=a.y1-a.y0,on=hs.filter(w=>Math.abs(w.y-(a.y+k*(w.x0-a.x0)))<h*.8),sc=on.reduce((t,w)=>t+HEAD[w.n],0);if(!best||sc>best.sc)best={sc,on}}
+  if(!best||best.sc<8||!best.on.some(w=>w.n==='FLAT'||w.n==='CWI')&&!(best.on.some(w=>/^(DESCRIPTION|OPERATION)$/.test(w.n))&&best.on.filter(w=>/^(TECH|NAME|ACTUAL|REMAI?|STATUS|EST)$/.test(w.n)).length>2))return null;
   const on=best.on,n=on.length,mx=on.reduce((t,w)=>t+w.x0,0)/n,my=on.reduce((t,w)=>t+w.y,0)/n,k=on.reduce((t,w)=>t+(w.x0-mx)*(w.y-my),0)/on.reduce((t,w)=>t+(w.x0-mx)**2,0),m=my-k*mx,h=pad(on),row=ws.filter(w=>Math.abs(w.y-(k*w.x0+m))<h*.9).sort((a,b)=>a.x0-b.x0);
   const get=re=>row.find(w=>re.test(w.n)),flat=get(/^FLAT/),hrs=flat&&row.find(w=>/^HOURS?$/.test(w.n)&&w.x0>flat.x0&&w.x0-flat.x1<h*2),desc=get(/^DESCRIP/),est=get(/^EST$/),cwi=get(/^C(W|VV|V|M)[IL1T]?$/)||(est&&{x0:est.x0-h*3.4,x1:est.x0-h*.7}),next=desc&&row.find(w=>w.x0>desc.x1+h*.5);
   return{k,m,h,row,flat:flat&&{x0:flat.x0-h*.3,x1:(hrs?hrs.x1:flat.x1+(flat.x1-flat.x0)*1.9)+h*.5},desc:desc&&{x0:desc.x0-h*.6,x1:Math.max(next?next.x0:0,desc.x1+h*3)},cwi:cwi&&{x0:cwi.x0-h*.35,x1:cwi.x1+h*.2}}};
-const WORDS='DRIVEABILITY INSPECTION MAINTENANCE REPLACEMENT TRANSMISSION ALIGNMENT DIAGNOSIS DIAGNOSTIC SERVICE SUSPENSION ELECTRICAL CONDITIONING STEERING BATTERY'.split(' ');
+const WORDS='DRIVEABILITY INSPECTION MAINTENANCE REPLACEMENT TRANSMISSION ALIGNMENT DIAGNOSIS DIAGNOSTIC SERVICE SUSPENSION ELECTRICAL CONDITIONING STEERING BATTERY BEARING FILTER BALANCE COOLANT ROTATION'.split(' ');
 const far=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
-const finish=t=>{const a=t.split(' '),l=a[a.length-1].toUpperCase(),f=l.length>4&&(WORDS.find(w=>w!==l&&w.startsWith(l))||l.length>7&&WORDS.find(w=>[0,1,2].some(n=>far(l,w.slice(0,l.length+n))<=2)));if(f)a[a.length-1]=f;return a.join(' ')};
+const finish=t=>{const a=t.split(' '),l=a[a.length-1].toUpperCase(),f=l.length>3&&(WORDS.find(w=>w!==l&&w.startsWith(l))||l.length>7&&WORDS.find(w=>[0,1,2].some(n=>far(l,w.slice(0,l.length+n))<=2)));if(f)a[a.length-1]=f;return a.join(' ')};
 const sent=t=>t.toLowerCase().replace(/^./,c=>c.toUpperCase());
 const dec=w=>{const m=w.t.replace(/[^0-9.,]/g,'').replace(',','.');return/^\d{1,2}\.\d{1,2}$/.test(m)?+m:null};
+// where each column sits, from the heading words of a flattened table (Q = row height)
+parse.cols=(raw,Q)=>{const ws=raw.map(w=>({...w,n:N(w.t)})).filter(w=>w.n&&w.c>=25).sort((a,b)=>a.x0-b.x0),like=(re,...full)=>ws.filter(w=>re.test(w.n)||full.some(f=>w.n.length>3&&Math.abs(w.n.length-f.length)<3&&far(w.n,f)<=(f.length>6?2:1))).sort((a,b)=>b.c-a.c)[0];
+  const desc=like(/^DESCR/,'DESCRIPTION'),flat=like(/^FLAT/,'FLAT'),est=like(/^EST/),name=like(/^NAME$/),op=like(/^OPER/,'OPERATION'),cw=like(/^([CGO0]?(W|VV)[IL1TJ]{1,2}|C(W|VV|V|M))$/)||(est&&{x0:est.x0-Q*2.1,x1:est.x0-Q*.4}),hrs=flat&&(ws.find(w=>/^HOURS?$/.test(w.n)&&w.x0>flat.x1-2&&w.x0-flat.x1<Q)||{x1:flat.x1+(flat.x1-flat.x0)*1.5}),rs=ws.filter(w=>/^R[O0Q][#H8]?$/.test(w.n)).sort((a,b)=>b.c-a.c)[0];
+  if(!desc&&!op||!flat&&!cw)return null;const after=c=>ws.find(w=>w.c>=45&&w.x0>c.x1+Q*.25&&w.n.length>1);
+  const dn=desc&&after(desc);return{
+    desc:desc&&{x0:desc.x0-Q*.3,x1:dn&&dn.x0-desc.x0<Q*7?dn.x0-Q*.2:desc.x1+Q*1.6},op:op&&{x0:op.x0-Q*.3,x1:desc&&desc.x0>op.x0?desc.x0-Q*.35:op.x1+Q*4},
+    flat:flat&&{x0:flat.x0-Q*.2,x1:hrs.x1+Q*.12},cwi:cw&&{x0:cw.x0-Q*.3,x1:cw.x1+Q*.15},ro:rs&&{x0:rs.x0-Q*.4,x1:rs.x0+Q*2.6}}};
+const VOC='SYNTHETIC MULTIPOINT MULTI-POINT EXPRESS SERVICE BRAKE BRAKES FLUID ROTATE ADDED CHECK NOISE VIDEO ENGINE FILTER CABIN BATTERY LIGHTS COOLANT DRIVEABILIT MOUNT BALANCE RECALL'.split(' ');
+// job name from the cell reading, helped by the whole-table reading; finishes words the column cut off
+parse.title=(a,b)=>{const words=ws=>ws.slice().sort((p,q)=>p.x0-q.x0).map(w=>({s:W(w.t).replace(/^[-'/]+|[-'/]+$/g,''),c:w.c})).filter(w=>w.s&&(/[A-Za-z]{2}|\d/.test(w.s)||/^[A-Z]$/.test(w.s))),fix=w=>{const u=w.s.toUpperCase(),v=u.length>4&&!VOC.includes(u)&&VOC.find(k=>Math.abs(k.length-u.length)<2&&far(u,k)<=(u.length>7?2:1));return v||u},sc=l=>l.length?l.reduce((t,w)=>t+w.c,0)/l.length:0,A=words(a),B=words(b.filter(w=>w.c>=40)),up=l=>l.map(fix).filter((u,i,a)=>!i||u!==a[i-1]),X=up(A),Y=up(B),t=!X.length||sc(A)<45&&sc(B)>sc(A)+15||Y.length>X.length&&Y.length<5&&X.every((u,i)=>u===Y[i])?Y:X;
+  while(t.length&&/^[A-Z]$/.test(t[0]))t.shift();if(!t.length||!/[A-Z]{3}/.test(t.join('')))return'';
+  let d=t.join(' ').replace(/\bADDED( S\w*)?$/,'ADDED SECURITY').replace(/\bSYNTHETIC [O0]\w*$/,'SYNTHETIC OIL').replace(/\bSER\w{0,3}$/,'SERVICE').replace(/\bFLU\w?$/,'FLUID').replace(/^[1I]([0-9])?K\b/,'1$1K').replace(/( (?!(AC|O2|RF|LF|RR|LR|OD)$)[A-Z]{1,2})+$/,'');
+  return sent(finish(d)).slice(0,60).replace(/\b(\d+)k\b/g,'$1K')};
 parse.screen=(raw,H)=>{const h=H.h,ws=prep(raw).map(w=>({...w,v:w.y-(H.k*(w.x0+w.x1)/2+H.m)})),mid=w=>(w.x0+w.x1)/2,dx=H.desc?H.desc.x0:0,rows=[];
   const total=Math.min(...ws.filter(w=>/^(TOTAL|COMPLAINT)$/.test(w.n)&&w.v>h*1.5&&mid(w)<dx+h*8).map(w=>w.v),1e9);
   // a row starts with an operation code, or an RO number and job number, left of the description

@@ -225,8 +225,9 @@ async function scan(files){
     const r={ro:'',lines:[],more:false};let odd='';for(const b of im){const x=await readTicket(b,{signal:c.signal});if(r.ro&&x.ro&&x.ro!==r.ro){odd=x.ro;continue}r.ro=r.ro||x.ro;r.more=r.more||!!x.more;
       const as=l=>({d:l.desc,h:l.hours??'',p:l.pay,op:l.op||'',l}),have=r.lines.map(as),b2=blend(have,x.lines.map(as));r.lines=[...have,...b2.rest].map(q=>({desc:q.d,hours:num(q.h),pay:q.p,op:q.op}))}
     if(dr!==me||c.signal.aborted)return;
+    const WALK=/\bvideo\s*walk|\bwalk[\s-]*a?round\b.*\bvideo|^walk[\s-]*a?round\b/i;
         const MPI=/^(complimentary |perform )*(video )?(multi[\s-]?point|mpi)( video)?( inspect\w*)?( video)?\.?$/i;
-    const cand=(Array.isArray(r?.lines)?r.lines:[]).filter(l=>l?.desc&&!MPI.test(String(l.desc).trim())&&!/MPI$/i.test(l.op||'')).slice(0,60).map(l=>line(false,{d:String(l.desc).slice(0,120),op:String(l.op||'').slice(0,24),h:num(l.hours)||'',p:{warranty:'w',customer:'c',internal:'i'}[l.pay]||null,on:false,date:dr.id&&dr.date!==today()?today():null}));
+    const cand=(Array.isArray(r?.lines)?r.lines:[]).filter(l=>l?.desc&&!MPI.test(String(l.desc).trim())&&!WALK.test(l.desc)&&!/(MPI|SESINSP|VIDE[O0Q])$/i.test(l.op||'')).slice(0,60).map(l=>line(false,{d:String(l.desc).slice(0,120),op:String(l.op||'').slice(0,24),h:num(l.hours)||'',p:{warranty:'w',customer:'c',internal:'i'}[l.pay]||null,on:false,date:dr.id&&dr.date!==today()?today():null}));
     const clash=dr.ro.trim()&&r?.ro&&String(r.ro).trim()!==dr.ro.trim()&&dr.lines.some(l=>l.d||l.h!=='');
     if(clash)return say(`That photo is RO ${r.ro}, but this is RO ${dr.ro}. Nothing was added. Save this one, then scan the other.`,false);
     if(!dr.ro.trim()&&r?.ro)dr.ro=String(r.ro).slice(0,40);

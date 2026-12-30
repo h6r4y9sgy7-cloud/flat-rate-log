@@ -44,14 +44,13 @@ header h1{font-size:32px;font-weight:700;display:flex;align-items:center;gap:9px
 .stats div div{text-align:center;font-size:14px;color:var(--soft)}.stats b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif}
 .c{color:var(--c)}.w_{color:var(--w)}.i{color:var(--i)}.u{color:var(--u)}
 main h2{font:600 18px Barlow,system-ui,sans-serif;margin:24px 0 8px;display:flex;justify-content:space-between;gap:10px}
-.grp{background:var(--panel);border-radius:12px;overflow:hidden}
-.ro{display:block;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:11px 14px;font-weight:400}.ro+.ro{border-top:1px solid var(--line)}
+.ro{display:block;width:100%;text-align:left;background:var(--panel);border:0;border-radius:12px;overflow:hidden;padding:0 14px 11px;font-weight:400}.ro+.ro{margin-top:10px}
 .ro:focus-visible{outline-offset:-3px}
-.ro strong{display:flex;justify-content:space-between;gap:12px;font-weight:600}
-.ro span{display:flex;justify-content:space-between;gap:12px;margin-top:3px;overflow-wrap:anywhere}
+.ro strong{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:18px;background:light-dark(#e7e1de,#2c2726);margin:0 -14px 9px;padding:9px 14px}.ro strong span{display:block;margin:0;font-size:20px;line-height:1.25}.ro small{font-size:14px;font-weight:400;color:var(--soft);margin-left:10px;white-space:nowrap}
+.ro span{display:flex;justify-content:space-between;gap:12px;margin-top:5px;overflow-wrap:anywhere}.ro .jl{display:block;margin:0}.ro .jd{display:inline;margin:0 4px 0 0}
 .ro em{font-style:normal;white-space:nowrap}.ro em{flex:none}.ro>span>em{color:var(--soft)}.ro em .need,.ro em.need{color:var(--ink)}
-.tag{display:inline-block;font-size:13px;line-height:1.5;font-weight:600;border-radius:4px;padding:0 7px;margin-left:7px;white-space:nowrap;background:color-mix(in srgb,currentColor 18%,transparent)}
-.need{background:var(--warn);border-radius:4px;padding:0 5px}
+.tag{display:inline-block;font-size:13px;line-height:1.5;font-weight:600;border-radius:4px;padding:0 7px;margin-right:3px;white-space:nowrap;background:color-mix(in srgb,currentColor 18%,transparent)}
+.need{white-space:nowrap;background:var(--warn);border-radius:4px;padding:0 5px}
 #fbox{margin-top:16px;scroll-margin-top:12px}#fbox div{display:flex;gap:8px;margin-top:4px}#fbox input{flex:1;margin:0}
 #own p{color:var(--soft);font-size:15px;margin:0 0 10px}#own .box{color:var(--ink)}
 #copy{margin-top:20px}
@@ -172,7 +171,7 @@ function toast(t,b,f){clearTimeout(toastT);const e=$('toast');e.children[0].text
 
 function cards(ls){
   const g=new Map();for(const l of ls){if(!g.has(l.r.id))g.set(l.r.id,[]);g.get(l.r.id).push(l)}
-  return [...g].map(([id,a])=>`<button class="ro" data-id="${esc(id)}"><strong><span style="margin:0">${a[0].r.ro?esc(a[0].r.ro):'No RO #'}</span><em>${H(total(a))}</em></strong>${a.map(l=>`<span><span style="display:inline;margin:0">${esc(l.d||'No description')}${l.up?'<b class="tag u">Upsell</b>':''} ${l.p?`<b class="tag ${l.p==='w'?'w_':l.p}">${PAY[l.p]}</b>`:'<b class="need">Set pay type</b>'}</span><em>${l.h==null?'<b class="need">Add hours</b>':H(l.h)}</em></span>`).join('')}</button>`).join('')}
+  return [...g].map(([id,a])=>`<button class="ro" data-id="${esc(id)}"><strong><span>${a[0].r.ro?esc(a[0].r.ro):'No RO #'}<small>${a.length} job${a.length>1?'s':''}</small></span><em>${H(total(a))}</em></strong>${a.map(l=>`<span><span class="jl"><span class="jd">${esc(l.d||'No description')}</span> ${l.up?'<b class="tag u">Upsell</b>':''} ${l.p?`<b class="tag ${l.p==='w'?'w_':l.p}">${PAY[l.p]}</b>`:'<b class="need">Set pay type</b>'}</span><em>${l.h==null?'<b class="need">Add hours</b>':H(l.h)}</em></span>`).join('')}</button>`).join('')}
 const days=(ls,yr)=>[...new Set(ls.map(l=>l.date))].sort().reverse().map(d=>{const a=ls.filter(l=>l.date===d);return `<h2><span>${fmt(d,{weekday:'long',month:'short',day:'numeric',...(yr&&{year:'numeric'})})}</span><span>${H(total(a))}</span></h2><div class="grp">${cards(a)}</div>`}).join('');
 
 function draw(){

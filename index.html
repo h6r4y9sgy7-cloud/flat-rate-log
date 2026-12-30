@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#121011"><meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Flagged">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/flagged-180.png"><link rel="icon" href="icons/flagged-192.png">
-<script>try{const s=JSON.parse(localStorage.getItem('frl:set'))||{},r=document.documentElement;if(/^(dark|light)$/.test(s.theme))r.dataset.theme=s.theme;if(/^(orange|teal|pink|gray)$/.test(s.accent))r.dataset.accent=s.accent}catch{}</script>
+<script>try{const s=JSON.parse(localStorage.getItem('frl:set'))||{},r=document.documentElement;if(/^(dark|light)$/.test(s.theme))r.dataset.theme=s.theme;if(/^(orange|teal|purple|pink|gray)$/.test(s.accent))r.dataset.accent=s.accent}catch{}</script>
 <style>
 @font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
@@ -16,6 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121011);--ink:light-dark(#1b1716,#f6f1ef);--soft:light-dark(#625a57,#aca29f);--line:light-dark(#dfd9d6,#322d2c);--panel:light-dark(#f5f2f0,#1e1b1b);--flag:#e5303f;--red:light-dark(#b8142a,#c41c33);--act:light-dark(#b8142a,#ff8d97);--warn:light-dark(#ffe08a,#5b4500);--bar:light-dark(#1b1716,#fff);--c:light-dark(#1b5dab,#74b7ff);--w:light-dark(#875600,#ffc247);--i:light-dark(#6a43b5,#c9a9ff);--u:light-dark(#19733f,#62d791)}
 :root[data-accent=orange]{--flag:#f06a1f;--red:light-dark(#b5420a,#c2480c);--act:light-dark(#a83c08,#ff9d66)}
 :root[data-accent=teal]{--flag:light-dark(#1b979b,#2bb3b6);--red:light-dark(#0a7377,#0b7f83);--act:light-dark(#0a6c70,#5fd0d2)}
+:root[data-accent=purple]{--flag:light-dark(#8440d6,#a263f2);--red:light-dark(#6c2bb3,#7a35c4);--act:light-dark(#6828ad,#c99cff)}
 :root[data-accent=pink]{--flag:#e64a99;--red:light-dark(#b32570,#bf2c78);--act:light-dark(#ab2069,#ff8fc4)}
 :root[data-accent=gray]{--flag:light-dark(#7a726f,#a39a97);--red:light-dark(#5b5552,#6b6461);--act:light-dark(#5b5552,#cfc7c4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -59,7 +60,7 @@ main h2{font:600 18px Barlow,system-ui,sans-serif;margin:24px 0 8px;display:flex
 #fbox{margin-top:16px;scroll-margin-top:12px}#fbox div{display:flex;gap:8px;margin-top:4px}#fbox input{flex:1;margin:0}
 #own p{color:var(--soft);font-size:15px;margin:0 0 10px}#own .box{color:var(--ink)}
 #copy{margin-top:20px}
-@media(max-width:350px){.bars{gap:3px}.bars div{font-size:11px}.top{gap:12px}.top small{font-size:14px}}
+@media(max-width:350px){#sa i{width:36px!important;height:36px!important}.bars{gap:3px}.bars div{font-size:11px}.top{gap:12px}.top small{font-size:14px}}
 .msg{color:var(--soft);margin:22px 0}
 .wk{display:grid;grid-template-columns:auto minmax(30px,1fr) auto;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;font-weight:500}
 .wk i{height:14px;background:var(--act);border-radius:2px;display:block}
@@ -104,7 +105,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 .bl{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:32px}.bl b{min-width:44px;text-align:right;font-weight:600}.bl u{display:block;height:12px;border-radius:3px;background:currentColor}.bl.up{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
 #set .db{padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px))}#set h3{font:600 18px Barlow,system-ui,sans-serif;display:block;min-height:0;margin:22px 0 10px}#set p{margin:9px 0 10px}
 .seg .on,.seg [data-v][aria-pressed=true]{background:var(--ink)}#sd{grid-template-columns:repeat(7,minmax(0,1fr))}#sd button{padding:0}
-#sa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#sa button{border:0;background:none;padding:4px 0;font-weight:500;font-size:14px;color:var(--soft)}#sa i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:0 auto 7px;color:#fff}#sa svg{visibility:hidden;stroke-width:3}#sa [aria-pressed=true]{color:var(--ink)}#sa [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:3px}#sa [aria-pressed=true] svg{visibility:visible}
+#sa{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#sa button{border:0;background:none;padding:4px 0;font-weight:500;font-size:14px;color:var(--soft)}#sa i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:0 auto 7px;color:#fff}#sa svg{visibility:hidden;stroke-width:3}#sa [aria-pressed=true]{color:var(--ink)}#sa [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:3px}#sa [aria-pressed=true] svg{visibility:visible}
 .add{width:100%;border:0;background:none;color:var(--act);display:flex;align-items:center;gap:8px;padding-inline:2px}#more{justify-content:center;background:var(--panel);color:var(--ink);border-radius:10px;min-height:50px}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:520px;margin:auto;background:#1b1716;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
 #toast button{background:none;border:0;color:#ffb3ba}
@@ -159,7 +160,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <dialog id="set" aria-labelledby="sett">
 <div class="dh"><button id="setx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="sett">Settings</h2></div>
 <div class="db"><h3 id="hl">Look</h3><div class="seg" id="sl" role="group" aria-labelledby="hl"><button data-v="">Match phone</button><button data-v="dark">Dark</button><button data-v="light">Light</button></div>
-<h3 id="ha">Accent color</h3><div id="sa" role="group" aria-labelledby="ha"><button data-v="red"><i style="background:#c41c33"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Red</button><button data-v="orange"><i style="background:#c2480c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Orange</button><button data-v="teal"><i style="background:#0b7f83"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Teal</button><button data-v="pink"><i style="background:#bf2c78"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Pink</button><button data-v="gray"><i style="background:#6b6461"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Gray</button></div>
+<h3 id="ha">Accent color</h3><div id="sa" role="group" aria-labelledby="ha"><button data-v="red"><i style="background:#c41c33"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Red</button><button data-v="orange"><i style="background:#c2480c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Orange</button><button data-v="teal"><i style="background:#0b7f83"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Teal</button><button data-v="purple"><i style="background:#7a35c4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Purple</button><button data-v="pink"><i style="background:#bf2c78"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Pink</button><button data-v="gray"><i style="background:#6b6461"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Gray</button></div>
 <h3 id="hd">Pay week starts on</h3><div class="seg" id="sd" role="group" aria-labelledby="hd"><button data-v="0" aria-label="Sunday">Sun</button><button data-v="1" aria-label="Monday">Mon</button><button data-v="2" aria-label="Tuesday">Tue</button><button data-v="3" aria-label="Wednesday">Wed</button><button data-v="4" aria-label="Thursday">Thu</button><button data-v="5" aria-label="Friday">Fri</button><button data-v="6" aria-label="Saturday">Sat</button></div><p id="sdt"></p>
 <h3>Backup</h3><p>Your jobs are saved only on this phone. Nobody else can see them, and nothing is sent anywhere. If you lose the phone, delete the app or clear its data, they are gone, so save a backup every pay week.</p>
 <p id="bk"></p><div class="two"><button id="out">Save a backup</button><button id="in">Restore a backup</button></div></div>
@@ -234,7 +235,7 @@ $('cg').onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(!d)return
 // settings: kept on this phone, never touch the jobs
 const DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],BARS=[...document.querySelectorAll('meta[name=theme-color]')],BAR=BARS.map(m=>m.content);
 function look(){
-  const r=document.documentElement,t=/^(dark|light)$/.test(set.theme)?set.theme:'',a=/^(orange|teal|pink|gray)$/.test(set.accent)?set.accent:'red';
+  const r=document.documentElement,t=/^(dark|light)$/.test(set.theme)?set.theme:'',a=/^(orange|teal|purple|pink|gray)$/.test(set.accent)?set.accent:'red';
   t?r.dataset.theme=t:delete r.dataset.theme;a!=='red'?r.dataset.accent=a:delete r.dataset.accent;
   BARS.forEach((m,i)=>m.content=t?BAR[t==='light'?0:1]:BAR[i]);
   for(const[id,v]of[['sl',t],['sa',a],['sd',String(wd())]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);

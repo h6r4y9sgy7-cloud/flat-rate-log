@@ -1,4 +1,4 @@
-# Flat rate log
+# Flagged
 
 A phone app for logging flat rate hours by repair order, on a Thursday to Wednesday pay week. Jobs are saved only on each person's phone, and ticket photos are read on the phone.
 

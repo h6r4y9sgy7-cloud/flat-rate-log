@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Flat rate log</title>
+<title>Flagged</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#b8142a"><meta name="robots" content="noindex">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Flat rate log">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Flagged">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/flagged-180.png"><link rel="icon" href="icons/flagged-192.png">
 <style>
 @font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
@@ -27,7 +27,7 @@ input:not([type=checkbox]){width:100%;min-height:46px;border:1px solid var(--lin
 .go{background:var(--red);border-color:var(--red);color:#fff}
 .link{border:0;background:none;color:var(--act);padding-inline:4px}
 header{background:var(--red);color:#fff;padding-block:calc(18px + env(safe-area-inset-top,0px)) 20px}
-header h1{font-size:20px;font-weight:600}
+header h1{font-size:38px;font-weight:700;display:flex;align-items:center;gap:10px}header h1 svg{height:.86em;width:auto;flex:none}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
 .nav b{text-align:center;font-weight:600}
 .nav button{background:none;border-color:#ffffff80;color:#fff;font-size:20px;width:46px;padding:0}
@@ -85,7 +85,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 #toast button{background:none;border:0;color:#ffb3ba}
 </style></head><body>
 <header><div class="w">
-<h1>Flat rate log</h1>
+<h1><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 2v22" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M3 3h18l-4.5 5.5L21 14H3z" fill="#fff"/></svg>Flagged</h1>
 <div class="nav"><button id="prev" aria-label="Previous pay week">‹</button><b id="range"></b><button id="next" aria-label="Next pay week">›</button></div>
 <div class="top"><div><div class="n" id="tot">0.0</div><small id="sub">hours</small></div><div class="bars" id="bars"></div></div>
 </div></header>
@@ -313,7 +313,7 @@ $('bfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j
   const day=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(D(v))?v:null,have=new Set(docs.map(d=>d.id));let n=0,k=0;
   for(const x of j.ros){const id=String(x?.id??''),date=day(x?.date);if(!/^[\w-]{1,40}$/.test(id)||!date||!Array.isArray(x.lines))continue;if(have.has(id)){k++;continue}
     await db.doc('ros/'+id).set({ro:String(x.ro??'').slice(0,40),date,at:Number(x.at)||0,lines:x.lines.slice(0,200).map(l=>({d:String(l?.d??'').slice(0,200),h:num(l?.h),up:!!l?.up,p:pay(l?.p),op:String(l?.op??'').slice(0,24),date:day(l?.date)}))});n++}
-  toast(`Restored ${n} RO${n===1?'':'s'}.${k?` ${k} already here were left alone.`:''}`)}catch{toast("That file isn't a Flat rate log backup, or it couldn't be saved.")}};
+  toast(`Restored ${n} RO${n===1?'':'s'}.${k?` ${k} already here were left alone.`:''}`)}catch{toast("That file isn't a Flagged backup, or it couldn't be saved.")}};
 draw();
 const boot=d=>{let x=d?.dr;if(!x)try{x=JSON.parse(localStorage.getItem(KEY))}catch{}if(x?.lines&&!dr)open(x)};
 boot();

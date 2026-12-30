@@ -1,5 +1,5 @@
 // App files: newest when online, saved copy when not. The ticket reader is big and fixed, so it is kept once fetched.
-const V='frl-1',SHELL=['./','store.js','parse.js','reader.js','manifest.webmanifest','icons/192.png','fonts/barlow-latin-400-normal.woff2','fonts/barlow-latin-500-normal.woff2','fonts/barlow-latin-600-normal.woff2','fonts/barlow-condensed-latin-600-normal.woff2','fonts/barlow-condensed-latin-700-normal.woff2'];
+const V='frl-1',SHELL=['./','store.js','parse.js','reader.js','manifest.webmanifest','icons/flagged-192.png','fonts/barlow-latin-400-normal.woff2','fonts/barlow-latin-500-normal.woff2','fonts/barlow-latin-600-normal.woff2','fonts/barlow-condensed-latin-600-normal.woff2','fonts/barlow-condensed-latin-700-normal.woff2'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)))});
 addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('frl-')&&k!==V)await caches.delete(k);await clients.claim()})()));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

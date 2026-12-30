@@ -6,13 +6,18 @@
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#121011"><meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Flagged">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/flagged-180.png"><link rel="icon" href="icons/flagged-192.png">
+<script>try{const s=JSON.parse(localStorage.getItem('frl:set'))||{},r=document.documentElement;if(/^(dark|light)$/.test(s.theme))r.dataset.theme=s.theme;if(/^(orange|teal|pink|gray)$/.test(s.accent))r.dataset.accent=s.accent}catch{}</script>
 <style>
 @font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121011);--ink:light-dark(#1b1716,#f6f1ef);--soft:light-dark(#625a57,#aca29f);--line:light-dark(#dfd9d6,#322d2c);--panel:light-dark(#f5f2f0,#1e1b1b);--red:light-dark(#b8142a,#c41c33);--act:light-dark(#b8142a,#ff8d97);--warn:light-dark(#ffe08a,#5b4500);--bar:light-dark(#1b1716,#fff);--c:light-dark(#1b5dab,#74b7ff);--w:light-dark(#875600,#ffc247);--i:light-dark(#6a43b5,#c9a9ff);--u:light-dark(#19733f,#62d791)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121011);--ink:light-dark(#1b1716,#f6f1ef);--soft:light-dark(#625a57,#aca29f);--line:light-dark(#dfd9d6,#322d2c);--panel:light-dark(#f5f2f0,#1e1b1b);--flag:#e5303f;--red:light-dark(#b8142a,#c41c33);--act:light-dark(#b8142a,#ff8d97);--warn:light-dark(#ffe08a,#5b4500);--bar:light-dark(#1b1716,#fff);--c:light-dark(#1b5dab,#74b7ff);--w:light-dark(#875600,#ffc247);--i:light-dark(#6a43b5,#c9a9ff);--u:light-dark(#19733f,#62d791)}
+:root[data-accent=orange]{--flag:#f06a1f;--red:light-dark(#b5420a,#c2480c);--act:light-dark(#a83c08,#ff9d66)}
+:root[data-accent=teal]{--flag:light-dark(#1b979b,#2bb3b6);--red:light-dark(#0a7377,#0b7f83);--act:light-dark(#0a6c70,#5fd0d2)}
+:root[data-accent=pink]{--flag:#e64a99;--red:light-dark(#b32570,#bf2c78);--act:light-dark(#ab2069,#ff8fc4)}
+:root[data-accent=gray]{--flag:light-dark(#7a726f,#a39a97);--red:light-dark(#5b5552,#6b6461);--act:light-dark(#5b5552,#cfc7c4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -30,7 +35,7 @@ input:not([type=checkbox]){width:100%;min-height:46px;border:1px solid var(--lin
 header{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .hb{display:flex;align-items:center;justify-content:space-between;gap:0 8px}
 header h1{font-size:32px;font-weight:700;display:flex;align-items:center;gap:9px}header h1 svg{height:.8em;width:auto;flex:none}
-#calb{border:0;border-radius:10px;background:var(--panel);width:44px;padding:0;display:grid;place-items:center}
+.hx{display:flex;gap:8px}.hx button{border:0;border-radius:10px;background:var(--panel);width:44px;padding:0;display:grid;place-items:center}
 .nav{display:flex;align-items:center;justify-content:space-between;margin:4px -10px 0}.nav b{font-weight:600;white-space:nowrap}
 .nav button{background:none;border:0;width:44px;padding:0;display:grid;place-items:center}.nav button:disabled{opacity:.3}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:end;margin-top:14px}
@@ -93,16 +98,19 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;text-align:center}.g small{color:var(--soft);font-size:13px;padding-bottom:2px}
 .g button{border:0;border-radius:0;background:none;padding:4px 0;height:50px;font-weight:400;font-size:17px;line-height:1.2}.g button em{display:block;height:15px;font:400 13px/15px Barlow,sans-serif;color:var(--soft)}
 .g button:disabled{opacity:.35}.g .now{font-weight:600}.g .now s{text-decoration:underline;text-underline-offset:3px}.g s{text-decoration:none}
-.g .rg{background:light-dark(#f6dadd,#3a1a1f)}.g .rg em{color:var(--ink)}.g .rs,.g button:nth-child(7n+1){border-top-left-radius:10px;border-bottom-left-radius:10px}.g .re,.g button:nth-child(7n){border-top-right-radius:10px;border-bottom-right-radius:10px}
+.g .rg{background:color-mix(in srgb,var(--red) 22%,var(--bg))}.g .rg em{color:var(--ink)}.g .rs,.g button:nth-child(7n+1){border-top-left-radius:10px;border-bottom-left-radius:10px}.g .re,.g button:nth-child(7n){border-top-right-radius:10px;border-bottom-right-radius:10px}
 .g .rs,.g .re{background:var(--red);color:#fff;font-weight:600}.g .rs em,.g .re em{color:#fff}
 #cr{padding:14px 4px 0}#cr p{margin:0;color:var(--soft);font-size:16px}#cr .ct{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px;color:var(--soft)}#cr .n{font-size:72px;color:var(--ink)}
 .bl{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:32px}.bl b{min-width:44px;text-align:right;font-weight:600}.bl u{display:block;height:12px;border-radius:3px;background:currentColor}.bl.up{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+#set .db{padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px))}#set h3{font:600 18px Barlow,system-ui,sans-serif;display:block;min-height:0;margin:22px 0 10px}#set p{margin:9px 0 10px}
+.seg .on,.seg [data-v][aria-pressed=true]{background:var(--ink)}#sd{grid-template-columns:repeat(7,minmax(0,1fr))}#sd button{padding:0}
+#sa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#sa button{border:0;background:none;padding:4px 0;font-weight:500;font-size:14px;color:var(--soft)}#sa i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:0 auto 7px;color:#fff}#sa svg{visibility:hidden;stroke-width:3}#sa [aria-pressed=true]{color:var(--ink)}#sa [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:3px}#sa [aria-pressed=true] svg{visibility:visible}
 .add{width:100%;border:0;background:none;color:var(--act);display:flex;align-items:center;gap:8px;padding-inline:2px}#more{justify-content:center;background:var(--panel);color:var(--ink);border-radius:10px;min-height:50px}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:520px;margin:auto;background:#1b1716;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
 #toast button{background:none;border:0;color:#ffb3ba}
 </style></head><body>
 <header><div class="w">
-<div class="hb"><h1><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 2v22" stroke="#e5303f" stroke-width="3" stroke-linecap="round"/><path d="M3 3h18l-4.5 5.5L21 14H3z" fill="#e5303f"/></svg>Flagged</h1><button id="calb" aria-label="Calendar, hours by date"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></button></div>
+<div class="hb"><h1><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 2v22" stroke="var(--flag)" stroke-width="3" stroke-linecap="round"/><path d="M3 3h18l-4.5 5.5L21 14H3z" fill="var(--flag)"/></svg>Flagged</h1><div class="hx"><button id="calb" aria-label="Calendar, hours by date"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></button><button id="gear" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.4"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg></button></div></div>
 <div class="nav"><button id="prev" aria-label="Previous pay week"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="range"></b><button id="next" aria-label="Next pay week"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div>
 <div class="top"><div><div class="n" id="tot">0.0</div><small id="sub">hours</small></div><div class="bars" id="bars"></div></div>
 </div><div class="stats"><div class="w" id="stats"></div></div></header>
@@ -112,10 +120,9 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <button id="copy" hidden>Copy this week for the spreadsheet</button>
 <button id="copyx" hidden style="margin-top:8px">Copy RO, type, line, job, time</button>
 <div id="weeks"></div>
-<section id="own"><h2>Your data</h2>
-<div class="box" id="inst" hidden><b>Put this on your Home Screen first.</b> In Safari, tap Share, then Add to Home Screen, and log your jobs from that icon. Jobs saved here in the browser don't carry over by themselves.</div>
-<p>Your jobs are saved only on this phone. Nobody else can see them, and nothing is sent anywhere. If you lose the phone, delete the app or clear its data, they are gone, so save a backup every pay week.</p>
-<p id="bk"></p><div class="two"><button id="out">Save a backup</button><button id="in">Restore a backup</button></div></section>
+<section id="own">
+<div class="box" id="inst" hidden style="margin-top:24px"><b>Put this on your Home Screen first.</b> In Safari, tap Share, then Add to Home Screen, and log your jobs from that icon. Jobs saved here in the browser don't carry over by themselves.</div>
+<div class="box" id="due" hidden style="margin-top:24px"><p id="duet"></p><button id="dueb">Save a backup</button></div></section>
 <input type="file" id="bfile" accept=".json,application/json" hidden aria-label="Backup file">
 </main>
 <div class="dock"><div class="w"><button class="go" id="scan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Scan</button><button id="hand"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button><button id="look"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Find RO</button></div></div>
@@ -149,6 +156,14 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <div class="dh"><button id="calx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="calt">Hours by date</h2></div>
 <div class="db"><div class="nav" id="cm"><button id="cp" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="cmt" aria-live="polite"></b><button id="cn" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div><div class="g" id="cg"></div><div id="cr" aria-live="polite"></div></div>
 </dialog>
+<dialog id="set" aria-labelledby="sett">
+<div class="dh"><button id="setx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="sett">Settings</h2></div>
+<div class="db"><h3 id="hl">Look</h3><div class="seg" id="sl" role="group" aria-labelledby="hl"><button data-v="">Match phone</button><button data-v="dark">Dark</button><button data-v="light">Light</button></div>
+<h3 id="ha">Accent color</h3><div id="sa" role="group" aria-labelledby="ha"><button data-v="red"><i style="background:#c41c33"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Red</button><button data-v="orange"><i style="background:#c2480c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Orange</button><button data-v="teal"><i style="background:#0b7f83"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Teal</button><button data-v="pink"><i style="background:#bf2c78"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Pink</button><button data-v="gray"><i style="background:#6b6461"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Gray</button></div>
+<h3 id="hd">Pay week starts on</h3><div class="seg" id="sd" role="group" aria-labelledby="hd"><button data-v="0" aria-label="Sunday">Sun</button><button data-v="1" aria-label="Monday">Mon</button><button data-v="2" aria-label="Tuesday">Tue</button><button data-v="3" aria-label="Wednesday">Wed</button><button data-v="4" aria-label="Thursday">Thu</button><button data-v="5" aria-label="Friday">Fri</button><button data-v="6" aria-label="Saturday">Sat</button></div><p id="sdt"></p>
+<h3>Backup</h3><p>Your jobs are saved only on this phone. Nobody else can see them, and nothing is sent anywhere. If you lose the phone, delete the app or clear its data, they are gone, so save a backup every pay week.</p>
+<p id="bk"></p><div class="two"><button id="out">Save a backup</button><button id="in">Restore a backup</button></div></div>
+</dialog>
 <div id="toast" role="status" hidden><span></span><button></button></div>
 <script src="store.js"></script><script src="parse.js"></script><script src="reader.js"></script>
 <script>
@@ -156,7 +171,9 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const D=s=>new Date(s+'T12:00:00Z'),plus=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
-const wk=s=>plus(s,-((D(s).getUTCDay()+3)%7)); // pay week starts Thursday
+let set={};try{set=JSON.parse(store.get('set'))||{}}catch{}
+const wd=()=>Number.isInteger(set.start)&&set.start>=0&&set.start<7?set.start:4; // pay week starts Thursday unless changed
+const wk=s=>plus(s,-((D(s).getUTCDay()-wd()+7)%7));
 const fmt=(s,o)=>D(s).toLocaleDateString('en-US',{timeZone:'UTC',...o}),md=s=>fmt(s,{month:'short',day:'numeric'});
 const num=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return Number.isFinite(n)&&n>=0?Math.round(n*100)/100:null};
 const H=n=>{n=Math.round(n*100)/100;return Number.isInteger(n*10)||Math.abs(n*10-Math.round(n*10))<1e-9?n.toFixed(1):n.toFixed(2)};
@@ -167,7 +184,7 @@ let db=null,docs=[],state='load',week=wk(today()),follow=true,dr=null,ctl=null,t
 const flat=()=>docs.flatMap(r=>(r.lines||[]).map(l=>({r,d:l.d||'',h:num(l.h),up:!!l.up,p:pay(l.p),date:l.date||r.date})));
 const total=a=>a.reduce((t,l)=>t+(l.h||0),0);
 
-function toast(t,b,f){clearTimeout(toastT);const e=$('toast');e.children[0].textContent=t;e.children[1].textContent=b||'';e.children[1].hidden=!b;e.children[1].onclick=()=>{e.hidden=true;f()};($('ed').open?$('ed'):document.body).append(e);e.hidden=false;toastT=setTimeout(()=>e.hidden=true,b?8000:4500)}
+function toast(t,b,f){clearTimeout(toastT);const e=$('toast');e.children[0].textContent=t;e.children[1].textContent=b||'';e.children[1].hidden=!b;e.children[1].onclick=()=>{e.hidden=true;f()};(document.querySelector('dialog[open]')||document.body).append(e);e.hidden=false;toastT=setTimeout(()=>e.hidden=true,b?8000:4500)}
 
 function cards(ls){
   const g=new Map();for(const l of ls){if(!g.has(l.r.id))g.set(l.r.id,[]);g.get(l.r.id).push(l)}
@@ -213,6 +230,19 @@ $('calb').onclick=()=>{ca=week;cb=plus(week,6);cm=(cb>today()?today():cb).slice(
 $('calx').onclick=()=>$('cal').close();
 $('cp').onclick=()=>{cm=month(cm,-1);cal()};$('cn').onclick=()=>{cm=month(cm,1);cal()};
 $('cg').onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(!d)return;if(cb||!ca){ca=d;cb=''}else if(d<ca){cb=ca;ca=d}else cb=d;cal();$('cg').querySelector(`[data-d="${d}"]`)?.focus({preventScroll:true})};
+
+// settings: kept on this phone, never touch the jobs
+const DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],BARS=[...document.querySelectorAll('meta[name=theme-color]')],BAR=BARS.map(m=>m.content);
+function look(){
+  const r=document.documentElement,t=/^(dark|light)$/.test(set.theme)?set.theme:'',a=/^(orange|teal|pink|gray)$/.test(set.accent)?set.accent:'red';
+  t?r.dataset.theme=t:delete r.dataset.theme;a!=='red'?r.dataset.accent=a:delete r.dataset.accent;
+  BARS.forEach((m,i)=>m.content=t?BAR[t==='light'?0:1]:BAR[i]);
+  for(const[id,v]of[['sl',t],['sa',a],['sd',String(wd())]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v);
+  $('sdt').textContent=`Your pay week runs ${DAY[wd()]} through ${DAY[(wd()+6)%7]}.`}
+const pick=(id,k,f=v=>v)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const old=set;set={...set,[k]:f(b.dataset.v)};try{store.set('set',JSON.stringify(set))}catch{set=old;return toast("Couldn't save that setting.")}
+  if(k==='start'){week=wk(today());follow=true;draw()}look()};
+pick('sl','theme');pick('sa','accent');pick('sd','start',Number);look();
+$('gear').onclick=()=>{$('set').showModal();$('set').querySelector('.db').scrollTop=0};$('setx').onclick=()=>$('set').close();
 
 // editor
 const line=(up,o)=>({k:Math.random().toString(36).slice(2),d:'',h:'',up,op:'',p:up?'c':null,date:null,on:null,...o});
@@ -341,7 +371,8 @@ $('ro').oninput=e=>{dr.ro=e.target.value;sums()};$('date').onchange=e=>{dr.date=
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('inst').hidden=!!app;
-const bkNote=()=>{const t=+store.get('last-backup');$('bk').textContent=t?'Last backup: '+new Date(t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.':'You haven\'t saved a backup yet.'};bkNote();
+const bkNote=()=>{const t=+store.get('last-backup');$('bk').textContent=t?'Last backup: '+new Date(t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.':'You haven\'t saved a backup yet.';$('due').hidden=!docs.length||Date.now()-t<14*864e5;$('duet').textContent=t?'It has been over two weeks since your last backup. Your jobs are saved only on this phone.':'Your jobs are saved only on this phone. Save a backup so you don\'t lose them.'};bkNote();
+$('dueb').onclick=()=>$('out').click();
 $('out').onclick=async()=>{if(!docs.length)return toast('Nothing to back up yet.');
   const f=new File([JSON.stringify({app:'flat-rate-log',v:1,ros:docs})],`flat-rate-backup-${today()}.json`,{type:'application/json'});
   try{if(/iP(hone|ad|od)|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
@@ -359,7 +390,7 @@ boot();
   const t=setTimeout(()=>{if(state==='load'){state='slow';draw()}},10000);
   db=openStore();
   if(!db){clearTimeout(t);state='gone';return draw()}
-  db.collection('ros').onSnapshot(s=>{if(s.empty&&s.metadata.fromCache)return;clearTimeout(t);docs=s.docs.map(x=>({id:x.id,...x.data()})).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.date)).sort((a,b)=>(b.at||0)-(a.at||0));state='ok';draw();if(dr)sums()},()=>{clearTimeout(t);state='gone';draw()});
+  db.collection('ros').onSnapshot(s=>{if(s.empty&&s.metadata.fromCache)return;clearTimeout(t);docs=s.docs.map(x=>({id:x.id,...x.data()})).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.date)).sort((a,b)=>(b.at||0)-(a.at||0));state='ok';draw();bkNote();if(dr)sums()},()=>{clearTimeout(t);state='gone';draw()});
 })();
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

@@ -108,8 +108,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 #sa{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#sa button{border:0;background:none;padding:4px 0;font-weight:500;font-size:14px;color:var(--soft)}#sa i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:0 auto 7px;color:#fff}#sa svg{visibility:hidden;stroke-width:3}#sa [aria-pressed=true]{color:var(--ink)}#sa [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:3px}#sa [aria-pressed=true] svg{visibility:visible}
 textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 11px;font-size:16px;resize:none;overflow:hidden}
 .dl{display:flex;gap:4px;align-items:center;margin-bottom:8px}.dl input{flex:1}.dl .rm{flex:none}
-#nv{height:fit-content;max-height:80%;max-width:560px;margin:auto auto 0;border-radius:16px 16px 0 0}#nv .db{padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}#nv h3{font:600 15px Barlow,system-ui,sans-serif;color:var(--soft);min-height:0;margin:0 0 6px;display:block}#nv ul{margin:0 0 18px;padding-left:20px;font-size:17px;overflow-wrap:anywhere}#nv #nt{color:var(--ink);font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px}#nv #ne{width:100%;min-height:50px}
-@media(min-width:700px){#nv{margin:auto;border-radius:16px}}
+#nv{height:fit-content;max-height:80%;width:calc(100% - 32px);max-width:480px;margin:auto;border:1px solid light-dark(#dfd9d6,#4a4341);border-radius:16px}#nv .dh{flex:none;padding:4px 8px}dialog h2:focus{outline:none}#nv .db{flex:0 1 auto;padding:16px}#nv h3{font:600 15px Barlow,system-ui,sans-serif;color:var(--soft);min-height:0;margin:0 0 6px;display:block}#nv ul{margin:0 0 18px;padding-left:20px;font-size:17px;overflow-wrap:anywhere}#nv #nt{color:var(--ink);font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px}#nv #ne{width:100%;min-height:50px}
 .add{width:100%;border:0;background:none;color:var(--act);display:flex;align-items:center;gap:8px;padding-inline:2px}#more{justify-content:center;background:var(--panel);color:var(--ink);border-radius:10px;min-height:50px}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:520px;margin:auto;background:#1b1716;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
 #toast button{background:none;border:0;color:#ffb3ba}
@@ -134,7 +133,7 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden aria-label="Ticket photo">
 
 <dialog id="ed" aria-labelledby="edt">
-<div class="dh"><button id="cancel" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="edt">New RO</h2></div>
+<div class="dh"><button id="cancel" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="edt" tabindex="-1">New RO</h2></div>
 <div class="db">
 <div class="two"><label>RO #<input id="ro" autocomplete="off" inputmode="text"></label><label>Date done<input id="date" type="date"></label></div>
 <div class="box warn" id="dup" hidden><span id="dupt"></span> <button id="merge">Add these lines to it</button></div>
@@ -163,11 +162,11 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 <div class="df"><b id="sum">0.0 hrs</b><button class="go" id="save">Save</button></div>
 </dialog>
 <dialog id="cal" aria-labelledby="calt">
-<div class="dh"><button id="calx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="calt">Hours by date</h2></div>
+<div class="dh"><button id="calx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="calt" tabindex="-1">Hours by date</h2></div>
 <div class="db"><div class="nav" id="cm"><button id="cp" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="cmt" aria-live="polite"></b><button id="cn" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div><div class="g" id="cg"></div><div id="cr" aria-live="polite"></div></div>
 </dialog>
 <dialog id="set" aria-labelledby="sett">
-<div class="dh"><button id="setx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="sett">Settings</h2></div>
+<div class="dh"><button id="setx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="sett" tabindex="-1">Settings</h2></div>
 <div class="db"><h3 id="hl">Look</h3><div class="seg" id="sl" role="group" aria-labelledby="hl"><button data-v="">Match phone</button><button data-v="dark">Dark</button><button data-v="light">Light</button></div>
 <h3 id="ha">Accent color</h3><div id="sa" role="group" aria-labelledby="ha"><button data-v="red"><i style="background:#c41c33"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Red</button><button data-v="orange"><i style="background:#c2480c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Orange</button><button data-v="teal"><i style="background:#0b7f83"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Teal</button><button data-v="purple"><i style="background:#7a35c4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Purple</button><button data-v="pink"><i style="background:#bf2c78"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Pink</button><button data-v="gray"><i style="background:#6b6461"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Gray</button></div>
 <h3 id="hd">Pay week starts on</h3><div class="seg" id="sd" role="group" aria-labelledby="hd"><button data-v="0" aria-label="Sunday">Sun</button><button data-v="1" aria-label="Monday">Mon</button><button data-v="2" aria-label="Tuesday">Tue</button><button data-v="3" aria-label="Wednesday">Wed</button><button data-v="4" aria-label="Thursday">Thu</button><button data-v="5" aria-label="Friday">Fri</button><button data-v="6" aria-label="Saturday">Sat</button></div><p id="sdt"></p>
@@ -175,7 +174,7 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 <p id="bk"></p><div class="two"><button id="out">Save a backup</button><button id="in">Restore a backup</button></div></div>
 </dialog>
 <dialog id="nv" aria-labelledby="nvt">
-<div class="dh"><button id="nvx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="nvt"></h2></div>
+<div class="dh"><button id="nvx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="nvt" tabindex="-1"></h2></div>
 <div class="db"><div id="nd"><h3>Declined services</h3><ul id="ndl"></ul></div><div id="nn"><h3>Note</h3><p id="nt"></p></div><button id="ne">Edit this RO</button></div>
 </dialog>
 <div id="toast" role="status" hidden><span></span><button></button></div>
@@ -201,6 +200,7 @@ const decs=r=>(Array.isArray(r.dec)?r.dec:[]).map(x=>String(x??'').trim()).filte
 const bare=()=>docs.filter(r=>!(r.lines||[]).length&&noted(r)).map(r=>({r,d:'',h:0,up:false,p:null,date:r.date,none:true}));
 const total=a=>a.reduce((t,l)=>t+(l.h||0),0);
 
+const show=(d,h)=>{$(d).showModal();$(h).focus({preventScroll:true})};
 function toast(t,b,f){clearTimeout(toastT);const e=$('toast');e.children[0].textContent=t;e.children[1].textContent=b||'';e.children[1].hidden=!b;e.children[1].onclick=()=>{e.hidden=true;f()};(document.querySelector('dialog[open]')||document.body).append(e);e.hidden=false;toastT=setTimeout(()=>e.hidden=true,b?8000:4500)}
 
 function cards(ls){
@@ -243,7 +243,7 @@ function cal(){
   $('cg').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(D(cm+'-01').getUTCDay())+[...Array(len)].map((_,i)=>{const d=cm+'-'+pad(i+1),on=d>=ca&&d<=end;return `<button data-d="${d}" class="${on?'rg':''} ${d===ca?'rs':''} ${d===end?'re':''} ${d===now?'now':''}" aria-pressed="${on}" aria-label="${fmt(d,{month:'long',day:'numeric'})}${by[d]?', '+H(by[d])+' hours':''}" ${d>last?'disabled':''}><s>${i+1}</s><em>${by[d]?H(by[d]):''}</em></button>`}).join('');
   const ls=all.filter(l=>l.date>=ca&&l.date<=end),pt=k=>total(ls.filter(l=>l.p===k)),un=pt(null),v=[['c','Customer pay',pt('c')],['w_','Warranty',pt('w')],['i','Internal',pt('i')],['','No pay type',un],['u','Upsells',total(ls.filter(l=>l.up))]],mx=Math.max(.1,...v.map(x=>x[2]));
   $('cr').innerHTML=`<p>${span(ca,end)}${cb?'':'. Tap the last day.'}</p><div class="ct"><span class="n">${H(total(ls))}</span>hours</div>`+v.filter(x=>x[0]||un).map(([k,t,h])=>`<div class="bl ${k==='u'?'up':''}"><span>${t}</span><i class="${k}"><u style="width:${h/mx*100}%"></u></i><b class="${k}">${H(h)}</b></div>`).join('')}
-$('calb').onclick=()=>{ca=week;cb=plus(week,6);cm=(cb>today()?today():cb).slice(0,7);cal();$('cal').showModal();$('cal').querySelector('.db').scrollTop=0};
+$('calb').onclick=()=>{ca=week;cb=plus(week,6);cm=(cb>today()?today():cb).slice(0,7);cal();show('cal','calt');$('cal').querySelector('.db').scrollTop=0};
 $('calx').onclick=()=>$('cal').close();
 $('cp').onclick=()=>{cm=month(cm,-1);cal()};$('cn').onclick=()=>{cm=month(cm,1);cal()};
 $('cg').onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(!d)return;if(cb||!ca){ca=d;cb=''}else if(d<ca){cb=ca;ca=d}else cb=d;cal();$('cg').querySelector(`[data-d="${d}"]`)?.focus({preventScroll:true})};
@@ -259,7 +259,7 @@ function look(){
 const pick=(id,k,f=v=>v)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const old=set;set={...set,[k]:f(b.dataset.v)};try{store.set('set',JSON.stringify(set))}catch{set=old;return toast("Couldn't save that setting.")}
   if(k==='start'){week=wk(today());follow=true;draw()}look()};
 pick('sl','theme');pick('sa','accent');pick('sd','start',Number);look();
-$('gear').onclick=()=>{$('set').showModal();$('set').querySelector('.db').scrollTop=0};$('setx').onclick=()=>$('set').close();
+$('gear').onclick=()=>{show('set','sett');$('set').querySelector('.db').scrollTop=0};$('setx').onclick=()=>$('set').close();
 
 // editor
 const line=(up,o)=>({k:Math.random().toString(36).slice(2),d:'',h:'',up,op:'',p:up?'c':null,date:null,on:null,...o});
@@ -285,7 +285,7 @@ function declined(){$('DL').innerHTML=dr.dec.map(x=>`<div class="dl" data-k="${x
 const grow=()=>{const n=$('note');n.style.height='auto';n.style.height=n.scrollHeight+2+'px'};
 function form(){$('edt').textContent=dr.id?'Edit RO':'New RO';$('ro').value=dr.ro;$('date').value=dr.date;$('del').hidden=!dr.id;$('more').hidden=!canScan;$('note').value=dr.note;declined();lines()}
 function pics(){const p=$('pics');p.hidden=true;p.open=false;p.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));p.children[1].replaceChildren()}
-function open(x){dr=x;dr.dec=Array.isArray(dr.dec)?dr.dec:[];dr.note=String(dr.note??'');askOff();pics();$('read').hidden=true;form();if(!$('ed').open)$('ed').showModal();grow();document.querySelector('.db').scrollTop=0}
+function open(x){dr=x;dr.dec=Array.isArray(dr.dec)?dr.dec:[];dr.note=String(dr.note??'');askOff();pics();$('read').hidden=true;form();if(!$('ed').open)show('ed','edt');grow();document.querySelector('.db').scrollTop=0}
 const fresh=()=>({id:null,ro:'',date:today(),lines:[]});
 const edit=r=>open({dec:decs(r).map(dec),note:memo(r),id:r.id,at:r.at,ro:String(r.ro??''),date:r.date,lines:(r.lines||[]).map(l=>line(!!l.up,{d:l.d||'',h:l.h??'',p:pay(l.p),op:l.op||'',date:l.date||null}))});
 function shut(){ctl?.abort();ctl=null;dr=null;keep();$('ed').close();if(!$('toast').hidden)document.body.append($('toast'))}
@@ -370,7 +370,7 @@ $('clear').onclick=()=>{$('find').value='';draw();$('find').focus()};
 $('look').onclick=()=>{$('find').focus({preventScroll:true});$('find').select();$('fbox').scrollIntoView()};
 $('list').onclick=e=>{const b=e.target.closest('.ro'),r=b&&docs.find(x=>x.id===b.dataset.id);if(!r)return;if(!e.target.closest('.mk'))return edit(r);
   const d=decs(r),m=memo(r);$('nvt').textContent=r.ro?'RO '+r.ro:'No RO #';$('nd').hidden=!d.length;$('ndl').innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');$('nn').hidden=!m;$('nt').textContent=m;
-  $('ne').onclick=()=>{$('nv').close();edit(docs.find(x=>x.id===r.id)||r)};$('nv').showModal();$('nv').querySelector('.db').scrollTop=0};
+  $('ne').onclick=()=>{$('nv').close();edit(docs.find(x=>x.id===r.id)||r)};show('nv','nvt');$('nv').querySelector('.db').scrollTop=0};
 $('nvx').onclick=()=>$('nv').close();$('nv').onclick=e=>{if(e.target===$('nv'))$('nv').close()};
 $('weeks').onclick=e=>{const b=e.target.closest('.wk');if(b){week=b.dataset.w;follow=week===wk(today());draw();scrollTo(0,0)}};
 const clean=s=>String(s??'').replace(/[\t\r\n]+/g,' ').replace(/^([=+\-@])/,"'$1"),weekRows=()=>flat().filter(l=>l.date>=week&&l.date<=plus(week,6)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.r.at||0)-(b.r.at||0));

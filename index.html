@@ -50,11 +50,11 @@ header h1{font-size:32px;font-weight:700;display:flex;align-items:center;gap:9px
 .stats div div{text-align:center;font-size:14px;color:var(--soft)}.stats b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif}
 .c{color:var(--c)}.w_{color:var(--w)}.i{color:var(--i)}.u{color:var(--u)}
 main h2{font:600 18px Barlow,system-ui,sans-serif;margin:24px 0 8px;display:flex;justify-content:space-between;gap:10px}
-.ro{display:block;width:100%;text-align:left;background:var(--panel);border:0;border-radius:12px;overflow:hidden;padding:0 14px 11px;font-weight:400}.ro+.ro{margin-top:10px}
-.ro:focus-visible{outline-offset:-3px}
-.ro strong{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:18px;background:light-dark(#e7e1de,#2c2726);margin:0 -14px 9px;padding:9px 14px}.ro strong span{display:block;margin:0;font-size:20px;line-height:1.25}.ro small{font-size:14px;font-weight:400;color:var(--soft);margin-left:10px;white-space:nowrap}
+.ro{display:block;width:100%;text-align:left;background:var(--panel);border:0;border-radius:12px;overflow:hidden;padding:0 14px 11px;font-weight:400}.ro+.ro{margin-top:10px}.ro{position:relative;isolation:isolate}.op{position:absolute;inset:0;width:100%;min-height:0;background:none;border:0;border-radius:12px;padding:0}.mk{position:relative;z-index:1;width:44px;padding:0;margin:-12px 0 -12px -10px;border:0;background:none;display:grid;place-items:center;flex:none}.mk svg{width:20px;height:20px}
+.op:focus-visible,.mk:focus-visible{outline-offset:-3px}
+.ro strong{display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px;background:light-dark(#e7e1de,#2c2726);margin:0 -14px 9px;padding:9px 14px}.ro strong span{display:block;margin:0;font-size:20px;line-height:1.25}.ro small{font-size:14px;font-weight:400;color:var(--soft);margin-left:10px;white-space:nowrap}
 .ro span{display:flex;justify-content:space-between;gap:12px;margin-top:5px;overflow-wrap:anywhere}.ro .jl{display:block;margin:0}.ro .jd{display:inline;margin:0 4px 0 0}
-.ro em{font-style:normal;white-space:nowrap}.ro em{flex:none}.ro>span>em{color:var(--soft)}.ro em .need,.ro em.need{color:var(--ink)}
+.ro em{font-style:normal;white-space:nowrap}.ro em{flex:none}.ro strong em{margin-left:auto}.ro .bare{color:var(--soft)}.ro>span>em{color:var(--soft)}.ro em .need,.ro em.need{color:var(--ink)}
 .tag{display:inline-block;font-size:13px;line-height:1.5;font-weight:600;border-radius:4px;padding:0 7px;margin-right:3px;white-space:nowrap;background:color-mix(in srgb,currentColor 18%,transparent)}
 .need{white-space:nowrap;background:var(--warn);border-radius:4px;padding:0 5px}
 #fbox{margin-top:16px;scroll-margin-top:12px}#fbox div{display:flex;gap:8px;margin-top:4px}#fbox input{flex:1;margin:0}
@@ -106,6 +106,10 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 #set .db{padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px))}#set h3{font:600 18px Barlow,system-ui,sans-serif;display:block;min-height:0;margin:22px 0 10px}#set p{margin:9px 0 10px}
 .seg .on,.seg [data-v][aria-pressed=true]{background:var(--ink)}#sd{grid-template-columns:repeat(7,minmax(0,1fr))}#sd button{padding:0}
 #sa{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#sa button{border:0;background:none;padding:4px 0;font-weight:500;font-size:14px;color:var(--soft)}#sa i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:0 auto 7px;color:#fff}#sa svg{visibility:hidden;stroke-width:3}#sa [aria-pressed=true]{color:var(--ink)}#sa [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:3px}#sa [aria-pressed=true] svg{visibility:visible}
+textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 11px;font-size:16px;resize:none;overflow:hidden}
+.dl{display:flex;gap:4px;align-items:center;margin-bottom:8px}.dl input{flex:1}.dl .rm{flex:none}
+#nv{height:fit-content;max-height:80%;max-width:560px;margin:auto auto 0;border-radius:16px 16px 0 0}#nv .db{padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}#nv h3{font:600 15px Barlow,system-ui,sans-serif;color:var(--soft);min-height:0;margin:0 0 6px;display:block}#nv ul{margin:0 0 18px;padding-left:20px;font-size:17px;overflow-wrap:anywhere}#nv #nt{color:var(--ink);font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px}#nv #ne{width:100%;min-height:50px}
+@media(min-width:700px){#nv{margin:auto;border-radius:16px}}
 .add{width:100%;border:0;background:none;color:var(--act);display:flex;align-items:center;gap:8px;padding-inline:2px}#more{justify-content:center;background:var(--panel);color:var(--ink);border-radius:10px;min-height:50px}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:520px;margin:auto;background:#1b1716;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
 #toast button{background:none;border:0;color:#ffb3ba}
@@ -116,7 +120,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <div class="top"><div><div class="n" id="tot">0.0</div><small id="sub">hours</small></div><div class="bars" id="bars"></div></div>
 </div><div class="stats"><div class="w" id="stats"></div></div></header>
 <main class="w">
-<div id="fbox"><label for="find">Find an old RO</label><div><input id="find" type="search" placeholder="RO # or job, any pay week" autocomplete="off" autocorrect="off" enterkeyhint="search"><button id="clear" hidden>Clear</button></div></div>
+<div id="fbox"><label for="find">Find an old RO</label><div><input id="find" type="search" placeholder="RO #, job or note, any pay week" autocomplete="off" autocorrect="off" enterkeyhint="search"><button id="clear" hidden>Clear</button></div></div>
 <div id="list"><p class="msg">Loading your log…</p></div>
 <button id="copy" hidden>Copy this week for the spreadsheet</button>
 <button id="copyx" hidden style="margin-top:8px">Copy RO, type, line, job, time</button>
@@ -138,11 +142,16 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <button class="add" id="more" style="margin-top:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Scan the RO or Reynolds screen</button>
 <details id="pics" class="box" hidden><summary>Check against the photo</summary><div></div></details>
 <h3>Ticket lines <button class="link" id="all" hidden>All mine</button></h3>
-<p id="tip" hidden>Tick the lines you worked. Unticked lines won't be saved. If the customer declined a job, tap the trash can. When you tap Save, you'll be asked the pay for any line that's missing it.</p>
+<p id="tip" hidden>Tick the lines you worked. Unticked lines won't be saved. If the customer turned a job down, tap Declined. When you tap Save, you'll be asked the pay for any line that's missing it.</p>
 <div id="L0"></div><button class="add" id="add0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a line</button>
 <h3>Upsells and extra work</h3>
 <p>Anything you sold or added that isn't on the ticket.</p>
 <div id="L1"></div><button class="add" id="add1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add an upsell</button>
+<h3>Declined services</h3>
+<p>What the customer turned down. This doesn't count toward your hours.</p>
+<div id="DL"></div><button class="add" id="adddec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a declined service</button>
+<h3><label for="note" style="font:inherit">Notes</label></h3>
+<textarea id="note" rows="3" maxlength="2000" placeholder="Parts on order, next visit, anything to remember"></textarea>
 <p style="margin-top:28px"><button class="link" id="del" hidden>Delete this RO</button></p>
 </div>
 <div id="ask" hidden><p id="askn"></p><h3 id="askj"></h3>
@@ -165,6 +174,10 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 <h3>Backup</h3><p>Your jobs are saved only on this phone. Nobody else can see them, and nothing is sent anywhere. If you lose the phone, delete the app or clear its data, they are gone, so save a backup every pay week.</p>
 <p id="bk"></p><div class="two"><button id="out">Save a backup</button><button id="in">Restore a backup</button></div></div>
 </dialog>
+<dialog id="nv" aria-labelledby="nvt">
+<div class="dh"><button id="nvx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="nvt"></h2></div>
+<div class="db"><div id="nd"><h3>Declined services</h3><ul id="ndl"></ul></div><div id="nn"><h3>Note</h3><p id="nt"></p></div><button id="ne">Edit this RO</button></div>
+</dialog>
 <div id="toast" role="status" hidden><span></span><button></button></div>
 <script src="store.js"></script><script src="parse.js"></script><script src="reader.js"></script>
 <script>
@@ -183,13 +196,16 @@ const KEY='flat-rate-draft';
 let db=null,docs=[],state='load',week=wk(today()),follow=true,dr=null,ctl=null,toastT,canScan=true;
 
 const flat=()=>docs.flatMap(r=>(r.lines||[]).map(l=>({r,d:l.d||'',h:num(l.h),up:!!l.up,p:pay(l.p),date:l.date||r.date})));
+// what the customer declined, and the note, kept on the RO itself
+const decs=r=>(Array.isArray(r.dec)?r.dec:[]).map(x=>String(x??'').trim()).filter(Boolean),memo=r=>String(r.note??'').trim(),noted=r=>!!(memo(r)||decs(r).length);
+const bare=()=>docs.filter(r=>!(r.lines||[]).length&&noted(r)).map(r=>({r,d:'',h:0,up:false,p:null,date:r.date,none:true}));
 const total=a=>a.reduce((t,l)=>t+(l.h||0),0);
 
 function toast(t,b,f){clearTimeout(toastT);const e=$('toast');e.children[0].textContent=t;e.children[1].textContent=b||'';e.children[1].hidden=!b;e.children[1].onclick=()=>{e.hidden=true;f()};(document.querySelector('dialog[open]')||document.body).append(e);e.hidden=false;toastT=setTimeout(()=>e.hidden=true,b?8000:4500)}
 
 function cards(ls){
   const g=new Map();for(const l of ls){if(!g.has(l.r.id))g.set(l.r.id,[]);g.get(l.r.id).push(l)}
-  return [...g].map(([id,a])=>`<button class="ro" data-id="${esc(id)}"><strong><span>${a[0].r.ro?esc(a[0].r.ro):'No RO #'}<small>${a.length} job${a.length>1?'s':''}</small></span><em>${H(total(a))}</em></strong>${a.map(l=>`<span><span class="jl"><span class="jd">${esc(l.d||'No description')}</span> ${l.up?'<b class="tag u">Upsell</b>':''} ${l.p?`<b class="tag ${l.p==='w'?'w_':l.p}">${PAY[l.p]}</b>`:'<b class="need">Set pay type</b>'}</span><em>${l.h==null?'<b class="need">Add hours</b>':H(l.h)}</em></span>`).join('')}</button>`).join('')}
+  return [...g].map(([id,a])=>{const r=a[0].r,no=r.ro?esc(r.ro):'No RO #',n=a.filter(l=>!l.none).length;return `<div class="ro" data-id="${esc(id)}"><button class="op" aria-label="Open ${r.ro?'RO '+no:'this RO'}"></button><strong><span>${no}<small>${n?`${n} job${n>1?'s':''}`:'No jobs'}</small></span>${noted(r)?`<button class="mk" aria-label="Show the note on ${r.ro?'RO '+no:'this RO'}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8.5 8.5h7M8.5 12h4"/></svg></button>`:''}<em>${H(total(a))}</em></strong>${n?'':'<span class="bare">Nothing worked. Tap the note to see why.</span>'}${a.filter(l=>!l.none).map(l=>`<span><span class="jl"><span class="jd">${esc(l.d||'No description')}</span> ${l.up?'<b class="tag u">Upsell</b>':''} ${l.p?`<b class="tag ${l.p==='w'?'w_':l.p}">${PAY[l.p]}</b>`:'<b class="need">Set pay type</b>'}</span><em>${l.h==null?'<b class="need">Add hours</b>':H(l.h)}</em></span>`).join('')}</div>`}).join('')}
 const days=(ls,yr)=>[...new Set(ls.map(l=>l.date))].sort().reverse().map(d=>{const a=ls.filter(l=>l.date===d);return `<h2><span>${fmt(d,{weekday:'long',month:'short',day:'numeric',...(yr&&{year:'numeric'})})}</span><span>${H(total(a))}</span></h2><div class="grp">${cards(a)}</div>`}).join('');
 
 function draw(){
@@ -206,11 +222,11 @@ function draw(){
   if(state!=='ok'){$('list').innerHTML=`<p class="msg">${state==='load'?'Loading your log…':state==='slow'?"Can't reach your log yet. Check your signal; it will keep trying.":'This browser is blocking saved data, so jobs can\'t be kept. Turn off Private Browsing and open the app again.'}</p>`;$('weeks').innerHTML='';return}
   if(q){
     const key=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,''),k=key(q.replace(/^r\.?o\.?(?=[\s#:\d])[\s#:]*/,'')),ex=k?docs.filter(x=>key(x.ro)===k):[];
-    const hit=l=>k&&key(l.r.ro).includes(k)||l.d.toLowerCase().includes(q),f=all.filter(l=>ex.length?ex.some(x=>x.id===l.r.id):hit(l));
+    const hit=l=>k&&key(l.r.ro).includes(k)||l.d.toLowerCase().includes(q)||[memo(l.r),...decs(l.r)].some(t=>t.toLowerCase().includes(q)),f=[...all,...bare()].filter(l=>ex.length?ex.some(x=>x.id===l.r.id):hit(l));
     const n=new Set(f.map(l=>l.r.id)).size,cut=[...new Set(f.map(l=>l.date))].sort().reverse()[99];
     $('list').innerHTML=n?`<p class="msg">${n} RO${n>1?'s':''} found, ${H(total(f))} hours. Tap one to open it.</p>`+days(cut?f.filter(l=>l.date>=cut):f,true):`<p class="msg">Nothing in your log matches “${esc($('find').value.trim())}”.</p>`;
     $('weeks').innerHTML='';return}
-  $('list').innerHTML=ls.length?days(ls):`<p class="msg">${cur?'No jobs yet this pay week. Scan a paper RO or a Reynolds screen, or add one by hand.':'No jobs logged in this pay week.'}</p>`;
+  const sh=[...ls,...bare().filter(l=>l.date>=week&&l.date<=end)];$('list').innerHTML=sh.length?days(sh):`<p class="msg">${cur?'No jobs yet this pay week. Scan a paper RO or a Reynolds screen, or add one by hand.':'No jobs logged in this pay week.'}</p>`;
   const t={};for(const l of all)t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);
   const ws=Object.keys(t).sort().reverse().slice(0,26),m=Math.max(1,...ws.map(w=>t[w]));
   $('weeks').innerHTML=ws.length>1?'<h2>Pay weeks</h2>'+ws.map(w=>`<button class="wk" data-w="${w}"><span>${md(w)} – ${md(plus(w,6))}</span><i style="width:${t[w]/m*100}%"></i><span>${H(t[w])}</span></button>`).join(''):'';
@@ -254,22 +270,26 @@ function sums(){$('sum').textContent=H(mine().reduce((t,l)=>t+(num(l.h)||0),0))+
   $('dup').hidden=!x;if(x){$('dupt').textContent=`RO ${x.ro} is already logged on ${md(x.date)}.`;$('merge').onclick=()=>{
     const old=x.lines.map(l=>line(!!l.up,{d:l.d,h:l.h??'',p:pay(l.p),op:l.op||'',date:l.date||null})),b=blend(old,dr.lines.filter(l=>l.on!==null||l.d||l.h!==''));
     dr.lines=[...old,...b.rest.map(l=>({...l,date:l.date||(dr.date!==x.date?dr.date:null)}))];toast([b.fill?`Filled in pay on ${b.fill} line${b.fill>1?'s':''}.`:'',...b.diff,'Tap Save to keep it.'].filter(Boolean).join(' '));
-    dr.id=x.id;dr.at=x.at;dr.date=x.date;form()}}
+    {const od=decs(x).map(dec),om=memo(x);dr.dec=[...od,...dr.dec.filter(n=>n.d.trim()&&!od.some(o=>o.d.toLowerCase()===n.d.trim().toLowerCase()))];if(om&&om!==dr.note.trim())dr.note=[om,dr.note.trim()].filter(Boolean).join('\n')}
+    dr.id=x.id;dr.at=x.at;dr.date=x.date;form();grow()}}
   keep()}
 function lines(){
   for(const u of[0,1])$('L'+u).innerHTML=dr.lines.filter(l=>+l.up===u).map(l=>`<div class="ln ${l.on===false?'off':''}" data-k="${l.k}">
 <div class="et">${l.on!==null?`<label class="chk"><input type="checkbox" id="c${l.k}" data-f="on" ${l.on?'checked':''}>I worked this line</label>`:`<span>${u?'Upsell':'Job line'}</span>`}<button class="rm" data-a="rm" aria-label="Delete line"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button></div>
 <label>Job<input id="d${l.k}" data-f="d" value="${esc(l.d)}" autocomplete="off" placeholder="${u?'Cabin air filter':'Front brake pads'}"></label><label>Hours<input id="h${l.k}" data-f="h" value="${esc(l.h)}" inputmode="decimal" autocomplete="off" placeholder="0.0"></label>
 <div class="seg" role="group" aria-label="Who pays">${Object.keys(PAY).map(k=>`<button data-p="${k}" aria-pressed="${l.p===k}">${PAY[k]}</button>`).join('')}</div>
-<div class="ft">${l.date?`<label>Done <input type="date" id="t${l.k}" data-f="date" value="${esc(l.date)}"></label>`:'<button class="link" data-a="day">Different day</button>'}</div></div>`).join('');
+<div class="ft">${l.date?`<label>Done <input type="date" id="t${l.k}" data-f="date" value="${esc(l.date)}"></label>`:'<button class="link" data-a="day">Different day</button>'}<button class="link" data-a="dec">Declined</button></div></div>`).join('');
   const s=dr.lines.some(l=>l.on!==null);$('all').hidden=$('tip').hidden=!s;sums()}
-function form(){$('edt').textContent=dr.id?'Edit RO':'New RO';$('ro').value=dr.ro;$('date').value=dr.date;$('del').hidden=!dr.id;$('more').hidden=!canScan;lines()}
+const dec=d=>({k:Math.random().toString(36).slice(2),d}),extra=()=>!!(dr.note.trim()||dr.dec.some(x=>x.d.trim()));
+function declined(){$('DL').innerHTML=dr.dec.map(x=>`<div class="dl" data-k="${x.k}"><input id="x${x.k}" value="${esc(x.d)}" maxlength="200" autocomplete="off" aria-label="Declined service" placeholder="Brake fluid"><button class="rm" aria-label="Remove declined service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button></div>`).join('')}
+const grow=()=>{const n=$('note');n.style.height='auto';n.style.height=n.scrollHeight+2+'px'};
+function form(){$('edt').textContent=dr.id?'Edit RO':'New RO';$('ro').value=dr.ro;$('date').value=dr.date;$('del').hidden=!dr.id;$('more').hidden=!canScan;$('note').value=dr.note;declined();lines()}
 function pics(){const p=$('pics');p.hidden=true;p.open=false;p.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));p.children[1].replaceChildren()}
-function open(x){dr=x;askOff();pics();$('read').hidden=true;form();if(!$('ed').open)$('ed').showModal();document.querySelector('.db').scrollTop=0}
+function open(x){dr=x;dr.dec=Array.isArray(dr.dec)?dr.dec:[];dr.note=String(dr.note??'');askOff();pics();$('read').hidden=true;form();if(!$('ed').open)$('ed').showModal();grow();document.querySelector('.db').scrollTop=0}
 const fresh=()=>({id:null,ro:'',date:today(),lines:[]});
-const edit=r=>open({id:r.id,at:r.at,ro:String(r.ro??''),date:r.date,lines:(r.lines||[]).map(l=>line(!!l.up,{d:l.d||'',h:l.h??'',p:pay(l.p),op:l.op||'',date:l.date||null}))});
+const edit=r=>open({dec:decs(r).map(dec),note:memo(r),id:r.id,at:r.at,ro:String(r.ro??''),date:r.date,lines:(r.lines||[]).map(l=>line(!!l.up,{d:l.d||'',h:l.h??'',p:pay(l.p),op:l.op||'',date:l.date||null}))});
 function shut(){ctl?.abort();ctl=null;dr=null;keep();$('ed').close();if(!$('toast').hidden)document.body.append($('toast'))}
-function discard(){const o=dr,dirty=o&&mine().length&&!o.id;shut();if(dirty)toast('Not saved.','Bring it back',()=>open(o))}
+function discard(){const o=dr,dirty=o&&(mine().length||extra())&&!o.id;shut();if(dirty)toast('Not saved.','Bring it back',()=>open(o))}
 
 const opk=o=>String(o||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/[S]/g,'5').replace(/Z/g,'2').replace(/[OQ]/g,'0').replace(/I/g,'1').replace(/B/g,'8');
 const same=(a,b)=>{const x=a.d.toLowerCase().replace(/[^a-z]/g,''),y=b.d.toLowerCase().replace(/[^a-z]/g,'');return x===y||Math.min(x.length,y.length)>=6&&x.slice(0,8)===y.slice(0,8)||Math.min(x.length,y.length)>=6&&(x.endsWith(y)||y.endsWith(x))};
@@ -300,7 +320,7 @@ async function scan(files){
     const clash=dr.ro.trim()&&r?.ro&&String(r.ro).trim()!==dr.ro.trim()&&dr.lines.some(l=>l.d||l.h!=='');
     if(clash)return say(`That photo is RO ${r.ro}, but this is RO ${dr.ro}. Nothing was added. Save this one, then scan the other.`,false);
     if(!dr.ro.trim()&&r?.ro)dr.ro=String(r.ro).slice(0,40);
-    const {rest:got,fill,diff}=blend(dr.lines,cand);
+    const {rest:got,fill,diff}=blend(dr.lines,cand.filter(l=>!dr.dec.some(x=>x.d.trim()&&same(x,l))));
     dr.lines=[...dr.lines.filter(l=>l.up||l.d||l.h!==''),...got];form();
     say([fill?`Filled in pay on ${fill} line${fill>1?'s':''}.`:'',got.length?`Found ${got.length} line${got.length>1?'s':''}. Check the RO #, hours and every line, since the reader can miss things. Then tick the ones you worked.`:fill||diff.length?'':cand.length?'Those lines are already here, with nothing new to add.':'No new job lines found. Try a closer, straighter photo, or type them in below.',...diff.map(d=>d+' Yours was kept.'),odd?`One photo was a different RO (${odd}) and was skipped.`:'',r?.more?'Other ROs on the screen were skipped. Scan those one at a time.':'',files.length>mx?`Only the first ${mx} photos were read.`:''].filter(Boolean).join(' '),false);
   }catch(e){if(dr===me&&e?.code!=='cancelled')say(navigator.onLine===false?'The first scan needs a signal to download the ticket reader. Type the lines in for now.':"Couldn't read that photo. Try again, or type the lines in.",false)}
@@ -323,8 +343,8 @@ $('missb').onclick=()=>{askOff();lines()};
 $('missy').onclick=()=>{left().forEach(l=>l.on=true);askOff();lines();save(true)};
 $('missn').onclick=()=>{askOff();save(true)};
 async function save(sure){
-  const ls=mine();if(!ls.length&&dr.id&&!dr.lines.some(l=>l.on===false))return toast('No lines left on this RO.','Delete RO',del);
-  if(!ls.length)return toast(dr.lines.some(l=>l.on===false)?'Tick the lines you worked first.':'Add at least one job line first.');
+  const ls=mine();if(!ls.length&&!extra()&&dr.id&&!dr.lines.some(l=>l.on===false))return toast('No lines left on this RO.','Delete RO',del);
+  if(!ls.length&&!extra())return toast(dr.lines.some(l=>l.on===false)?'Tick the lines you worked first.':'Add at least one job line first.');
   const un=left();if(un.length&&sure!==true){$('misst').textContent=un.length>1?`${un.length} lines aren't ticked`:"1 line isn't ticked";$('missl').innerHTML=un.map(l=>`<li>${esc(l.d.trim()||'No description')}${num(l.h)!=null?` (${H(num(l.h))} hrs)`:''}</li>`).join('');$('missq').textContent=un.length>1?'Did you work on these?':'Did you work on it?';$('miss').hidden=false;document.querySelector('.db').hidden=document.querySelector('.df').hidden=true;$('toast').hidden=true;$('missy').focus();return}
   const bad=ls.find(l=>String(l.h).trim()&&num(l.h)==null);if(bad){$('h'+bad.k).focus();return toast('Hours should be a number, like 1.5.')}
   q=ls.filter(l=>num(l.h)==null||!l.p);qi=0;if(q.length)return ask();
@@ -335,7 +355,7 @@ async function write(){
   const b=$('save');b.disabled=true;b.textContent='Saving…';const me=dr;
   try{
     const ref=me.id?db.doc('ros/'+me.id):db.collection('ros').doc(),date=me.date||today();
-    await ref.set({ro:me.ro.trim(),date,at:me.at||Date.now(),lines:ls.map(l=>({d:l.d.trim(),h:num(l.h),up:l.up,p:l.p,op:String(l.op||'').slice(0,24),date:l.date&&l.date!==date?l.date:null}))});
+    await ref.set({ro:me.ro.trim(),date,at:me.at||Date.now(),lines:ls.map(l=>({d:l.d.trim(),h:num(l.h),up:l.up,p:l.p,op:String(l.op||'').slice(0,24),date:l.date&&l.date!==date?l.date:null})),...(me.note.trim()&&{note:me.note.trim().slice(0,2000)}),...(me.dec.some(x=>x.d.trim())&&{dec:me.dec.map(x=>x.d.trim().slice(0,200)).filter(Boolean).slice(0,50)})});
     if(dr===me){const w=wk(date);shut();week=w;follow=w===wk(today());$('find').value='';draw();toast('Saved.');navigator.storage?.persist?.().catch(()=>{})}
   }catch(e){toast(e?.code==='quota_exceeded'?'This phone is out of space for the app. Save a backup, then delete some old ROs.':"Didn't save. Tap Save again.")}
   finally{b.disabled=false;b.textContent='Save'}
@@ -348,7 +368,10 @@ $('next').onclick=()=>{week=plus(week,7);follow=week===wk(today());draw()};
 $('find').oninput=draw;$('find').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('clear').onclick=()=>{$('find').value='';draw();$('find').focus()};
 $('look').onclick=()=>{$('find').focus({preventScroll:true});$('find').select();$('fbox').scrollIntoView()};
-$('list').onclick=e=>{const b=e.target.closest('.ro'),r=b&&docs.find(x=>x.id===b.dataset.id);if(r)edit(r)};
+$('list').onclick=e=>{const b=e.target.closest('.ro'),r=b&&docs.find(x=>x.id===b.dataset.id);if(!r)return;if(!e.target.closest('.mk'))return edit(r);
+  const d=decs(r),m=memo(r);$('nvt').textContent=r.ro?'RO '+r.ro:'No RO #';$('nd').hidden=!d.length;$('ndl').innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');$('nn').hidden=!m;$('nt').textContent=m;
+  $('ne').onclick=()=>{$('nv').close();edit(docs.find(x=>x.id===r.id)||r)};$('nv').showModal();$('nv').querySelector('.db').scrollTop=0};
+$('nvx').onclick=()=>$('nv').close();$('nv').onclick=e=>{if(e.target===$('nv'))$('nv').close()};
 $('weeks').onclick=e=>{const b=e.target.closest('.wk');if(b){week=b.dataset.w;follow=week===wk(today());draw();scrollTo(0,0)}};
 const clean=s=>String(s??'').replace(/[\t\r\n]+/g,' ').replace(/^([=+\-@])/,"'$1"),weekRows=()=>flat().filter(l=>l.date>=week&&l.date<=plus(week,6)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.r.at||0)-(b.r.at||0));
 // five columns in a row: RO number (first line of each RO only), type, line (blank), job, time
@@ -366,7 +389,11 @@ $('all').onclick=()=>{dr.lines.forEach(l=>{if(l.on===false)l.on=true});lines()};
 for(const u of[0,1]){$('add'+u).onclick=()=>{const l=line(!!u,{date:dr.id&&dr.date!==today()?today():null});dr.lines.push(l);lines();$('d'+l.k).focus()};
   const el=$('L'+u),of=e=>dr.lines.find(l=>l.k===e.target.closest('.ln')?.dataset.k);
   el.oninput=e=>{const l=of(e),f=e.target.dataset.f;if(!f||!l)return;if(f==='on'){l.on=e.target.checked;e.target.closest('.ln').classList.toggle('off',!l.on)}else{l[f]=e.target.value;tick(l,e)}sums()};
-  el.onclick=e=>{const a=e.target.dataset.a,q=e.target.dataset.p,l=(a||q)&&of(e);if(!l)return;if(q){l.p=l.p===q?null:q;tick(l,e);e.target.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===l.p));return sums()}if(a==='rm'){const me=dr,i=dr.lines.indexOf(l);dr.lines=dr.lines.filter(x=>x!==l);toast(`Deleted ${l.d.trim()||'line'}.${me.id?' Tap Save to keep the change.':''}`,'Undo',()=>{if(dr===me){dr.lines.splice(i,0,l);lines()}})}else l.date=dr.date||today();lines()}}
+  el.onclick=e=>{const a=e.target.dataset.a,q=e.target.dataset.p,l=(a||q)&&of(e);if(!l)return;if(q){l.p=l.p===q?null:q;tick(l,e);e.target.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===l.p));return sums()}if(a==='dec'){if(!l.d.trim()){$('d'+l.k).focus();return toast('Type the job first, then tap Declined.')}const me=dr,i=dr.lines.indexOf(l),x=dec(l.d.trim());dr.lines=dr.lines.filter(y=>y!==l);dr.dec.push(x);declined();toast(`Moved ${x.d} to declined.${me.id?' Tap Save to keep the change.':''}`,'Undo',()=>{if(dr===me){dr.dec=dr.dec.filter(y=>y!==x);dr.lines.splice(i,0,l);declined();lines()}})}else if(a==='rm'){const me=dr,i=dr.lines.indexOf(l);dr.lines=dr.lines.filter(x=>x!==l);toast(`Deleted ${l.d.trim()||'line'}.${me.id?' Tap Save to keep the change.':''}`,'Undo',()=>{if(dr===me){dr.lines.splice(i,0,l);lines()}})}else l.date=dr.date||today();lines()}}
+$('adddec').onclick=()=>{const x=dec('');dr.dec.push(x);declined();$('x'+x.k).focus();keep()};
+$('DL').oninput=e=>{const x=dr.dec.find(x=>x.k===e.target.closest('.dl')?.dataset.k);if(x){x.d=e.target.value;keep()}};
+$('DL').onclick=e=>{if(!e.target.closest('.rm'))return;const me=dr,i=dr.dec.findIndex(x=>x.k===e.target.closest('.dl').dataset.k),[x]=dr.dec.splice(i,1);declined();keep();if(x.d.trim())toast(`Removed ${x.d.trim()}.`,'Undo',()=>{if(dr===me){dr.dec.splice(i,0,x);declined();keep()}})};
+$('note').oninput=e=>{dr.note=e.target.value;grow();keep()};
 const tick=(l,e)=>{if(l.on!==false)return;l.on=true;const n=e.target.closest('.ln');n.classList.remove('off');n.querySelector('[data-f=on]').checked=true};
 $('ro').oninput=e=>{dr.ro=e.target.value;sums()};$('date').onchange=e=>{dr.date=e.target.value||today();e.target.value=dr.date;sums()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
@@ -382,7 +409,7 @@ $('in').onclick=()=>{$('bfile').value='';$('bfile').click()};
 $('bfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='flat-rate-log'||!Array.isArray(j.ros))throw 0;
   const day=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(D(v))?v:null,have=new Set(docs.map(d=>d.id));let n=0,k=0;
   for(const x of j.ros){const id=String(x?.id??''),date=day(x?.date);if(!/^[\w-]{1,40}$/.test(id)||!date||!Array.isArray(x.lines))continue;if(have.has(id)){k++;continue}
-    await db.doc('ros/'+id).set({ro:String(x.ro??'').slice(0,40),date,at:Number(x.at)||0,lines:x.lines.slice(0,200).map(l=>({d:String(l?.d??'').slice(0,200),h:num(l?.h),up:!!l?.up,p:pay(l?.p),op:String(l?.op??'').slice(0,24),date:day(l?.date)}))});n++}
+    await db.doc('ros/'+id).set({ro:String(x.ro??'').slice(0,40),date,at:Number(x.at)||0,lines:x.lines.slice(0,200).map(l=>({d:String(l?.d??'').slice(0,200),h:num(l?.h),up:!!l?.up,p:pay(l?.p),op:String(l?.op??'').slice(0,24),date:day(l?.date)})),...(memo(x)&&{note:memo(x).slice(0,2000)}),...(decs(x).length&&{dec:decs(x).slice(0,50).map(d=>d.slice(0,200))})});n++}
   toast(`Restored ${n} RO${n===1?'':'s'}.${k?` ${k} already here were left alone.`:''}`)}catch{toast("That file isn't a Flagged backup, or it couldn't be saved.")}};
 draw();
 const boot=d=>{let x=d?.dr;if(!x)try{x=JSON.parse(localStorage.getItem(KEY))}catch{}if(x?.lines&&!dr)open(x)};

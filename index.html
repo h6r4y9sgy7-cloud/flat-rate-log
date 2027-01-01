@@ -62,8 +62,10 @@ main h2{font:600 18px Barlow,system-ui,sans-serif;margin:24px 0 8px;display:flex
 #copy{margin-top:20px}
 @media(max-width:350px){#sa i{width:36px!important;height:36px!important}.bars{gap:3px}.bars div{font-size:11px}.top{gap:12px}.top small{font-size:14px}}
 .msg{color:var(--soft);margin:22px 0}
-.wk{display:grid;grid-template-columns:auto minmax(30px,1fr) auto;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;font-weight:500}
-.wk i{height:14px;background:var(--act);border-radius:2px;display:block}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--panel);border-radius:10px;padding:3px;margin:6px 4px 10px}.tb button{border:0;background:none;font-weight:500}.tb [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+#weeks{padding:0 4px}#weeks h3{font:600 18px Barlow,system-ui,sans-serif;margin:16px 0 2px;min-height:0;display:block}
+.wk{display:grid;grid-template-columns:118px minmax(30px,1fr) 64px;gap:12px;align-items:center;width:100%;min-height:58px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;font-weight:500;text-align:left}
+.wk i{height:14px;background:var(--bar);border-radius:2px;display:block}.wk b{font-weight:600;line-height:1.2;text-align:right}
 .dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px calc(14px + env(safe-area-inset-bottom,0px))}
 .dock .w{display:flex;gap:8px}.dock button{flex:1 1 auto;min-height:52px;font-size:16px;padding-inline:8px;border:0;border-radius:10px;background:var(--panel);display:flex;align-items:center;justify-content:center;gap:7px}.dock #scan{flex-grow:2;background:var(--red)}
 dialog{border:0;padding:0;width:100%;max-width:760px;height:100%;max-height:100%;margin:0 auto;background:var(--bg);color:var(--ink);overflow:hidden}
@@ -112,13 +114,13 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 .add{width:100%;border:0;background:none;color:var(--act);display:flex;align-items:center;gap:8px;padding-inline:2px}#more{justify-content:center;background:var(--panel);color:var(--ink);border-radius:10px;min-height:50px}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:520px;margin:auto;background:#1b1716;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
 #toast button{background:none;border:0;color:#ffb3ba}
-.hp{color:var(--act)}.hol .tag{flex:none}.hol strong{margin-bottom:-11px}.bars .hp{display:block}.bars i.hb2{background:var(--red)}.bars i.un{border-radius:0}.wk small{display:block;font-size:13px;line-height:1.2;text-align:right}.g .rs .hp,.g .re .hp{color:#fff}
+.hp{color:var(--act)}.hol .tag{flex:none}.hol strong{margin-bottom:-11px}.bars .hp{display:block}.bars i.hb2{background:var(--red)}.bars i.un{border-radius:0}.wk small{display:block;font-size:13px;font-weight:500;white-space:nowrap}.g .rs .hp,.g .re .hp{color:#fff}
 .pr{display:flex;align-items:center;gap:8px;margin-top:16px;border:1px solid color-mix(in srgb,var(--act) 45%,var(--bg));background:color-mix(in srgb,var(--act) 10%,var(--bg));border-radius:12px;padding:10px 4px 10px 14px}.pr div{flex:1}.pr b{font-weight:600;line-height:1.25;display:block}.pr p{margin:2px 0 0;color:var(--soft);font-size:15px}.pr button{border:0;border-radius:10px;background:var(--red);color:#fff;flex:none;padding-inline:12px}.pr .rx{background:none;color:var(--soft);width:40px;padding:0;display:grid;place-items:center}.pr .rx svg{width:18px;height:18px}
 #hol .db{padding:6px 16px calc(170px + env(safe-area-inset-bottom,0px))}.hr{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:10px 0;min-height:68px}.hr>:first-child{flex:1}.hr b{font-weight:600;font-size:16px;display:block;line-height:1.3;overflow-wrap:anywhere}.hr p{margin:2px 0 0}.hr input:not([type=checkbox]){width:76px;flex:none;margin:0}.hr .rm{margin-right:-8px;flex:none}.hr .ha{border:0;background:var(--panel);width:76px;flex:none}.hr.us{background:var(--panel);border:0;border-radius:12px;padding:10px 14px;margin:10px 0 8px}
 #hf{display:grid;gap:10px;background:var(--panel);border-radius:12px;padding:12px;margin-top:12px}
 </style></head><body>
 <header><div class="w">
-<div class="hb"><h1><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 2v22" stroke="var(--flag)" stroke-width="3" stroke-linecap="round"/><path d="M3 3h18l-4.5 5.5L21 14H3z" fill="var(--flag)"/></svg>Flagged</h1><div class="hx"><button id="calb" aria-label="Calendar, hours by date"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></button><button id="gear" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.4"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg></button></div></div>
+<div class="hb"><h1><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 2v22" stroke="var(--flag)" stroke-width="3" stroke-linecap="round"/><path d="M3 3h18l-4.5 5.5L21 14H3z" fill="var(--flag)"/></svg>Flagged</h1><div class="hx"><button id="calb" aria-label="Past hours, calendar and pay weeks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></button><button id="gear" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.4"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg></button></div></div>
 <div class="nav"><button id="prev" aria-label="Previous pay week"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="range"></b><button id="next" aria-label="Next pay week"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div>
 <div class="top"><div><div class="n" id="tot">0.0</div><small id="sub">hours</small></div><div class="bars" id="bars"></div></div>
 </div><div class="stats"><div class="w" id="stats"></div></div></header>
@@ -128,7 +130,6 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 <div id="list"><p class="msg">Loading your log…</p></div>
 <button id="copy" hidden>Copy this week for the spreadsheet</button>
 <button id="copyx" hidden style="margin-top:8px">Copy RO, type, line, job, time</button>
-<div id="weeks"></div>
 <section id="own">
 <div class="box" id="inst" hidden style="margin-top:24px"><b>Put this on your Home Screen first.</b> In Safari, tap Share, then Add to Home Screen, and log your jobs from that icon. Jobs saved here in the browser don't carry over by themselves.</div>
 <div class="box" id="due" hidden style="margin-top:24px"><p id="duet"></p><button id="dueb">Save a backup</button></div></section>
@@ -167,8 +168,8 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 <div class="df"><b id="sum">0.0 hrs</b><button class="go" id="save">Save</button></div>
 </dialog>
 <dialog id="cal" aria-labelledby="calt">
-<div class="dh"><button id="calx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="calt" tabindex="-1">Hours by date</h2></div>
-<div class="db"><div class="nav" id="cm"><button id="cp" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="cmt" aria-live="polite"></b><button id="cn" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div><div class="g" id="cg"></div><div id="cr" aria-live="polite"></div></div>
+<div class="dh"><button id="calx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="calt" tabindex="-1">Past hours</h2></div>
+<div class="db"><div class="tb" id="ctb" role="group" aria-label="Past hours"><button data-v="0">Calendar</button><button data-v="1">Pay weeks</button></div><div id="weeks" hidden></div><div id="cv"><div class="nav" id="cm"><button id="cp" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="cmt" aria-live="polite"></b><button id="cn" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div><div class="g" id="cg"></div><div id="cr" aria-live="polite"></div></div></div>
 </dialog>
 <dialog id="hol" aria-labelledby="holt">
 <div class="dh"><button id="holx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="holt" tabindex="-1">Holiday pay</h2></div>
@@ -271,17 +272,14 @@ function draw(){
   const by=[...Array(7)].map((_,i)=>{const d=plus(week,i);return{d,h:total(ls.filter(l=>l.date===d)),o:hol[d]?.h||0}}),mx=Math.max(8,...by.map(b=>b.h+b.o));
   $('bars').innerHTML=by.map(b=>`<div>${b.o?`<b class="hp" style="font-weight:inherit">${H(b.o)}</b>`:''}${b.h?H(b.h):''}${b.o?`<i class="hb2" style="height:${b.o/mx*76}px"></i>`:''}<i class="${b.o?'un':''}" ${b.o&&!b.h?'hidden':''} style="height:${b.h/mx*76}px"></i><span class="${b.d===today()?'t':''}">${fmt(b.d,{weekday:'short'})}</span></div>`).join('');
   const q=$('find').value.trim().toLowerCase();reminder(q);$('copy').hidden=$('copyx').hidden=!ls.length||!!q;$('clear').hidden=!q;
-  if(state!=='ok'){$('list').innerHTML=`<p class="msg">${state==='load'?'Loading your log…':state==='slow'?"Can't reach your log yet. Check your signal; it will keep trying.":'This browser is blocking saved data, so jobs can\'t be kept. Turn off Private Browsing and open the app again.'}</p>`;$('weeks').innerHTML='';return}
+  if(state!=='ok'){$('list').innerHTML=`<p class="msg">${state==='load'?'Loading your log…':state==='slow'?"Can't reach your log yet. Check your signal; it will keep trying.":'This browser is blocking saved data, so jobs can\'t be kept. Turn off Private Browsing and open the app again.'}</p>`;return}
   if(q){
     const key=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,''),k=key(q.replace(/^r\.?o\.?(?=[\s#:\d])[\s#:]*/,'')),ex=k?docs.filter(x=>key(x.ro)===k):[];
     const hit=l=>k&&key(l.r.ro).includes(k)||l.d.toLowerCase().includes(q)||[memo(l.r),...decs(l.r)].some(t=>t.toLowerCase().includes(q)),f=[...all,...bare()].filter(l=>ex.length?ex.some(x=>x.id===l.r.id):hit(l));
     const n=new Set(f.map(l=>l.r.id)).size,cut=[...new Set(f.map(l=>l.date))].sort().reverse()[99];
     $('list').innerHTML=n?`<p class="msg">${n} RO${n>1?'s':''} found, ${H(total(f))} hours. Tap one to open it.</p>`+days(cut?f.filter(l=>l.date>=cut):f,true):`<p class="msg">Nothing in your log matches “${esc($('find').value.trim())}”.</p>`;
-    $('weeks').innerHTML='';return}
+    return}
   const sh=[...ls,...bare().filter(l=>l.date>=week&&l.date<=end)];$('list').innerHTML=sh.length||hs.length?days(sh,false,hs):`<p class="msg">${cur?'No jobs yet this pay week. Scan a paper RO or a Reynolds screen, or add one by hand.':'No jobs logged in this pay week.'}</p>`;
-  const t={};for(const l of all)t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);const th={};for(const d in hol){const w=wk(d);if(w>wk(today()))continue;t[w]=(t[w]||0)+hol[d].h;th[w]=(th[w]||0)+hol[d].h}
-  const ws=Object.keys(t).sort().reverse().slice(0,26),m=Math.max(1,...ws.map(w=>t[w]));
-  $('weeks').innerHTML=ws.length>1?'<h2>Pay weeks</h2>'+ws.map(w=>`<button class="wk" data-w="${w}"><span>${md(w)} – ${md(plus(w,6))}</span><i style="width:${t[w]/m*100}%"></i><span>${H(t[w])}${th[w]?`<small class="hp">+${H(th[w])}</small>`:''}</span></button>`).join(''):'';
 }
 
 // calendar: tap the first day, then the last day
@@ -295,7 +293,15 @@ function cal(){
   $('cg').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(D(cm+'-01').getUTCDay())+[...Array(len)].map((_,i)=>{const d=cm+'-'+pad(i+1),on=d>=ca&&d<=end;return `<button data-d="${d}" class="${on?'rg':''} ${d===ca?'rs':''} ${d===end?'re':''} ${d===now?'now':''}" aria-pressed="${on}" aria-label="${fmt(d,{month:'long',day:'numeric'})}${by[d]?', '+H(by[d])+' hours':''}${hol[d]?', '+H(hol[d].h)+' holiday hours':''}" ${d>last?'disabled':''}><s>${i+1}</s><em>${by[d]?H(by[d]+(hol[d]?.h||0)):hol[d]?`<span class="hp">${H(hol[d].h)}</span>`:''}</em></button>`}).join('');
   const hp=holSum(ca,end),ls=all.filter(l=>l.date>=ca&&l.date<=end),pt=k=>total(ls.filter(l=>l.p===k)),un=pt(null),v=[['c','Customer pay',pt('c')],['w_','Warranty',pt('w')],['i','Internal',pt('i')],['','No pay type',un],['u','Upsells',total(ls.filter(l=>l.up))]],mx=Math.max(.1,...v.map(x=>x[2]),hp);
   $('cr').innerHTML=`<p>${span(ca,end)}${cb?'':'. Tap the last day.'}</p><div class="ct"><span class="n">${H(total(ls)+hp)}</span>hours</div>`+v.filter(x=>x[0]||un).map(([k,t,h])=>`<div class="bl ${k==='u'?'up':''}"><span>${t}</span><i class="${k}"><u style="width:${h/mx*100}%"></u></i><b class="${k}">${H(h)}</b></div>`).join('')+(hp?`<div class="bl"><span>Holiday pay</span><i class="hp"><u style="width:${Math.min(1,hp/mx)*100}%"></u></i><b class="hp">+${H(hp)}</b></div>`:'')}
-$('calb').onclick=()=>{ca=week;cb=plus(week,6);cm=(cb>today()?today():cb).slice(0,7);cal();show('cal','calt');$('cal').querySelector('.db').scrollTop=0};
+// every pay week with something logged, newest first, under the year it ends in
+function weeks(){
+  const t={},th={};for(const l of flat())t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);
+  for(const d in hol){const w=wk(d);if(w>wk(today()))continue;t[w]=(t[w]||0)+hol[d].h;th[w]=(th[w]||0)+hol[d].h}
+  const ws=Object.keys(t).sort().reverse(),m=Math.max(1,...ws.map(w=>t[w]));let y='';
+  $('weeks').innerHTML=ws.map(w=>{const e=plus(w,6),n=e.slice(0,4),h=n===y?'':`<h3>${y=n}</h3>`;return h+`<button class="wk" data-w="${w}"><span>${md(w)} – ${w.slice(5,7)===e.slice(5,7)?+e.slice(8):md(e)}</span><i style="width:${t[w]/m*100}%"></i><b>${H(t[w])}${th[w]?`<small class="hp">${H(th[w])} holiday</small>`:''}</b></button>`}).join('')||'<p class="msg">No pay weeks yet. They show up here once you log a job.</p>'}
+function tab(v){for(const b of $('ctb').children)b.setAttribute('aria-pressed',b.dataset.v===v);$('cv').hidden=v==='1';$('weeks').hidden=v!=='1';if(v==='1')weeks();$('cal').querySelector('.db').scrollTop=0}
+$('ctb').onclick=e=>{const v=e.target.dataset.v;if(v)tab(v)};
+$('calb').onclick=()=>{ca=week;cb=plus(week,6);cm=(cb>today()?today():cb).slice(0,7);cal();show('cal','calt');tab('0')};
 $('calx').onclick=()=>$('cal').close();
 $('cp').onclick=()=>{cm=month(cm,-1);cal()};$('cn').onclick=()=>{cm=month(cm,1);cal()};
 $('cg').onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(!d)return;if(cb||!ca){ca=d;cb=''}else if(d<ca){cb=ca;ca=d}else cb=d;cal();$('cg').querySelector(`[data-d="${d}"]`)?.focus({preventScroll:true})};
@@ -424,7 +430,7 @@ $('list').onclick=e=>{const hd=e.target.closest('.hol')?.dataset.hol;if(hd)retur
   const d=decs(r),m=memo(r);$('nvt').textContent=r.ro?'RO '+r.ro:'No RO #';$('nd').hidden=!d.length;$('ndl').innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');$('nn').hidden=!m;$('nt').textContent=m;
   $('ne').onclick=()=>{$('nv').close();edit(docs.find(x=>x.id===r.id)||r)};show('nv','nvt');$('nv').querySelector('.db').scrollTop=0};
 $('nvx').onclick=()=>$('nv').close();$('nv').onclick=e=>{if(e.target===$('nv'))$('nv').close()};
-$('weeks').onclick=e=>{const b=e.target.closest('.wk');if(b){week=b.dataset.w;follow=week===wk(today());draw();scrollTo(0,0)}};
+$('weeks').onclick=e=>{const b=e.target.closest('.wk');if(b){week=b.dataset.w;follow=week===wk(today());$('find').value='';$('cal').close();draw();scrollTo(0,0)}};
 const clean=s=>String(s??'').replace(/[\t\r\n]+/g,' ').replace(/^([=+\-@])/,"'$1"),weekRows=()=>flat().filter(l=>l.date>=week&&l.date<=plus(week,6)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.r.at||0)-(b.r.at||0));
 // five columns in a row: RO number (first line of each RO only), type, line (blank), job, time
 $('copyx').onclick=async()=>{let last=null;const t=weekRows().map(l=>{const n=l.r.id!==last;last=l.r.id;return[n?clean(l.r.ro)||'No RO #':'',l.p?l.p.toUpperCase():'','',clean(l.d),l.h??''].join('\t')}).join('\n');

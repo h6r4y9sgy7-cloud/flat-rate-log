@@ -176,7 +176,7 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 <div class="nav"><button id="hyp" aria-label="Previous year"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="hy" aria-live="polite"></b><button id="hyn" aria-label="Next year"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div>
 <div id="hlst"></div><button class="add" id="hadd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add another day</button>
 <div id="hf" hidden><label>Name<input id="hfn" maxlength="40" autocomplete="off" placeholder="Day after Thanksgiving"></label><div class="two"><label>Date<input id="hfd" type="date"></label><label>Hours<input id="hfh" inputmode="decimal" autocomplete="off"></label></div><div class="two"><button id="hfx">Cancel</button><button class="go" id="hfs">Add</button></div></div>
-<p style="margin-top:14px">Holiday hours are kept separate from your flagged hours.</p></div>
+<p style="margin-top:14px">Holiday hours count in your total for the week, but not in customer pay, warranty, internal or upsells.</p></div>
 </dialog>
 <dialog id="set" aria-labelledby="sett">
 <div class="dh"><button id="setx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="sett" tabindex="-1">Settings</h2></div>
@@ -214,7 +214,7 @@ const decs=r=>(Array.isArray(r.dec)?r.dec:[]).map(x=>String(x??'').trim()).filte
 const bare=()=>docs.filter(r=>!(r.lines||[]).length&&noted(r)).map(r=>({r,d:'',h:0,up:false,p:null,date:r.date,none:true}));
 const total=a=>a.reduce((t,l)=>t+(l.h||0),0);
 
-// holiday pay: one entry per date, kept apart from the jobs so it never counts as flagged hours
+// holiday pay: one entry per date, kept apart from the jobs; it counts in totals but not in any pay type
 const isDay=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(D(v)),hhrs=v=>{const n=num(v);return n>0&&n<=24?n:null};
 function readHol(v){const o={};if(v&&typeof v==='object'&&!Array.isArray(v))for(const d of Object.keys(v).slice(0,500)){const h=hhrs(v[d]?.h);if(isDay(d)&&h)o[d]={n:String(v[d].n??'').trim().slice(0,40)||'Holiday',h}}return o}
 const loadHol=()=>{try{return readHol(JSON.parse(store.get('hol')))}catch{return{}}};
@@ -257,13 +257,13 @@ function toast(t,b,f){clearTimeout(toastT);const e=$('toast');e.children[0].text
 function cards(ls){
   const g=new Map();for(const l of ls){if(!g.has(l.r.id))g.set(l.r.id,[]);g.get(l.r.id).push(l)}
   return [...g].map(([id,a])=>{const r=a[0].r,no=r.ro?esc(r.ro):'No RO #',n=a.filter(l=>!l.none).length;return `<div class="ro" data-id="${esc(id)}"><button class="op" aria-label="Open ${r.ro?'RO '+no:'this RO'}"></button><strong><span>${no}<small>${n?`${n} job${n>1?'s':''}`:'No jobs'}</small></span>${noted(r)?`<button class="mk" aria-label="Show the note on ${r.ro?'RO '+no:'this RO'}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8.5 8.5h7M8.5 12h4"/></svg></button>`:''}<em>${H(total(a))}</em></strong>${n?'':'<span class="bare">Nothing worked. Tap the note to see why.</span>'}${a.filter(l=>!l.none).map(l=>`<span><span class="jl"><span class="jd">${esc(l.d||'No description')}</span> ${l.up?'<b class="tag u">Upsell</b>':''} ${l.p?`<b class="tag ${l.p==='w'?'w_':l.p}">${PAY[l.p]}</b>`:'<b class="need">Set pay type</b>'}</span><em>${l.h==null?'<b class="need">Add hours</b>':H(l.h)}</em></span>`).join('')}</div>`}).join('')}
-const days=(ls,yr,hs=[])=>[...new Set([...ls.map(l=>l.date),...hs])].sort().reverse().map(d=>{const a=ls.filter(l=>l.date===d),x=hs.includes(d)&&hol[d];return `<h2><span>${fmt(d,{weekday:'long',month:'short',day:'numeric',...(yr&&{year:'numeric'})})}</span>${a.length||!x?`<span>${H(total(a))}</span>`:`<span class="hp">${H(x.h)}</span>`}</h2><div class="grp">${cards(a)}${x?`<div class="ro hol" data-hol="${d}"><button class="op" aria-label="Change holiday pay for ${esc(x.n)}"></button><strong><span>${esc(x.n)}</span><b class="tag hp">Holiday</b><em class="hp">${H(x.h)}</em></strong></div>`:''}</div>`}).join('');
+const days=(ls,yr,hs=[])=>[...new Set([...ls.map(l=>l.date),...hs])].sort().reverse().map(d=>{const a=ls.filter(l=>l.date===d),x=hs.includes(d)&&hol[d];return `<h2><span>${fmt(d,{weekday:'long',month:'short',day:'numeric',...(yr&&{year:'numeric'})})}</span>${a.length||!x?`<span>${H(total(a)+(x?x.h:0))}</span>`:`<span class="hp">${H(x.h)}</span>`}</h2><div class="grp">${cards(a)}${x?`<div class="ro hol" data-hol="${d}"><button class="op" aria-label="Change holiday pay for ${esc(x.n)}"></button><strong><span>${esc(x.n)}</span><b class="tag hp">Holiday</b><em class="hp">${H(x.h)}</em></strong></div>`:''}</div>`}).join('');
 
 function draw(){
   if(follow)week=wk(today());
   const all=flat(),end=plus(week,6),ls=all.filter(l=>l.date>=week&&l.date<=end),cur=week===wk(today());
   $('range').textContent=md(week)+' – '+(week.slice(5,7)===end.slice(5,7)?+end.slice(8):md(end))+(end.slice(0,4)===today().slice(0,4)||cur?'':', '+end.slice(0,4));
-  $('next').disabled=cur;$('tot').textContent=H(total(ls));
+  $('next').disabled=cur;$('tot').textContent=H(total(ls)+holSum(week,end));
   const up=total(ls.filter(l=>l.up));const pt=k=>total(ls.filter(l=>l.p===k)),un=pt(null),inn=pt('i');
   const hs=Object.keys(hol).filter(d=>d>=week&&d<=end),hp=holSum(week,end);
   $('sub').innerHTML=(cur?'hours this pay week':'hours')+(hp?`<br><b class="hp" style="font-weight:600">+ ${H(hp)} holiday pay</b>`:'')+(un?`<br><b class="need">${H(un)} need a pay type</b>`:'');
@@ -279,7 +279,7 @@ function draw(){
     $('list').innerHTML=n?`<p class="msg">${n} RO${n>1?'s':''} found, ${H(total(f))} hours. Tap one to open it.</p>`+days(cut?f.filter(l=>l.date>=cut):f,true):`<p class="msg">Nothing in your log matches “${esc($('find').value.trim())}”.</p>`;
     $('weeks').innerHTML='';return}
   const sh=[...ls,...bare().filter(l=>l.date>=week&&l.date<=end)];$('list').innerHTML=sh.length||hs.length?days(sh,false,hs):`<p class="msg">${cur?'No jobs yet this pay week. Scan a paper RO or a Reynolds screen, or add one by hand.':'No jobs logged in this pay week.'}</p>`;
-  const t={};for(const l of all)t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);const th={};for(const d in hol){const w=wk(d);if(w>wk(today()))continue;t[w]=t[w]||0;th[w]=(th[w]||0)+hol[d].h}
+  const t={};for(const l of all)t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);const th={};for(const d in hol){const w=wk(d);if(w>wk(today()))continue;t[w]=(t[w]||0)+hol[d].h;th[w]=(th[w]||0)+hol[d].h}
   const ws=Object.keys(t).sort().reverse().slice(0,26),m=Math.max(1,...ws.map(w=>t[w]));
   $('weeks').innerHTML=ws.length>1?'<h2>Pay weeks</h2>'+ws.map(w=>`<button class="wk" data-w="${w}"><span>${md(w)} – ${md(plus(w,6))}</span><i style="width:${t[w]/m*100}%"></i><span>${H(t[w])}${th[w]?`<small class="hp">+${H(th[w])}</small>`:''}</span></button>`).join(''):'';
 }
@@ -292,9 +292,9 @@ function cal(){
   const all=flat(),by={},now=today();for(const l of all)by[l.date]=(by[l.date]||0)+(l.h||0);
   const last=Object.keys(by).reduce((a,d)=>d>a?d:a,now),end=cb||ca,len=+plus(month(cm,1)+'-01',-1).slice(8);
   $('cmt').textContent=fmt(cm+'-01',{month:'long',year:'numeric'});$('cn').disabled=cm>=last.slice(0,7);
-  $('cg').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(D(cm+'-01').getUTCDay())+[...Array(len)].map((_,i)=>{const d=cm+'-'+pad(i+1),on=d>=ca&&d<=end;return `<button data-d="${d}" class="${on?'rg':''} ${d===ca?'rs':''} ${d===end?'re':''} ${d===now?'now':''}" aria-pressed="${on}" aria-label="${fmt(d,{month:'long',day:'numeric'})}${by[d]?', '+H(by[d])+' hours':''}${hol[d]?', '+H(hol[d].h)+' holiday hours':''}" ${d>last?'disabled':''}><s>${i+1}</s><em>${by[d]?H(by[d]):hol[d]?`<span class="hp">${H(hol[d].h)}</span>`:''}</em></button>`}).join('');
+  $('cg').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(D(cm+'-01').getUTCDay())+[...Array(len)].map((_,i)=>{const d=cm+'-'+pad(i+1),on=d>=ca&&d<=end;return `<button data-d="${d}" class="${on?'rg':''} ${d===ca?'rs':''} ${d===end?'re':''} ${d===now?'now':''}" aria-pressed="${on}" aria-label="${fmt(d,{month:'long',day:'numeric'})}${by[d]?', '+H(by[d])+' hours':''}${hol[d]?', '+H(hol[d].h)+' holiday hours':''}" ${d>last?'disabled':''}><s>${i+1}</s><em>${by[d]?H(by[d]+(hol[d]?.h||0)):hol[d]?`<span class="hp">${H(hol[d].h)}</span>`:''}</em></button>`}).join('');
   const hp=holSum(ca,end),ls=all.filter(l=>l.date>=ca&&l.date<=end),pt=k=>total(ls.filter(l=>l.p===k)),un=pt(null),v=[['c','Customer pay',pt('c')],['w_','Warranty',pt('w')],['i','Internal',pt('i')],['','No pay type',un],['u','Upsells',total(ls.filter(l=>l.up))]],mx=Math.max(.1,...v.map(x=>x[2]),hp);
-  $('cr').innerHTML=`<p>${span(ca,end)}${cb?'':'. Tap the last day.'}</p><div class="ct"><span class="n">${H(total(ls))}</span>hours</div>`+v.filter(x=>x[0]||un).map(([k,t,h])=>`<div class="bl ${k==='u'?'up':''}"><span>${t}</span><i class="${k}"><u style="width:${h/mx*100}%"></u></i><b class="${k}">${H(h)}</b></div>`).join('')+(hp?`<div class="bl"><span>Holiday pay</span><i class="hp"><u style="width:${Math.min(1,hp/mx)*100}%"></u></i><b class="hp">+${H(hp)}</b></div>`:'')}
+  $('cr').innerHTML=`<p>${span(ca,end)}${cb?'':'. Tap the last day.'}</p><div class="ct"><span class="n">${H(total(ls)+hp)}</span>hours</div>`+v.filter(x=>x[0]||un).map(([k,t,h])=>`<div class="bl ${k==='u'?'up':''}"><span>${t}</span><i class="${k}"><u style="width:${h/mx*100}%"></u></i><b class="${k}">${H(h)}</b></div>`).join('')+(hp?`<div class="bl"><span>Holiday pay</span><i class="hp"><u style="width:${Math.min(1,hp/mx)*100}%"></u></i><b class="hp">+${H(hp)}</b></div>`:'')}
 $('calb').onclick=()=>{ca=week;cb=plus(week,6);cm=(cb>today()?today():cb).slice(0,7);cal();show('cal','calt');$('cal').querySelector('.db').scrollTop=0};
 $('calx').onclick=()=>$('cal').close();
 $('cp').onclick=()=>{cm=month(cm,-1);cal()};$('cn').onclick=()=>{cm=month(cm,1);cal()};

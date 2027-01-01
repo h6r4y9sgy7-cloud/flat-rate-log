@@ -13,7 +13,7 @@
 @font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121011);--ink:light-dark(#1b1716,#f6f1ef);--soft:light-dark(#625a57,#aca29f);--line:light-dark(#dfd9d6,#322d2c);--panel:light-dark(#f5f2f0,#1e1b1b);--flag:#e5303f;--red:light-dark(#b8142a,#c41c33);--act:light-dark(#b8142a,#ff8d97);--warn:light-dark(#ffe08a,#5b4500);--bar:light-dark(#1b1716,#fff);--c:light-dark(#1b5dab,#74b7ff);--w:light-dark(#875600,#ffc247);--i:light-dark(#6a43b5,#c9a9ff);--u:light-dark(#19733f,#62d791)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121011);--ink:light-dark(#1b1716,#f6f1ef);--soft:light-dark(#625a57,#aca29f);--line:light-dark(#dfd9d6,#322d2c);--panel:light-dark(#f5f2f0,#1e1b1b);--flag:#e5303f;--red:light-dark(#b8142a,#c41c33);--act:light-dark(#b8142a,#ff8d97);--warn:light-dark(#ffe08a,#5b4500);--bar:light-dark(#1b1716,#fff);--c:light-dark(#1b5dab,#74b7ff);--w:light-dark(#875600,#ffc247);--i:light-dark(#6a43b5,#c9a9ff);--u:light-dark(#19733f,#62d791);--h:light-dark(#a02a66,#ff9ac4)}
 :root[data-accent=orange]{--flag:#f06a1f;--red:light-dark(#b5420a,#c2480c);--act:light-dark(#a83c08,#ff9d66)}
 :root[data-accent=teal]{--flag:light-dark(#1b979b,#2bb3b6);--red:light-dark(#0a7377,#0b7f83);--act:light-dark(#0a6c70,#5fd0d2)}
 :root[data-accent=purple]{--flag:light-dark(#8440d6,#a263f2);--red:light-dark(#6c2bb3,#7a35c4);--act:light-dark(#6828ad,#c99cff)}
@@ -103,7 +103,7 @@ label{font-size:14px;font-weight:600;display:block}label input{font-weight:400;m
 .g .rs,.g .re{background:var(--red);color:#fff;font-weight:600}.g .rs em,.g .re em{color:#fff}
 #cr{padding:14px 4px 0}#cr p{margin:0;color:var(--soft);font-size:16px}#cr .ct{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px;color:var(--soft)}#cr .n{font-size:72px;color:var(--ink)}
 .bl{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:32px}.bl b{min-width:44px;text-align:right;font-weight:600}.bl u{display:block;height:12px;border-radius:3px;background:currentColor}.bl.up{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
-#set .db{padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px))}#set h3{font:600 18px Barlow,system-ui,sans-serif;display:block;min-height:0;margin:22px 0 10px}#set p{margin:9px 0 10px}
+#set .db{padding:4px 16px calc(170px + env(safe-area-inset-bottom,0px))}#set h3{font:600 18px Barlow,system-ui,sans-serif;display:block;min-height:0;margin:22px 0 10px}#set p{margin:9px 0 10px}
 .seg .on,.seg [data-v][aria-pressed=true]{background:var(--ink)}#sd{grid-template-columns:repeat(7,minmax(0,1fr))}#sd button{padding:0}
 #sa{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#sa button{border:0;background:none;padding:4px 0;font-weight:500;font-size:14px;color:var(--soft)}#sa i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:0 auto 7px;color:#fff}#sa svg{visibility:hidden;stroke-width:3}#sa [aria-pressed=true]{color:var(--ink)}#sa [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:3px}#sa [aria-pressed=true] svg{visibility:visible}
 textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 11px;font-size:16px;resize:none;overflow:hidden}
@@ -112,6 +112,10 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 .add{width:100%;border:0;background:none;color:var(--act);display:flex;align-items:center;gap:8px;padding-inline:2px}#more{justify-content:center;background:var(--panel);color:var(--ink);border-radius:10px;min-height:50px}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:520px;margin:auto;background:#1b1716;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
 #toast button{background:none;border:0;color:#ffb3ba}
+.hp{color:var(--h)}.hol .tag{flex:none}.hol strong{margin-bottom:-11px}.bars .hp{display:block}.bars i.hb2{background:var(--h)}.bars i.un{border-radius:0}.wk small{display:block;font-size:13px;line-height:1.2;text-align:right}.g .rs .hp,.g .re .hp{color:#fff}
+.pr{display:flex;align-items:center;gap:8px;margin-top:16px;border:1px solid color-mix(in srgb,var(--h) 45%,var(--bg));background:color-mix(in srgb,var(--h) 10%,var(--bg));border-radius:12px;padding:10px 4px 10px 14px}.pr div{flex:1}.pr b{font-weight:600;line-height:1.25;display:block}.pr p{margin:2px 0 0;color:var(--soft);font-size:15px}.pr button{border:0;border-radius:10px;background:var(--h);color:var(--bg);flex:none;padding-inline:12px}.pr .rx{background:none;color:var(--soft);width:40px;padding:0;display:grid;place-items:center}.pr .rx svg{width:18px;height:18px}
+#hol .db{padding:6px 16px calc(170px + env(safe-area-inset-bottom,0px))}.hr{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:10px 0;min-height:68px}.hr>:first-child{flex:1}.hr b{font-weight:600;font-size:16px;display:block;line-height:1.3;overflow-wrap:anywhere}.hr p{margin:2px 0 0}.hr input:not([type=checkbox]){width:76px;flex:none;margin:0}.hr .rm{margin-right:-8px;flex:none}.hr .ha{border:0;background:var(--panel);width:76px;flex:none}.hr.us{background:var(--panel);border:0;border-radius:12px;padding:10px 14px;margin:10px 0 8px}
+#hf{display:grid;gap:10px;background:var(--panel);border-radius:12px;padding:12px;margin-top:12px}
 </style></head><body>
 <header><div class="w">
 <div class="hb"><h1><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 2v22" stroke="var(--flag)" stroke-width="3" stroke-linecap="round"/><path d="M3 3h18l-4.5 5.5L21 14H3z" fill="var(--flag)"/></svg>Flagged</h1><div class="hx"><button id="calb" aria-label="Calendar, hours by date"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></button><button id="gear" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.4"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg></button></div></div>
@@ -119,6 +123,7 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 <div class="top"><div><div class="n" id="tot">0.0</div><small id="sub">hours</small></div><div class="bars" id="bars"></div></div>
 </div><div class="stats"><div class="w" id="stats"></div></div></header>
 <main class="w">
+<div id="hrem"></div>
 <div id="fbox"><label for="find">Find an old RO</label><div><input id="find" type="search" placeholder="RO #, job or note, any pay week" autocomplete="off" autocorrect="off" enterkeyhint="search"><button id="clear" hidden>Clear</button></div></div>
 <div id="list"><p class="msg">Loading your log…</p></div>
 <button id="copy" hidden>Copy this week for the spreadsheet</button>
@@ -165,11 +170,20 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 <div class="dh"><button id="calx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="calt" tabindex="-1">Hours by date</h2></div>
 <div class="db"><div class="nav" id="cm"><button id="cp" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="cmt" aria-live="polite"></b><button id="cn" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div><div class="g" id="cg"></div><div id="cr" aria-live="polite"></div></div>
 </dialog>
+<dialog id="hol" aria-labelledby="holt">
+<div class="dh"><button id="holx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="holt" tabindex="-1">Holiday pay</h2></div>
+<div class="db"><div class="hr us"><label for="hu"><b>Usual holiday hours</b><p style="font-weight:400">Fills in when you tap Add.</p></label><input id="hu" inputmode="decimal" autocomplete="off"></div>
+<div class="nav"><button id="hyp" aria-label="Previous year"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="hy" aria-live="polite"></b><button id="hyn" aria-label="Next year"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div>
+<div id="hlst"></div><button class="add" id="hadd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add another day</button>
+<div id="hf" hidden><label>Name<input id="hfn" maxlength="40" autocomplete="off" placeholder="Day after Thanksgiving"></label><div class="two"><label>Date<input id="hfd" type="date"></label><label>Hours<input id="hfh" inputmode="decimal" autocomplete="off"></label></div><div class="two"><button id="hfx">Cancel</button><button class="go" id="hfs">Add</button></div></div>
+<p style="margin-top:14px">Holiday hours are kept separate from your flagged hours.</p></div>
+</dialog>
 <dialog id="set" aria-labelledby="sett">
 <div class="dh"><button id="setx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="sett" tabindex="-1">Settings</h2></div>
 <div class="db"><h3 id="hl">Look</h3><div class="seg" id="sl" role="group" aria-labelledby="hl"><button data-v="">Match phone</button><button data-v="dark">Dark</button><button data-v="light">Light</button></div>
 <h3 id="ha">Accent color</h3><div id="sa" role="group" aria-labelledby="ha"><button data-v="red"><i style="background:#c41c33"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Red</button><button data-v="orange"><i style="background:#c2480c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Orange</button><button data-v="teal"><i style="background:#0b7f83"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Teal</button><button data-v="purple"><i style="background:#7a35c4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Purple</button><button data-v="pink"><i style="background:#bf2c78"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Pink</button><button data-v="gray"><i style="background:#6b6461"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Gray</button></div>
 <h3 id="hd">Pay week starts on</h3><div class="seg" id="sd" role="group" aria-labelledby="hd"><button data-v="0" aria-label="Sunday">Sun</button><button data-v="1" aria-label="Monday">Mon</button><button data-v="2" aria-label="Tuesday">Tue</button><button data-v="3" aria-label="Wednesday">Wed</button><button data-v="4" aria-label="Thursday">Thu</button><button data-v="5" aria-label="Friday">Fri</button><button data-v="6" aria-label="Saturday">Sat</button></div><p id="sdt"></p>
+<h3>Holiday pay</h3><button id="holb" style="width:100%">Open holiday pay</button>
 <h3>Backup</h3><p>Your jobs are saved only on this phone. Nobody else can see them, and nothing is sent anywhere. If you lose the phone, delete the app or clear its data, they are gone, so save a backup every pay week.</p>
 <p id="bk"></p><div class="two"><button id="out">Save a backup</button><button id="in">Restore a backup</button></div></div>
 </dialog>
@@ -200,13 +214,50 @@ const decs=r=>(Array.isArray(r.dec)?r.dec:[]).map(x=>String(x??'').trim()).filte
 const bare=()=>docs.filter(r=>!(r.lines||[]).length&&noted(r)).map(r=>({r,d:'',h:0,up:false,p:null,date:r.date,none:true}));
 const total=a=>a.reduce((t,l)=>t+(l.h||0),0);
 
+// holiday pay: one entry per date, kept apart from the jobs so it never counts as flagged hours
+const isDay=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(D(v)),hhrs=v=>{const n=num(v);return n>0&&n<=24?n:null};
+function readHol(v){const o={};if(v&&typeof v==='object'&&!Array.isArray(v))for(const d of Object.keys(v).slice(0,500)){const h=hhrs(v[d]?.h);if(isDay(d)&&h)o[d]={n:String(v[d].n??'').trim().slice(0,40)||'Holiday',h}}return o}
+const loadHol=()=>{try{return readHol(JSON.parse(store.get('hol')))}catch{return{}}};
+let hol=loadHol(),hyr=+today().slice(0,4);
+const usual=()=>hhrs(set.holh)||8,holSum=(a,b)=>Object.keys(hol).reduce((t,d)=>t+(d>=a&&d<=b?hol[d].h:0),0);
+const majors=y=>{const nth=(m,w,n)=>{const f=`${y}-${m}-01`;return plus(f,(w-D(f).getUTCDay()+7)%7+(n-1)*7)},last=plus(`${y}-05-31`,-((D(`${y}-05-31`).getUTCDay()+6)%7));
+  return[[`${y}-01-01`,"New Year's Day"],[last,'Memorial Day'],[`${y}-07-04`,'Independence Day'],[nth('09',1,1),'Labor Day'],[nth('11',4,4),'Thanksgiving'],[`${y}-12-25`,'Christmas Day']]};
+function putHol(n){const old=hol;hol=n;try{store.set('hol',JSON.stringify(n))}catch{hol=old;toast("Couldn't save that. This phone may be out of space.");return false}draw();return true}
+function putSet(n){const old=set;set=n;try{store.set('set',JSON.stringify(n));return true}catch{set=old;toast("Couldn't save that setting.");return false}}
+function reminder(q){
+  const a=week>=plus(wk(today()),-7)&&!q&&state==='ok'?[...new Set([week.slice(0,4),plus(week,6).slice(0,4)])].flatMap(majors).filter(([d])=>d>=week&&d<=plus(week,6)&&!hol[d]&&!(Array.isArray(set.holno)&&set.holno.includes(d))):[];
+  $('hrem').innerHTML=a.map(([d,n])=>`<div class="pr" data-d="${d}"><div><b>${n}</b><p>${fmt(d,{weekday:'short',month:'short',day:'numeric'})}</p></div><button data-a="add">Add holiday pay</button><button class="rx" data-a="no" aria-label="Hide the ${n} reminder"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}
+$('hrem').onclick=e=>{const d=e.target.closest('.pr')?.dataset.d,a=e.target.closest('[data-a]')?.dataset.a;if(!d||!a)return;
+  if(a==='add'){const n=majors(d.slice(0,4)).find(x=>x[0]===d)[1],h=usual();if(putHol({...hol,[d]:{n,h}}))toast(`Added ${H(h)} hours for ${n}.`,'Change',()=>openHol(d.slice(0,4)))}
+  else{const was=Array.isArray(set.holno)?set.holno:[];if(putSet({...set,holno:[...was,d].slice(-40)})){draw();toast('Reminder hidden.','Undo',()=>{putSet({...set,holno:(set.holno||[]).filter(x=>x!==d)});draw()})}}};
+function holList(){
+  const m=majors(hyr),own=Object.keys(hol).filter(d=>+d.slice(0,4)===hyr&&!m.some(x=>x[0]===d)).map(d=>[d,hol[d].n]),y=+today().slice(0,4);
+  $('hy').textContent=hyr;$('hyp').disabled=hyr<=y-10;$('hyn').disabled=hyr>=y+1;
+  $('hlst').innerHTML=[...m,...own].sort((a,b)=>a[0]<b[0]?-1:1).map(([d,n])=>{const x=hol[d],t=esc(x?.n||n);return `<div class="hr" data-d="${d}"><div><b>${t}</b><p>${fmt(d,{weekday:'short',month:'short',day:'numeric'})}</p></div>${x?`<input value="${H(x.h)}" inputmode="decimal" autocomplete="off" aria-label="Hours for ${t}"><button class="rm" aria-label="Remove ${t}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button>`:`<button class="ha" aria-label="Add ${t}">Add</button>`}</div>`}).join('')}
+function openHol(y){hyr=+y;$('hu').value=H(usual());$('hf').hidden=true;$('hadd').hidden=false;holList();show('hol','holt');$('hol').querySelector('.db').scrollTop=0}
+$('holb').onclick=()=>openHol(today().slice(0,4));$('holx').onclick=()=>$('hol').close();
+$('hol').addEventListener('close',()=>{draw();if(!$('toast').hidden)(document.querySelector('dialog[open]')||document.body).append($('toast'))});
+$('hyp').onclick=()=>{hyr--;holList()};$('hyn').onclick=()=>{hyr++;holList()};
+$('hu').onchange=e=>{const h=hhrs(e.target.value);if(!h)toast('Hours should be a number, like 8.');else putSet({...set,holh:h});e.target.value=H(usual())};
+$('hlst').onchange=e=>{const d=e.target.closest('.hr')?.dataset.d,h=hhrs(e.target.value);if(!hol[d])return;if(!h)toast('Hours should be a number, like 8. Tap the trash can to remove it.');else putHol({...hol,[d]:{...hol[d],h}});e.target.value=H(hol[d].h)};
+$('hol').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()};
+$('hlst').onclick=e=>{const d=e.target.closest('.hr')?.dataset.d;if(!d)return;
+  if(e.target.closest('.ha')){const n=majors(hyr).find(x=>x[0]===d)[1];if(putHol({...hol,[d]:{n,h:usual()}})){holList();$('hlst').querySelector(`[data-d="${d}"] .rm`).focus({preventScroll:true})}}
+  else if(e.target.closest('.rm')){const x=hol[d],{[d]:_,...rest}=hol;if(putHol(rest)){holList();toast(`Removed ${x.n}.`,'Undo',()=>{if(putHol({...hol,[d]:x}))holList()})}}};
+$('hadd').onclick=()=>{$('hfn').value='';$('hfd').value=hyr===+today().slice(0,4)?today():hyr+'-01-01';$('hfh').value=H(usual());$('hf').hidden=false;$('hadd').hidden=true;$('hfn').focus();$('hf').scrollIntoView({block:'nearest'})};
+$('hfx').onclick=()=>{$('hf').hidden=true;$('hadd').hidden=false};
+$('hfs').onclick=()=>{const d=$('hfd').value,h=hhrs($('hfh').value),n=$('hfn').value.trim().slice(0,40)||'Holiday';if(!isDay(d))return toast('Pick the date.');if(!h){$('hfh').focus();return toast('Hours should be a number, like 8.')}if(hol[d])return toast(`${md(d)} already has holiday pay. Change it in the list.`);
+  if(putHol({...hol,[d]:{n,h}})){hyr=+d.slice(0,4);$('hfx').onclick();holList();toast(`Added ${H(h)} hours for ${n}.`)}};
+addEventListener('storage',e=>{if(!e.key||e.key==='frl:hol'){hol=loadHol();draw();if($('hol').open)holList()}});
+
 const show=(d,h)=>{$(d).showModal();$(h).focus({preventScroll:true})};
-function toast(t,b,f){clearTimeout(toastT);const e=$('toast');e.children[0].textContent=t;e.children[1].textContent=b||'';e.children[1].hidden=!b;e.children[1].onclick=()=>{e.hidden=true;f()};(document.querySelector('dialog[open]')||document.body).append(e);e.hidden=false;toastT=setTimeout(()=>e.hidden=true,b?8000:4500)}
+$('toast').onclick=()=>{$('toast').hidden=true};
+function toast(t,b,f){clearTimeout(toastT);const e=$('toast');e.children[0].textContent=t;e.children[1].textContent=b||'';e.children[1].hidden=!b;e.children[1].onclick=x=>{x.stopPropagation();e.hidden=true;f()};(document.querySelector('dialog[open]')||document.body).append(e);e.hidden=false;toastT=setTimeout(()=>e.hidden=true,b?8000:4500)}
 
 function cards(ls){
   const g=new Map();for(const l of ls){if(!g.has(l.r.id))g.set(l.r.id,[]);g.get(l.r.id).push(l)}
   return [...g].map(([id,a])=>{const r=a[0].r,no=r.ro?esc(r.ro):'No RO #',n=a.filter(l=>!l.none).length;return `<div class="ro" data-id="${esc(id)}"><button class="op" aria-label="Open ${r.ro?'RO '+no:'this RO'}"></button><strong><span>${no}<small>${n?`${n} job${n>1?'s':''}`:'No jobs'}</small></span>${noted(r)?`<button class="mk" aria-label="Show the note on ${r.ro?'RO '+no:'this RO'}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8.5 8.5h7M8.5 12h4"/></svg></button>`:''}<em>${H(total(a))}</em></strong>${n?'':'<span class="bare">Nothing worked. Tap the note to see why.</span>'}${a.filter(l=>!l.none).map(l=>`<span><span class="jl"><span class="jd">${esc(l.d||'No description')}</span> ${l.up?'<b class="tag u">Upsell</b>':''} ${l.p?`<b class="tag ${l.p==='w'?'w_':l.p}">${PAY[l.p]}</b>`:'<b class="need">Set pay type</b>'}</span><em>${l.h==null?'<b class="need">Add hours</b>':H(l.h)}</em></span>`).join('')}</div>`}).join('')}
-const days=(ls,yr)=>[...new Set(ls.map(l=>l.date))].sort().reverse().map(d=>{const a=ls.filter(l=>l.date===d);return `<h2><span>${fmt(d,{weekday:'long',month:'short',day:'numeric',...(yr&&{year:'numeric'})})}</span><span>${H(total(a))}</span></h2><div class="grp">${cards(a)}</div>`}).join('');
+const days=(ls,yr,hs=[])=>[...new Set([...ls.map(l=>l.date),...hs])].sort().reverse().map(d=>{const a=ls.filter(l=>l.date===d),x=hs.includes(d)&&hol[d];return `<h2><span>${fmt(d,{weekday:'long',month:'short',day:'numeric',...(yr&&{year:'numeric'})})}</span>${a.length||!x?`<span>${H(total(a))}</span>`:`<span class="hp">${H(x.h)}</span>`}</h2><div class="grp">${cards(a)}${x?`<div class="ro hol" data-hol="${d}"><button class="op" aria-label="Change holiday pay for ${esc(x.n)}"></button><strong><span>${esc(x.n)}</span><b class="tag hp">Holiday</b><em class="hp">${H(x.h)}</em></strong></div>`:''}</div>`}).join('');
 
 function draw(){
   if(follow)week=wk(today());
@@ -214,11 +265,12 @@ function draw(){
   $('range').textContent=md(week)+' – '+(week.slice(5,7)===end.slice(5,7)?+end.slice(8):md(end))+(end.slice(0,4)===today().slice(0,4)||cur?'':', '+end.slice(0,4));
   $('next').disabled=cur;$('tot').textContent=H(total(ls));
   const up=total(ls.filter(l=>l.up));const pt=k=>total(ls.filter(l=>l.p===k)),un=pt(null),inn=pt('i');
-  $('sub').innerHTML=(cur?'hours this pay week':'hours')+(un?`<br><b class="need">${H(un)} need a pay type</b>`:'');
+  const hs=Object.keys(hol).filter(d=>d>=week&&d<=end),hp=holSum(week,end);
+  $('sub').innerHTML=(cur?'hours this pay week':'hours')+(hp?`<br><b class="hp" style="font-weight:600">+ ${H(hp)} holiday pay</b>`:'')+(un?`<br><b class="need">${H(un)} need a pay type</b>`:'');
   $('stats').innerHTML=[['c','Customer',pt('c')],['w_','Warranty',pt('w')],['i','Internal',inn],['u','Upsells',up]].map(([k,t,v])=>`<div><b class="${k}">${H(v)}</b>${t}</div>`).join('');
-  const by=[...Array(7)].map((_,i)=>{const d=plus(week,i);return{d,h:total(ls.filter(l=>l.date===d))}}),mx=Math.max(8,...by.map(b=>b.h));
-  $('bars').innerHTML=by.map(b=>`<div>${b.h?H(b.h):''}<i style="height:${b.h/mx*76}px"></i><span class="${b.d===today()?'t':''}">${fmt(b.d,{weekday:'short'})}</span></div>`).join('');
-  const q=$('find').value.trim().toLowerCase();$('copy').hidden=$('copyx').hidden=!ls.length||!!q;$('clear').hidden=!q;
+  const by=[...Array(7)].map((_,i)=>{const d=plus(week,i);return{d,h:total(ls.filter(l=>l.date===d)),o:hol[d]?.h||0}}),mx=Math.max(8,...by.map(b=>b.h+b.o));
+  $('bars').innerHTML=by.map(b=>`<div>${b.o?`<b class="hp" style="font-weight:inherit">${H(b.o)}</b>`:''}${b.h?H(b.h):''}${b.o?`<i class="hb2" style="height:${b.o/mx*76}px"></i>`:''}<i class="${b.o?'un':''}" ${b.o&&!b.h?'hidden':''} style="height:${b.h/mx*76}px"></i><span class="${b.d===today()?'t':''}">${fmt(b.d,{weekday:'short'})}</span></div>`).join('');
+  const q=$('find').value.trim().toLowerCase();reminder(q);$('copy').hidden=$('copyx').hidden=!ls.length||!!q;$('clear').hidden=!q;
   if(state!=='ok'){$('list').innerHTML=`<p class="msg">${state==='load'?'Loading your log…':state==='slow'?"Can't reach your log yet. Check your signal; it will keep trying.":'This browser is blocking saved data, so jobs can\'t be kept. Turn off Private Browsing and open the app again.'}</p>`;$('weeks').innerHTML='';return}
   if(q){
     const key=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,''),k=key(q.replace(/^r\.?o\.?(?=[\s#:\d])[\s#:]*/,'')),ex=k?docs.filter(x=>key(x.ro)===k):[];
@@ -226,10 +278,10 @@ function draw(){
     const n=new Set(f.map(l=>l.r.id)).size,cut=[...new Set(f.map(l=>l.date))].sort().reverse()[99];
     $('list').innerHTML=n?`<p class="msg">${n} RO${n>1?'s':''} found, ${H(total(f))} hours. Tap one to open it.</p>`+days(cut?f.filter(l=>l.date>=cut):f,true):`<p class="msg">Nothing in your log matches “${esc($('find').value.trim())}”.</p>`;
     $('weeks').innerHTML='';return}
-  const sh=[...ls,...bare().filter(l=>l.date>=week&&l.date<=end)];$('list').innerHTML=sh.length?days(sh):`<p class="msg">${cur?'No jobs yet this pay week. Scan a paper RO or a Reynolds screen, or add one by hand.':'No jobs logged in this pay week.'}</p>`;
-  const t={};for(const l of all)t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);
+  const sh=[...ls,...bare().filter(l=>l.date>=week&&l.date<=end)];$('list').innerHTML=sh.length||hs.length?days(sh,false,hs):`<p class="msg">${cur?'No jobs yet this pay week. Scan a paper RO or a Reynolds screen, or add one by hand.':'No jobs logged in this pay week.'}</p>`;
+  const t={};for(const l of all)t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);const th={};for(const d in hol){const w=wk(d);if(w>wk(today()))continue;t[w]=t[w]||0;th[w]=(th[w]||0)+hol[d].h}
   const ws=Object.keys(t).sort().reverse().slice(0,26),m=Math.max(1,...ws.map(w=>t[w]));
-  $('weeks').innerHTML=ws.length>1?'<h2>Pay weeks</h2>'+ws.map(w=>`<button class="wk" data-w="${w}"><span>${md(w)} – ${md(plus(w,6))}</span><i style="width:${t[w]/m*100}%"></i><span>${H(t[w])}</span></button>`).join(''):'';
+  $('weeks').innerHTML=ws.length>1?'<h2>Pay weeks</h2>'+ws.map(w=>`<button class="wk" data-w="${w}"><span>${md(w)} – ${md(plus(w,6))}</span><i style="width:${t[w]/m*100}%"></i><span>${H(t[w])}${th[w]?`<small class="hp">+${H(th[w])}</small>`:''}</span></button>`).join(''):'';
 }
 
 // calendar: tap the first day, then the last day
@@ -240,9 +292,9 @@ function cal(){
   const all=flat(),by={},now=today();for(const l of all)by[l.date]=(by[l.date]||0)+(l.h||0);
   const last=Object.keys(by).reduce((a,d)=>d>a?d:a,now),end=cb||ca,len=+plus(month(cm,1)+'-01',-1).slice(8);
   $('cmt').textContent=fmt(cm+'-01',{month:'long',year:'numeric'});$('cn').disabled=cm>=last.slice(0,7);
-  $('cg').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(D(cm+'-01').getUTCDay())+[...Array(len)].map((_,i)=>{const d=cm+'-'+pad(i+1),on=d>=ca&&d<=end;return `<button data-d="${d}" class="${on?'rg':''} ${d===ca?'rs':''} ${d===end?'re':''} ${d===now?'now':''}" aria-pressed="${on}" aria-label="${fmt(d,{month:'long',day:'numeric'})}${by[d]?', '+H(by[d])+' hours':''}" ${d>last?'disabled':''}><s>${i+1}</s><em>${by[d]?H(by[d]):''}</em></button>`}).join('');
-  const ls=all.filter(l=>l.date>=ca&&l.date<=end),pt=k=>total(ls.filter(l=>l.p===k)),un=pt(null),v=[['c','Customer pay',pt('c')],['w_','Warranty',pt('w')],['i','Internal',pt('i')],['','No pay type',un],['u','Upsells',total(ls.filter(l=>l.up))]],mx=Math.max(.1,...v.map(x=>x[2]));
-  $('cr').innerHTML=`<p>${span(ca,end)}${cb?'':'. Tap the last day.'}</p><div class="ct"><span class="n">${H(total(ls))}</span>hours</div>`+v.filter(x=>x[0]||un).map(([k,t,h])=>`<div class="bl ${k==='u'?'up':''}"><span>${t}</span><i class="${k}"><u style="width:${h/mx*100}%"></u></i><b class="${k}">${H(h)}</b></div>`).join('')}
+  $('cg').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(D(cm+'-01').getUTCDay())+[...Array(len)].map((_,i)=>{const d=cm+'-'+pad(i+1),on=d>=ca&&d<=end;return `<button data-d="${d}" class="${on?'rg':''} ${d===ca?'rs':''} ${d===end?'re':''} ${d===now?'now':''}" aria-pressed="${on}" aria-label="${fmt(d,{month:'long',day:'numeric'})}${by[d]?', '+H(by[d])+' hours':''}${hol[d]?', '+H(hol[d].h)+' holiday hours':''}" ${d>last?'disabled':''}><s>${i+1}</s><em>${by[d]?H(by[d]):hol[d]?`<span class="hp">${H(hol[d].h)}</span>`:''}</em></button>`}).join('');
+  const hp=holSum(ca,end),ls=all.filter(l=>l.date>=ca&&l.date<=end),pt=k=>total(ls.filter(l=>l.p===k)),un=pt(null),v=[['c','Customer pay',pt('c')],['w_','Warranty',pt('w')],['i','Internal',pt('i')],['','No pay type',un],['u','Upsells',total(ls.filter(l=>l.up))]],mx=Math.max(.1,...v.map(x=>x[2]),hp);
+  $('cr').innerHTML=`<p>${span(ca,end)}${cb?'':'. Tap the last day.'}</p><div class="ct"><span class="n">${H(total(ls))}</span>hours</div>`+v.filter(x=>x[0]||un).map(([k,t,h])=>`<div class="bl ${k==='u'?'up':''}"><span>${t}</span><i class="${k}"><u style="width:${h/mx*100}%"></u></i><b class="${k}">${H(h)}</b></div>`).join('')+(hp?`<div class="bl"><span>Holiday pay</span><i class="hp"><u style="width:${Math.min(1,hp/mx)*100}%"></u></i><b class="hp">+${H(hp)}</b></div>`:'')}
 $('calb').onclick=()=>{ca=week;cb=plus(week,6);cm=(cb>today()?today():cb).slice(0,7);cal();show('cal','calt');$('cal').querySelector('.db').scrollTop=0};
 $('calx').onclick=()=>$('cal').close();
 $('cp').onclick=()=>{cm=month(cm,-1);cal()};$('cn').onclick=()=>{cm=month(cm,1);cal()};
@@ -368,7 +420,7 @@ $('next').onclick=()=>{week=plus(week,7);follow=week===wk(today());draw()};
 $('find').oninput=draw;$('find').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('clear').onclick=()=>{$('find').value='';draw();$('find').focus()};
 $('look').onclick=()=>{$('find').focus({preventScroll:true});$('find').select();$('fbox').scrollIntoView()};
-$('list').onclick=e=>{const b=e.target.closest('.ro'),r=b&&docs.find(x=>x.id===b.dataset.id);if(!r)return;if(!e.target.closest('.mk'))return edit(r);
+$('list').onclick=e=>{const hd=e.target.closest('.hol')?.dataset.hol;if(hd)return openHol(hd.slice(0,4));const b=e.target.closest('.ro'),r=b&&docs.find(x=>x.id===b.dataset.id);if(!r)return;if(!e.target.closest('.mk'))return edit(r);
   const d=decs(r),m=memo(r);$('nvt').textContent=r.ro?'RO '+r.ro:'No RO #';$('nd').hidden=!d.length;$('ndl').innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');$('nn').hidden=!m;$('nt').textContent=m;
   $('ne').onclick=()=>{$('nv').close();edit(docs.find(x=>x.id===r.id)||r)};show('nv','nvt');$('nv').querySelector('.db').scrollTop=0};
 $('nvx').onclick=()=>$('nv').close();$('nv').onclick=e=>{if(e.target===$('nv'))$('nv').close()};
@@ -399,10 +451,10 @@ $('ro').oninput=e=>{dr.ro=e.target.value;sums()};$('date').onchange=e=>{dr.date=
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('inst').hidden=!!app;
-const bkNote=()=>{const t=+store.get('last-backup');$('bk').textContent=t?'Last backup: '+new Date(t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.':'You haven\'t saved a backup yet.';$('due').hidden=!docs.length||Date.now()-t<14*864e5;$('duet').textContent=t?'It has been over two weeks since your last backup. Your jobs are saved only on this phone.':'Your jobs are saved only on this phone. Save a backup so you don\'t lose them.'};bkNote();
+const bkNote=()=>{const t=+store.get('last-backup');$('bk').textContent=t?'Last backup: '+new Date(t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.':'You haven\'t saved a backup yet.';$('due').hidden=!docs.length&&!Object.keys(hol).length||Date.now()-t<14*864e5;$('duet').textContent=t?'It has been over two weeks since your last backup. Your jobs are saved only on this phone.':'Your jobs are saved only on this phone. Save a backup so you don\'t lose them.'};bkNote();
 $('dueb').onclick=()=>$('out').click();
-$('out').onclick=async()=>{if(!docs.length)return toast('Nothing to back up yet.');
-  const f=new File([JSON.stringify({app:'flat-rate-log',v:1,ros:docs})],`flat-rate-backup-${today()}.json`,{type:'application/json'});
+$('out').onclick=async()=>{if(!docs.length&&!Object.keys(hol).length)return toast('Nothing to back up yet.');
+  const f=new File([JSON.stringify({app:'flat-rate-log',v:1,ros:docs,hol,holh:usual()})],`flat-rate-backup-${today()}.json`,{type:'application/json'});
   try{if(/iP(hone|ad|od)|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
     store.set('last-backup',Date.now());bkNote();toast('Backup made. Keep it somewhere safe, like Files or your email.')}catch(e){if(e?.name!=='AbortError')toast("Couldn't make the backup. Try again.")}};
 $('in').onclick=()=>{$('bfile').value='';$('bfile').click()};
@@ -410,7 +462,8 @@ $('bfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j
   const day=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(D(v))?v:null,have=new Set(docs.map(d=>d.id));let n=0,k=0;
   for(const x of j.ros){const id=String(x?.id??''),date=day(x?.date);if(!/^[\w-]{1,40}$/.test(id)||!date||!Array.isArray(x.lines))continue;if(have.has(id)){k++;continue}
     await db.doc('ros/'+id).set({ro:String(x.ro??'').slice(0,40),date,at:Number(x.at)||0,lines:x.lines.slice(0,200).map(l=>({d:String(l?.d??'').slice(0,200),h:num(l?.h),up:!!l?.up,p:pay(l?.p),op:String(l?.op??'').slice(0,24),date:day(l?.date)})),...(memo(x)&&{note:memo(x).slice(0,2000)}),...(decs(x).length&&{dec:decs(x).slice(0,50).map(d=>d.slice(0,200))})});n++}
-  toast(`Restored ${n} RO${n===1?'':'s'}.${k?` ${k} already here were left alone.`:''}`)}catch{toast("That file isn't a Flagged backup, or it couldn't be saved.")}};
+  const nh=readHol(j.hol),fresh2=Object.keys(nh).filter(d=>!hol[d]).length;if(fresh2&&!putHol({...nh,...hol}))return;if(!set.holh&&hhrs(j.holh))putSet({...set,holh:hhrs(j.holh)});
+  toast(`Restored ${n} RO${n===1?'':'s'}${fresh2?` and ${fresh2} holiday${fresh2===1?'':'s'}`:''}.${k?` ${k} already here were left alone.`:''}`)}catch{toast("That file isn't a Flagged backup, or it couldn't be saved.")}};
 draw();
 const boot=d=>{let x=d?.dr;if(!x)try{x=JSON.parse(localStorage.getItem(KEY))}catch{}if(x?.lines&&!dr)open(x)};
 boot();

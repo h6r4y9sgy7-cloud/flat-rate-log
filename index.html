@@ -61,7 +61,7 @@ main h2{font:600 18px Barlow,system-ui,sans-serif;margin:24px 0 8px;display:flex
 .need{white-space:nowrap;background:var(--warn);border-radius:4px;padding:0 5px}
 #fbox{margin-top:16px;scroll-margin-top:12px}#fbox div{display:flex;gap:8px;margin-top:4px}#fbox input{flex:1;margin:0}
 #own p{color:var(--soft);font-size:15px;margin:0 0 10px}#own .box{color:var(--ink)}
-#copy{margin-top:20px}
+#copyx{margin-top:20px}#mk{width:100%;min-height:52px;margin-top:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px}
 @media(max-width:350px){#sa i{width:36px!important;height:36px!important}.bars{gap:3px}.bars div{font-size:11px}.top{gap:12px}.top small{font-size:14px}}
 .msg{color:var(--soft);margin:22px 0}
 .tb{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--panel);border-radius:10px;padding:3px;margin:6px 4px 10px}.tb button{border:0;background:none;font-weight:500}.tb [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
@@ -131,8 +131,7 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 <div id="hrem"></div>
 <div id="fbox"><label for="find">Find an old RO</label><div><input id="find" type="search" placeholder="RO #, job or note, any pay week" autocomplete="off" autocorrect="off" enterkeyhint="search"><button id="clear" hidden>Clear</button></div></div>
 <div id="list"><p class="msg">Loading your log…</p></div>
-<button id="copy" hidden>Copy this week for the spreadsheet</button>
-<button id="copyx" hidden style="margin-top:8px">Copy RO, type, line, job, time</button>
+<button id="copyx" hidden>Copy RO, type, line, job, time</button>
 <section id="own">
 <div class="box" id="inst" hidden style="margin-top:24px"><b>Put this on your Home Screen first.</b> In Safari, tap Share, then Add to Home Screen, and log your jobs from that icon. Jobs saved here in the browser don't carry over by themselves.</div>
 <div class="box" id="due" hidden style="margin-top:24px"><p id="duet"></p><button id="dueb">Save a backup</button></div></section>
@@ -172,7 +171,7 @@ textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;bor
 </dialog>
 <dialog id="cal" aria-labelledby="calt">
 <div class="dh"><button id="calx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="calt" tabindex="-1">Past hours</h2></div>
-<div class="db"><div class="tb" id="ctb" role="group" aria-label="Past hours"><button data-v="0">Calendar</button><button data-v="1">Pay weeks</button></div><div id="weeks" hidden></div><div id="cv"><div class="nav" id="cm"><button id="cp" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="cmt" aria-live="polite"></b><button id="cn" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div><div class="g" id="cg"></div><div id="cr" aria-live="polite"></div></div></div>
+<div class="db"><div class="tb" id="ctb" role="group" aria-label="Past hours"><button data-v="0">Calendar</button><button data-v="1">Pay weeks</button></div><div id="weeks" hidden></div><div id="cv"><div class="nav" id="cm"><button id="cp" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b id="cmt" aria-live="polite"></b><button id="cn" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div><div class="g" id="cg"></div><div id="cr" aria-live="polite"></div><button class="go" id="mk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14"/></svg>Make spreadsheet</button></div></div>
 </dialog>
 <dialog id="hol" aria-labelledby="holt">
 <div class="dh"><button id="holx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="holt" tabindex="-1">Holiday pay</h2></div>
@@ -276,7 +275,7 @@ function draw(){
   $('stats').innerHTML=[['c','Customer',pt('c')],['w_','Warranty',pt('w')],['i','Internal',inn],['u','Upsells',up]].map(([k,t,v])=>`<div><b class="${k}">${H(v)}</b>${t}</div>`).join('');
   const by=[...Array(7)].map((_,i)=>{const d=plus(week,i);return{d,h:total(ls.filter(l=>l.date===d)),o:hol[d]?.h||0}}),mx=Math.max(8,...by.map(b=>b.h+b.o));
   $('bars').innerHTML=by.map(b=>`<div>${b.o?`<b class="hp" style="font-weight:inherit">${H(b.o)}</b>`:''}${b.h?H(b.h):''}${b.o?`<i class="hb2" style="height:${b.o/mx*76}px"></i>`:''}<i class="${b.o?'un':''}" ${b.o&&!b.h?'hidden':''} style="height:${b.h/mx*76}px"></i><span class="${b.d===today()?'t':''}">${fmt(b.d,{weekday:'short'})}</span></div>`).join('');
-  const q=$('find').value.trim().toLowerCase();reminder(q);$('copy').hidden=$('copyx').hidden=!ls.length||!!q;$('clear').hidden=!q;
+  const q=$('find').value.trim().toLowerCase();reminder(q);$('copyx').hidden=!ls.length||!!q;$('clear').hidden=!q;
   if(state!=='ok'){$('list').innerHTML=`<p class="msg">${state==='load'?'Loading your log…':state==='slow'?"Can't reach your log yet. Check your signal; it will keep trying.":'This browser is blocking saved data, so jobs can\'t be kept. Turn off Private Browsing and open the app again.'}</p>`;return}
   if(q){
     const key=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,''),k=key(q.replace(/^r\.?o\.?(?=[\s#:\d])[\s#:]*/,'')),ex=k?docs.filter(x=>key(x.ro)===k):[];
@@ -298,6 +297,45 @@ function cal(){
   $('cg').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(D(cm+'-01').getUTCDay())+[...Array(len)].map((_,i)=>{const d=cm+'-'+pad(i+1),on=d>=ca&&d<=end;return `<button data-d="${d}" class="${on?'rg':''} ${d===ca?'rs':''} ${d===end?'re':''} ${d===now?'now':''}" aria-pressed="${on}" aria-label="${fmt(d,{month:'long',day:'numeric'})}${by[d]?', '+H(by[d])+' hours':''}${hol[d]?', '+H(hol[d].h)+' holiday hours':''}" ${d>last?'disabled':''}><s>${i+1}</s><em>${by[d]?H(by[d]+(hol[d]?.h||0)):hol[d]?`<span class="hp">${H(hol[d].h)}</span>`:''}</em></button>`}).join('');
   const hp=holSum(ca,end),ls=all.filter(l=>l.date>=ca&&l.date<=end),pt=k=>total(ls.filter(l=>l.p===k)),un=pt(null),v=[['c','Customer pay',pt('c')],['w_','Warranty',pt('w')],['i','Internal',pt('i')],['','No pay type',un],['u','Upsells',total(ls.filter(l=>l.up))]],mx=Math.max(.1,...v.map(x=>x[2]),hp);
   $('cr').innerHTML=`<p>${span(ca,end)}${cb?'':'. Tap the last day.'}</p><div class="ct"><span class="n">${H(total(ls)+hp)}</span>hours</div>`+v.filter(x=>x[0]||un).map(([k,t,h])=>`<div class="bl ${k==='u'?'up':''}"><span>${t}</span><i class="${k}"><u style="width:${h/mx*100}%"></u></i><b class="${k}">${H(h)}</b></div>`).join('')+(hp?`<div class="bl"><span>Holiday pay</span><i class="hp"><u style="width:${Math.min(1,hp/mx)*100}%"></u></i><b class="hp">+${H(hp)}</b></div>`:'')}
+// spreadsheet: a real .xlsx built on the phone (a plain zip of small XML files), nothing is sent anywhere
+const enc=new TextEncoder(),CRC=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^n>>>1:n>>>1;return n>>>0});
+function zip(files){const out=[],dir=[];let at=0,dl=0;
+  for(const[name,text]of files){const n=enc.encode(name),b=enc.encode(text);let c=~0;for(const x of b)c=CRC[(c^x)&255]^c>>>8;c=~c>>>0;
+    const h=new DataView(new ArrayBuffer(26));[20,0,0,0,33].forEach((v,i)=>h.setUint16(i*2,v,true));h.setUint32(10,c,true);h.setUint32(14,b.length,true);h.setUint32(18,b.length,true);h.setUint16(22,n.length,true);
+    const H1=new Uint8Array(h.buffer),e=new DataView(new ArrayBuffer(14));e.setUint32(10,at,true);
+    out.push(Uint8Array.of(80,75,3,4),H1,n,b);dir.push(Uint8Array.of(80,75,1,2,20,0),H1,new Uint8Array(e.buffer),n);at+=30+n.length+b.length;dl+=46+n.length}
+  const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,dl,true);z.setUint32(16,at,true);
+  return[...out,...dir,new Uint8Array(z.buffer)]}
+function sheetRows(a,b){
+  const g=new Map(),seen=new Set(),inn=d=>d>=a&&d<=b;
+  for(const l of[...flat(),...bare()].filter(l=>inn(l.date))){const k=l.date+l.r.id;if(!g.has(k))g.set(k,{date:l.date,r:l.r,ls:[]});g.get(k).ls.push(l)}
+  const all=[...g.values(),...Object.keys(hol).filter(inn).map(d=>({date:d,hol:hol[d]}))].sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:!x.hol-!y.hol||(x.r?.at||0)-(y.r?.at||0)),rows=[];
+  for(const x of all){if(x.hol){rows.push({date:x.date,job:x.hol.n,pay:'Holiday',h:x.hol.h});continue}
+    x.ls.forEach((l,i)=>{const o=l.none?{job:'No jobs',h:0}:{job:l.d||'No description',pay:PAY[l.p]||'Not set',up:l.up,h:l.h};if(!i){o.date=x.date;o.ro=String(x.r.ro??'').trim()||'No RO #';if(!seen.has(x.r.id)){seen.add(x.r.id);o.dec=decs(x.r).join(', ');o.note=memo(x.r)}}rows.push(o)})}
+  return rows}
+function xlsx(a,b){
+  const rows=sheetRows(a,b),n=rows.length+1,far=(D(b)-D(a))/864e5>300||b.slice(0,4)!==today().slice(0,4),xe=s=>String(s).replace(/[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu,'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+  const T=(c,y,v,s)=>v==null||v===''?`<c r="${c}${y}" s="${s}"/>`:`<c r="${c}${y}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`,N=(c,y,v,s)=>v==null?`<c r="${c}${y}" s="${s}"/>`:`<c r="${c}${y}" s="${s}"><v>${v}</v></c>`;
+  const tall=(t,w)=>String(t||'').split('\n').reduce((k,l)=>k+Math.max(1,Math.ceil(l.length/w)),0),r2=v=>Math.round(v*100)/100;
+  // styles: 0 plain, 1 header, 2-6 date/text/hours/wrapped/RO number, 7-11 the same with a thick line above, 12-13 total row
+  const body=rows.map((x,i)=>{const y=i+2,k=x.date&&i?5:0,ht=Math.min(400,16*Math.max(1,tall(x.job,22),tall(x.dec,27),tall(x.note,37)));
+    return `<row r="${y}" ht="${ht}" customHeight="1">${N('A',y,x.date?Math.round(D(x.date)/864e5-.5)+25569:null,2+k)}${/^[1-9]\d{0,14}$/.test(x.ro||'')?N('B',y,x.ro,6+k):T('B',y,x.ro,3+k)}${T('C',y,x.job,5+k)}${T('D',y,x.pay,3+k)}${T('E',y,x.up?'Yes':'',3+k)}${N('F',y,x.h,4+k)}${T('G',y,x.dec,5+k)}${T('H',y,x.note,5+k)}</row>`}).join('');
+  const sum=p=>r2(rows.reduce((t,x)=>t+(p(x)&&x.h||0),0)),tot=[...[...Object.values(PAY),'Holiday','Not set'].map(t=>[t==='Not set'?'No pay type':t,sum(x=>x.pay===t),`SUMIF(D2:D${n},"${t}",F2:F${n})`]).filter((t,i)=>i<4||t[1]),['Total hours',sum(()=>true),`SUM(F2:F${n})`],['Upsells (already counted above)',sum(x=>x.up),`SUMIF(E2:E${n},"Yes",F2:F${n})`]];
+  const foot=tot.map(([t,v,f],i)=>{const y=n+2+i,w=t==='Total hours',s=w?12:3;return `<row r="${y}" ht="16" customHeight="1">${['A','B'].map(c=>T(c,y,'',s)).join('')}${T('C',y,t,s)}${['D','E'].map(c=>T(c,y,'',s)).join('')}<c r="F${y}" s="${w?13:4}"><f>${xe(f)}</f><v>${v}</v></c>${['G','H'].map(c=>T(c,y,'',s)).join('')}</row>`}).join('');
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M='http://schemas.openxmlformats.org/',S=M+'spreadsheetml/2006/main',O=M+'officeDocument/2006/relationships',P=M+'package/2006/',side=(t,s,c)=>`<${t} style="${s}"><color rgb="FF${c}"/></${t}>`,bd=(s,c)=>`<border>${side('left','thin','D4D4D4')}${side('right','thin','D4D4D4')}${side('top',s,c)}${side('bottom','thin','D4D4D4')}<diagonal/></border>`;
+  const font=(b,c)=>`<font>${b?'<b/>':''}<sz val="11"/><color rgb="FF${c}"/><name val="Calibri"/><family val="2"/></font>`,xf=(nf,f,fi,b,al)=>`<xf numFmtId="${nf}" fontId="${f}" fillId="${fi}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"${al}/></xf>`,L=' horizontal="left"',W=' wrapText="1"',set5=b=>xf(164,0,0,b,L)+xf(0,0,0,b,'')+xf(165,0,0,b,' horizontal="right"')+xf(0,0,0,b,W)+xf(1,0,0,b,L),fill=c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const ct=(p,t)=>`<Override PartName="${p}" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.${t}+xml"/>`;
+  return zip([['[Content_Types].xml',`${X}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${ct('/xl/workbook.xml','sheet.main')}${ct('/xl/worksheets/sheet1.xml','worksheet')}${ct('/xl/styles.xml','styles')}</Types>`],
+    ['_rels/.rels',`${X}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`${X}<workbook xmlns="${S}" xmlns:r="${O}"><sheets><sheet name="Hours" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`${X}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${O}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${O}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml',`${X}<styleSheet xmlns="${S}"><numFmts count="2"><numFmt numFmtId="164" formatCode="ddd, mmm d${far?', yyyy':''}"/><numFmt numFmtId="165" formatCode="0.0#"/></numFmts><fonts count="3">${font(0,'111111')}${font(1,'FFFFFF')}${font(1,'111111')}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('1B1716')}${fill('EFECE9')}</fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>${bd('thin','D4D4D4')}${bd('medium','8A8A8A')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="14"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(0,1,2,1,'')}${set5(1)}${set5(2)}${xf(0,2,3,1,'')}${xf(165,2,3,1,' horizontal="right"')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ['xl/worksheets/sheet1.xml',`${X}<worksheet xmlns="${S}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="16"/><cols>${[far?18:14,11,24,15,9,9,28,38].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1">${['Date','RO #','Job','Pay type','Upsell','Hours','Declined services','Notes'].map((t,i)=>T('ABCDEFGH'[i],1,t,1)).join('')}</row>${body}${foot}</sheetData><mergeCells count="${tot.length}">${tot.map((_,i)=>`<mergeCell ref="C${n+2+i}:E${n+2+i}"/>`).join('')}</mergeCells><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToHeight="0"/></worksheet>`]])}
+// hand a file to the share menu on a phone, or download it on a computer
+async function give(f){if(/iP(hone|ad|od)|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}}
+$('mk').onclick=async()=>{const a=ca,b=cb||ca;if(!sheetRows(a,b).length)return toast('Nothing logged on those days.');
+  try{await give(new File(xlsx(a,b),`Flagged ${md(a)}${a===b?'':' to '+md(b)}${b.slice(0,4)===today().slice(0,4)?'':' '+b.slice(0,4)}.xlsx`,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));toast('Spreadsheet made.')}catch(e){if(e?.name!=='AbortError')toast("Couldn't make the spreadsheet. Try again.")}};
+
 // every pay week with something logged, newest first, under the year it ends in
 function weeks(){
   const t={},th={};for(const l of flat())t[wk(l.date)]=(t[wk(l.date)]||0)+(l.h||0);
@@ -440,8 +478,6 @@ const clean=s=>String(s??'').replace(/[\t\r\n]+/g,' ').replace(/^([=+\-@])/,"'$1
 // five columns in a row: RO number (first line of each RO only), type, line (blank), job, time
 $('copyx').onclick=async()=>{let last=null;const t=weekRows().map(l=>{const n=l.r.id!==last;last=l.r.id;return[n?clean(l.r.ro)||'No RO #':'',l.p?l.p.toUpperCase():'','',clean(l.d),l.h??''].join('\t')}).join('\n');
   try{await navigator.clipboard.writeText(t);toast('Copied. Paste into the first empty RO Number cell.')}catch{toast("Copying isn't allowed here.")}};
-$('copy').onclick=async()=>{  const t=flat().filter(l=>l.date>=week&&l.date<=plus(week,6)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).map(l=>[l.date,clean(l.r.ro),clean(l.d+(l.up?' (upsell)':'')),l.h??'',PAY[l.p]||''].join('\t')).join('\n');
-  try{await navigator.clipboard.writeText(t);toast('Copied. Paste into the Date column of Job log.')}catch{toast("Copying isn't allowed here.")}};
 $('scan').onclick=$('more').onclick=()=>{if(!canScan)return toast('Photo reading is still loading or not available here.');$('file').value='';$('file').click()};
 $('file').onchange=e=>scan(e.target.files);
 $('hand').onclick=()=>{const f=fresh();f.lines.push(line(false));open(f)};
@@ -466,7 +502,7 @@ const bkNote=()=>{const t=+store.get('last-backup');$('bk').textContent=t?'Last 
 $('dueb').onclick=()=>$('out').click();
 $('out').onclick=async()=>{if(!docs.length&&!Object.keys(hol).length)return toast('Nothing to back up yet.');
   const f=new File([JSON.stringify({app:'flat-rate-log',v:1,ros:docs,hol,holh:usual()})],`flat-rate-backup-${today()}.json`,{type:'application/json'});
-  try{if(/iP(hone|ad|od)|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+  try{await give(f);
     store.set('last-backup',Date.now());bkNote();toast('Backup made. Keep it somewhere safe, like Files or your email.')}catch(e){if(e?.name!=='AbortError')toast("Couldn't make the backup. Try again.")}};
 $('in').onclick=()=>{$('bfile').value='';$('bfile').click()};
 $('bfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='flat-rate-log'||!Array.isArray(j.ros))throw 0;
